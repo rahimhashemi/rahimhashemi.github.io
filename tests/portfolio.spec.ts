@@ -39,13 +39,38 @@ test('sitemap, robots, canonical metadata and structured data agree', async ({ p
     await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
     await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonicalOrigin + path);
-    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    await expect(page.locator('meta[property="og:image"]')).toHaveAttribute('content', canonicalOrigin + '/social-preview.png');
+    await expect(page.locator('meta[property="og:image:type"]')).toHaveAttribute('content', 'image/png');
+    await expect(page.locator('meta[property="og:image:width"]')).toHaveAttribute('content', '1200');
+    await expect(page.locator('meta[property="og:image:height"]')).toHaveAttribute('content', '630');
+    const imageAlt = await page.locator('meta[property="og:image:alt"]').getAttribute('content');
+    expect(imageAlt).toContain('Rahim Hashemi');
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary_large_image');
+    await expect(page.locator('meta[name="twitter:image"]')).toHaveAttribute('content', canonicalOrigin + '/social-preview.png');
+    await expect(page.locator('meta[name="twitter:image:alt"]')).toHaveAttribute('content', imageAlt!);
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
     expect(data['@context']).toBe('https://schema.org');
     const graph = data['@graph'];
     expect(graph.some((entry: { '@type': string }) => entry['@type'] === 'Person')).toBeTruthy();
     expect(graph.some((entry: { '@type': string; url?: string }) => entry['@type'] === (path === '/' ? 'ProfilePage' : 'WebPage') && entry.url === canonicalOrigin + path)).toBeTruthy();
   }
+});
+
+test('social preview is a decodable, size-bounded PNG with declared dimensions', async ({ page, request }) => {
+  const response = await request.get('/social-preview.png');
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()['content-type']).toMatch(/^image\/png(?:;|$)/i);
+  const bytes = await response.body();
+  expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
+  expect(bytes.length).toBeLessThanOrEqual(100 * 1024);
+  await page.goto('/');
+  const dimensions = await page.evaluate(async () => {
+    const preview = new Image();
+    preview.src = '/social-preview.png';
+    await preview.decode();
+    return { width: preview.naturalWidth, height: preview.naturalHeight };
+  });
+  expect(dimensions).toEqual({ width: 1200, height: 630 });
 });
 
 test('internal links and fragment targets resolve on every page', async ({ page, request, baseURL }) => {

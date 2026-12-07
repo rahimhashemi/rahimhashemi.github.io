@@ -23,6 +23,8 @@ Use `npm ci` for clean installs. When intentionally changing dependencies, updat
 
 Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Project frontmatter contains focus, domain (market-data, security, discovery or modeling), highlight, conceptual flow and optional public demo or repository URLs. Domain filters progressively enhance the static project list; all projects remain visible without JavaScript. Project marks are decorative portfolio identifiers, not official product logos. Private products have non-sensitive summaries only; do not publish internal source code, credentials or banking system details.
 
+The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
+
 ## Deployment
 
 In repository Settings → Pages, select GitHub Actions as the source. Pull requests run type checks, the static build, asset-size budgets and Chromium browser tests (including axe accessibility checks). Pushes to master deploy only after these checks pass. Sitemap and robots.txt are generated from the configured site URL. See [quality checks](docs/quality.md).
@@ -31,5 +33,5 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Next steps
 
-- Add approved real product screenshots, a social preview image and deeper case-study evidence.
+- Add approved real product screenshots and deeper case-study evidence.
 - Review both themes, keyboard filters, reduced motion and responsive layouts in a browser. See [UI review checklist](docs/ui-review.md).

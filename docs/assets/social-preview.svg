@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Rahim Hashemi — Java Backend Engineer</title>
+  <desc id="desc">Engineering portfolio focused on digital banking, backend architecture and application security.</desc>
+  <rect width="1200" height="630" fill="#101827"/>
+  <rect x="48" y="48" width="1104" height="534" rx="24" fill="none" stroke="#344d68" stroke-width="2"/>
+  <path d="M80 105h38" stroke="#9fd9ff" stroke-width="5" stroke-linecap="round"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="134" y="112" fill="#9fd9ff" font-size="20" font-weight="bold" letter-spacing="3">ENGINEERING PORTFOLIO</text>
+    <text x="80" y="246" fill="#f2f6fc" font-size="66" font-weight="bold">Rahim Hashemi</text>
+    <text x="80" y="310" fill="#9fd9ff" font-size="38" font-weight="bold">Java Backend Engineer</text>
+    <text x="80" y="382" fill="#c4d2e5" font-size="25">Digital banking · Backend architecture</text>
+    <text x="80" y="420" fill="#c4d2e5" font-size="25">Application security</text>
+    <path d="M80 480h1040" stroke="#344d68" stroke-width="2"/>
+    <text x="80" y="535" fill="#c4d2e5" font-size="22">rahimhashemi.github.io</text>
+    <text x="1120" y="535" fill="#9fd9ff" font-size="19" text-anchor="end">DESIGN / VALIDATE / DELIVER</text>
+    <g transform="translate(960 284)">
+      <circle r="130" fill="none" stroke="#344d68" stroke-width="2"/>
+      <circle r="102" fill="none" stroke="#344d68" stroke-width="2" stroke-dasharray="5 9"/>
+      <path d="M-148 0h64m168 0h64M0-148v64m0 168v64" stroke="#344d68" stroke-width="2"/>
+      <rect x="-78" y="-78" width="156" height="156" rx="28" fill="#18374b" stroke="#9fd9ff" stroke-width="2"/>
+      <text x="0" y="22" fill="#9fd9ff" font-size="65" font-weight="bold" text-anchor="middle">RH</text>
+      <g fill="#9fd9ff"><circle cx="0" cy="-130" r="5"/><circle cx="0" cy="130" r="5"/><circle cx="-130" cy="0" r="5"/><circle cx="130" cy="0" r="5"/></g>
+    </g>
+  </g>
+</svg>
