@@ -22,4 +22,4 @@ The build budget is a deliberately conservative regression guard: at most 80 KiB
 
 ## Dependency reproducibility
 
-Until package-lock.json is committed, CI uses npm install and publishes the generated lockfile as a short-lived artifact. Commit that file after reviewing it; subsequent runs use npm ci. No workflow writes to the repository. Browser test reports and failure traces are retained for diagnosis. Deployment depends on the entire build job.
+The committed `package-lock.json` fixes the resolved dependency graph and package integrity hashes. CI always runs `npm ci` and fails if the lockfile is missing or incompatible with `package.json`; it never falls back to `npm install`. For intentional dependency changes, use `npm install` locally and commit the updated manifest and lockfile together. Node.js and the runner image are not pinned to exact patch versions, so this is dependency reproducibility rather than a guarantee of byte-identical builds. No workflow writes to the repository. Browser test reports and failure traces are retained for diagnosis. Deployment depends on the entire build job.
