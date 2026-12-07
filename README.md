@@ -7,7 +7,7 @@ Static engineering portfolio built with Astro and TypeScript. Includes a respons
 Requires Node.js 22+ and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 npm run check
 npm run build
@@ -17,7 +17,7 @@ npm run test:ui
 npm run preview
 ```
 
-A dependency lockfile is not yet committed. Run npm install and commit the generated package-lock.json (or retrieve the dependency-lockfile CI artifact). CI automatically uses npm ci once the lockfile exists.
+Use `npm ci` for clean installs. When intentionally changing dependencies, update and commit `package.json` and `package-lock.json` together.
 
 ## Content
 
@@ -31,6 +31,5 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Next steps
 
-- Commit the generated dependency lockfile for reproducible installs.
 - Add approved real product screenshots, a social preview image and deeper case-study evidence.
 - Review both themes, keyboard filters, reduced motion and responsive layouts in a browser. See [UI review checklist](docs/ui-review.md).
