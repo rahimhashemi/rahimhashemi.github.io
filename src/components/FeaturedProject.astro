@@ -2,6 +2,7 @@
 import type { CollectionEntry } from 'astro:content';
 import ArchitectureFlow from './ArchitectureFlow.astro';
 import ProjectMark from './ProjectMark.astro';
+import { projectPath } from '../lib/site';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { title, summary, status, technologies, demo, flow, highlight, domain } = project.data;
@@ -14,7 +15,7 @@ const { title, summary, status, technologies, demo, flow, highlight, domain } = 
     <div class="featured-evidence"><strong>6</strong><span>Iranian exchange integrations<br />{highlight}</span></div>
     <ul class="tags" aria-label="Technologies">{technologies.map(technology => <li>{technology}</li>)}</ul>
     <div class="actions">
-      <a class="button primary" href={'/projects/' + project.id + '/'}>Read case study →</a>
+      <a class="button primary" href={projectPath(project.id)}>Read case study →</a>
       {demo && <a class="button secondary" href={demo}>Visit public beta ↗</a>}
     </div>
     <p class="small-note">Private source code. Market estimates are not guaranteed executable trades. Live availability may vary.</p>

@@ -82,3 +82,13 @@
   .nav-links { gap: .65rem; }
   .nav-links a, .nav-links button { min-height: 44px; display: inline-flex; align-items: center; }
 }
+
+/* Narrow viewport and keyboard focus safeguards. */
+.hero > div, .featured-copy, .project-classification, .contact-panel > div { min-width: 0; }
+.featured-project { min-width: 0; }
+.project-card h3, .project-card .project-focus, .featured-copy, .contact-panel { overflow-wrap: anywhere; }
+@media (max-width: 620px) {
+  .contact-panel { padding: 1.25rem; }
+  .featured-copy .actions .button { max-width: 100%; }
+  .signature-bottom { overflow-wrap: anywhere; }
+}

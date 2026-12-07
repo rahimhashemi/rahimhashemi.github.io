@@ -1,0 +1,162 @@
+import { expect, test } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+
+const projectPaths = [
+  '/projects/coinscope/',
+  '/projects/secure-auth-service/',
+  '/projects/dealhunter/',
+  '/projects/freelancehunter/',
+  '/projects/champions-path/',
+  '/projects/crypto-intelligence-engine/',
+];
+const paths = ['/', ...projectPaths];
+const canonicalOrigin = 'https://rahimhashemi.github.io';
+
+test('sitemap, robots, canonical metadata and structured data agree', async ({ page, request }) => {
+  const sitemap = await request.get('/sitemap.xml');
+  expect(sitemap.ok()).toBeTruthy();
+  const xml = await sitemap.text();
+  const urls = await page.evaluate(xmlText => {
+    const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+    if (doc.querySelector('parsererror')) throw new Error('Invalid sitemap XML');
+    return Array.from(doc.getElementsByTagNameNS('*', 'loc'), node => node.textContent);
+  }, xml);
+  expect(urls.sort()).toEqual(paths.map(path => canonicalOrigin + path).sort());
+  const robots = await request.get('/robots.txt');
+  expect(robots.ok()).toBeTruthy();
+  expect(await robots.text()).toContain('Sitemap: ' + canonicalOrigin + '/sitemap.xml');
+
+  const titles = new Set<string>();
+  for (const path of paths) {
+    const response = await page.goto(path);
+    expect(response?.ok(), path).toBeTruthy();
+    await expect(page.locator('h1')).toHaveCount(1);
+    const title = await page.title();
+    expect(title.trim()).not.toBe('');
+    expect(titles.has(title), title).toBeFalsy();
+    titles.add(title);
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', canonicalOrigin + path);
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', /\S+/);
+    await expect(page.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+    await expect(page.locator('meta[property="og:url"]')).toHaveAttribute('content', canonicalOrigin + path);
+    await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute('content', 'summary');
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
+    expect(data['@context']).toBe('https://schema.org');
+    const graph = data['@graph'];
+    expect(graph.some((entry: { '@type': string }) => entry['@type'] === 'Person')).toBeTruthy();
+    expect(graph.some((entry: { '@type': string; url?: string }) => entry['@type'] === (path === '/' ? 'ProfilePage' : 'WebPage') && entry.url === canonicalOrigin + path)).toBeTruthy();
+  }
+});
+
+test('internal links and fragment targets resolve on every page', async ({ page, request, baseURL }) => {
+  const localOrigin = new URL(baseURL!).origin;
+  const destinations = new Map<string, Set<string>>();
+  const idsByPath = new Map<string, Set<string>>();
+  for (const path of paths) {
+    await page.goto(path);
+    const content = await page.evaluate(() => ({
+      links: Array.from(document.querySelectorAll<HTMLAnchorElement>('a[href]'), anchor => anchor.href),
+      ids: Array.from(document.querySelectorAll<HTMLElement>('[id]'), element => element.id),
+    }));
+    expect(new Set(content.ids).size, 'Duplicate IDs: ' + path).toBe(content.ids.length);
+    idsByPath.set(path, new Set(content.ids));
+    for (const href of content.links) {
+      const url = new URL(href);
+      if (url.origin !== localOrigin && url.origin !== canonicalOrigin) continue;
+      const fragments = destinations.get(url.pathname) ?? new Set<string>();
+      if (url.hash) fragments.add(decodeURIComponent(url.hash.slice(1)));
+      destinations.set(url.pathname, fragments);
+    }
+  }
+  for (const [pathname, fragments] of destinations) {
+    const response = await request.get(pathname);
+    expect(response.ok(), pathname).toBeTruthy();
+    if (fragments.size && !idsByPath.has(pathname)) {
+      await page.goto(pathname);
+      idsByPath.set(pathname, new Set(await page.locator('[id]').evaluateAll(elements => elements.map(element => element.id))));
+    }
+    for (const fragment of fragments) {
+      expect(idsByPath.get(pathname)?.has(fragment), pathname + '#' + fragment).toBeTruthy();
+    }
+  }
+});
+
+test('project filters support mouse and keyboard and report the visible count', async ({ page }) => {
+  await page.goto('/');
+  const visibleCards = page.locator('[data-project-domain]:visible');
+  await expect(visibleCards).toHaveCount(6);
+  for (const [label, domain, count] of [
+    ['Market data', 'market-data', 2],
+    ['Security', 'security', 1],
+    ['Discovery & matching', 'discovery', 2],
+    ['Modeling', 'modeling', 1],
+    ['All projects', 'all', 6],
+  ] as const) {
+    const button = page.getByRole('button', { name: label, exact: true });
+    await button.focus();
+    await button.press('Enter');
+    await expect(button).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-filter][aria-pressed="true"]')).toHaveCount(1);
+    await expect(visibleCards).toHaveCount(count);
+    if (domain !== 'all') await expect(page.locator('[data-project-domain="' + domain + '"]:visible')).toHaveCount(count);
+    await expect(page.getByRole('status')).toHaveText(count + (count === 1 ? ' project' : ' projects'));
+  }
+  await page.getByRole('button', { name: 'Security', exact: true }).click();
+  await expect(page.locator('.featured-project')).toBeHidden();
+  await page.getByRole('button', { name: 'All projects', exact: true }).click();
+  await expect(page.locator('.featured-project')).toBeVisible();
+  await page.getByRole('link', { name: 'Read case study' }).click();
+  await expect(page).toHaveURL(/\/projects\/coinscope\/$/);
+});
+
+test('all case studies remain discoverable without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    await page.goto('/');
+    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+    await expect(page.locator('.project-toolbar')).toBeHidden();
+    await expect(page.locator('#theme-toggle')).toBeHidden();
+  } finally {
+    await context.close();
+  }
+});
+
+test('theme preference persists and skip link moves focus to main', async ({ page }) => {
+  await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to content' })).toBeFocused();
+  await page.keyboard.press('Enter');
+  await expect(page.locator('main')).toBeFocused();
+  await expect(page.locator('html')).toHaveCSS('scroll-behavior', 'auto');
+  await page.getByRole('button', { name: 'Switch to light mode' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.reload();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+  await page.getByRole('button', { name: 'Switch to dark mode' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+});
+
+for (const width of [320, 390, 768, 1440]) {
+  test('no horizontal overflow at ' + width + 'px', async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 });
+    for (const path of paths) {
+      await page.goto(path);
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      expect(overflow, path + ' at ' + width + 'px').toBeLessThanOrEqual(1);
+    }
+  });
+}
+
+for (const colorScheme of ['dark', 'light'] as const) {
+  for (const path of paths) {
+    test('WCAG automated checks: ' + colorScheme + ' ' + path, async ({ page }) => {
+      await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+      await page.goto(path);
+      await expect(page.locator('#theme-toggle')).toBeVisible();
+      const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+      expect(result.violations.map(violation => ({ id: violation.id, nodes: violation.nodes.map(node => node.target) }))).toEqual([]);
+    });
+  }
+}

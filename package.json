@@ -10,13 +10,18 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "test:ui": "playwright test",
+    "check:budget": "node scripts/check-build-budget.mjs"
   },
   "dependencies": {
     "astro": "^5.0.0"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.7.0"
+    "typescript": "^5.7.0",
+    "@playwright/test": "^1.56.1",
+    "@axe-core/playwright": "^4.10.2",
+    "@types/node": "^22.0.0"
   }
 }

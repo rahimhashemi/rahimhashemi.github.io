@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
 import ProjectMark from '../../components/ProjectMark.astro';
+import { projectStructuredData } from '../../lib/site';
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map(project => ({ params: { id: project.id }, props: { project } }));
@@ -13,7 +14,7 @@ const { project } = Astro.props;
 const { Content } = await render(project);
 const { title, summary, category, status, technologies, repository, demo, flow, highlight, focus } = project.data;
 ---
-<BaseLayout title={title + ' | Rahim Hashemi'} description={summary}>
+<BaseLayout title={title + ' | Rahim Hashemi'} description={summary} structuredData={projectStructuredData(Astro.site, project)}>
   <article class="shell detail">
     <a class="text-link" href="/#projects">← All projects</a>
     <div class="detail-heading">

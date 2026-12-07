@@ -1,10 +1,11 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import ProjectMark from './ProjectMark.astro';
+import { projectPath } from '../lib/site';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { title, summary, category, technologies, status, focus, highlight, repository, domain } = project.data;
-const projectUrl = '/projects/' + project.id + '/';
+const projectUrl = projectPath(project.id);
 ---
 <article class:list={['project-card', category === 'Public repository' ? 'public-project' : 'private-project']} data-project-domain={domain}>
   <div class="project-card-top">
@@ -19,6 +20,6 @@ const projectUrl = '/projects/' + project.id + '/';
   </ul>
   <div class="card-actions">
     <a class="text-link" href={projectUrl} aria-label={'Read ' + title + ' case study'}>Case study <span aria-hidden="true">→</span></a>
-    {repository && <a class="text-link secondary-link" href={repository} aria-label={'View ' + title + ' repository'}>Source ↗</a>}
+    {repository && <a class="text-link secondary-link" href={repository} aria-label={'Source for ' + title}>Source <span aria-hidden="true">↗</span></a>}
   </div>
 </article>

@@ -1,12 +1,16 @@
 ---
 import '../styles/global.css';
 import '../styles/premium.css';
+import { siteUrl } from '../lib/site';
 interface Props {
   title: string;
   description: string;
+  structuredData: Record<string, unknown>;
+  socialType?: 'website' | 'profile';
 }
-const { title, description } = Astro.props;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const { title, description, structuredData, socialType = 'website' } = Astro.props;
+const canonical = siteUrl(Astro.site, Astro.url.pathname);
+const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 <!doctype html>
 <html lang="en">
@@ -17,10 +21,16 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <meta name="theme-color" content="#101827" />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={socialType} />
+    <meta property="og:site_name" content="Rahim Hashemi — Engineering portfolio" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" is:inline set:html={jsonLd}></script>
     <title>{title}</title>
     <script is:inline>
       try {
@@ -35,7 +45,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand" href="/" aria-label="Rahim Hashemi, home"><span class="brand-mark">RH</span><span>Rahim Hashemi</span></a>
+        <a class="brand" href="/" aria-label="Rahim Hashemi, home"><span class="brand-mark" aria-hidden="true">RH</span><span>Rahim Hashemi</span></a>
         <div class="nav-links">
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
@@ -45,7 +55,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
         </div>
       </nav>
     </header>
-    <main id="main"><slot /></main>
+    <main id="main" tabindex="-1"><slot /></main>
     <footer class="shell footer">
       <span>Rahim Hashemi · Engineering portfolio</span>
       <a href="https://github.com/rahimhashemi">GitHub profile ↗</a>

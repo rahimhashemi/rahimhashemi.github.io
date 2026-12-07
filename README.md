@@ -11,10 +11,13 @@ npm install
 npm run dev
 npm run check
 npm run build
+npm run check:budget
+npx playwright install chromium
+npm run test:ui
 npm run preview
 ```
 
-The initial scaffold does not include a lockfile. Generate and commit package-lock.json after the first successful install, then switch CI to npm ci.
+A dependency lockfile is not yet committed. Run npm install and commit the generated package-lock.json (or retrieve the dependency-lockfile CI artifact). CI automatically uses npm ci once the lockfile exists.
 
 ## Content
 
@@ -22,12 +25,12 @@ Edit Markdown files in src/content/projects/ to update project summaries and det
 
 ## Deployment
 
-In repository Settings → Pages, select GitHub Actions as the source. Pull requests run type checks and build the site. Pushes to master build and deploy the static dist directory.
+In repository Settings → Pages, select GitHub Actions as the source. Pull requests run type checks, the static build, asset-size budgets and Chromium browser tests (including axe accessibility checks). Pushes to master deploy only after these checks pass. Sitemap and robots.txt are generated from the configured site URL. See [quality checks](docs/quality.md).
 
 Expected site: https://rahimhashemi.github.io/
 
 ## Next steps
 
-- Commit a dependency lockfile and switch CI to npm ci.
-- Add a sitemap, approved real product screenshots and deeper case-study evidence.
+- Commit the generated dependency lockfile for reproducible installs.
+- Add approved real product screenshots, a social preview image and deeper case-study evidence.
 - Review both themes, keyboard filters, reduced motion and responsive layouts in a browser. See [UI review checklist](docs/ui-review.md).
