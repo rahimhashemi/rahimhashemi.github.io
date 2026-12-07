@@ -1,4 +1,5 @@
 ---
+domain: "discovery"
 title: "FreelanceHunter"
 category: "Private product"
 summary: "Freelance project discovery, skill matching and personalized opportunity scoring for the Iranian market."

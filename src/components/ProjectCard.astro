@@ -1,14 +1,17 @@
 ---
 import type { CollectionEntry } from 'astro:content';
+import ProjectMark from './ProjectMark.astro';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, summary, category, technologies, status, focus, highlight, repository } = project.data;
+const { title, summary, category, technologies, status, focus, highlight, repository, domain } = project.data;
 const projectUrl = '/projects/' + project.id + '/';
 ---
-<article class:list={['project-card', category === 'Public repository' ? 'public-project' : 'private-project']}>
-  <div class="card-meta"><span class="eyebrow">{category}</span><span class="status">{status}</span></div>
-  <p class="project-focus">{focus}</p>
-  <h3><a href={projectUrl}>{title}</a></h3>
+<article class:list={['project-card', category === 'Public repository' ? 'public-project' : 'private-project']} data-project-domain={domain}>
+  <div class="project-card-top">
+    <ProjectMark projectId={project.id} />
+    <div class="project-classification"><span class="eyebrow">{category}</span><span class="status">{status}</span></div>
+  </div>
+  <div class="project-title"><h3><a href={projectUrl}>{title}</a></h3><p class="project-focus">{focus}</p></div>
   <p>{summary}</p>
   <div class="project-highlight">{highlight}</div>
   <ul class="tags" aria-label="Technologies">

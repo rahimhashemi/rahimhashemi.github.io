@@ -1,4 +1,5 @@
 ---
+domain: "market-data"
 title: "Crypto Intelligence Engine"
 category: "Public repository"
 summary: "Java backend foundation for collecting, validating and storing cryptocurrency market data."

@@ -1,0 +1,56 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectCard from './ProjectCard.astro';
+import FeaturedProject from './FeaturedProject.astro';
+interface Props { projects: CollectionEntry<'projects'>[] }
+const { projects } = Astro.props;
+const featuredProject = projects.find(project => project.id === 'coinscope');
+const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
+const filters = [
+  { value: 'all', label: 'All projects' },
+  { value: 'market-data', label: 'Market data' },
+  { value: 'security', label: 'Security' },
+  { value: 'discovery', label: 'Discovery & matching' },
+  { value: 'modeling', label: 'Modeling' },
+];
+---
+<div id="project-showcase">
+  <div class="project-toolbar" hidden>
+    <div class="project-filters" role="group" aria-label="Filter projects by expertise">
+      {filters.map(filter => <button type="button" data-filter={filter.value} aria-pressed={filter.value === 'all'} aria-controls="project-results">{filter.label}</button>)}
+    </div>
+    <p class="project-count" role="status" aria-live="polite">{projects.length} projects</p>
+  </div>
+  <div class="project-results" id="project-results">
+    {featuredProject && <FeaturedProject project={featuredProject} />}
+    {otherProjects.map(project => <ProjectCard project={project} />)}
+  </div>
+</div>
+<script>
+  const showcase = document.querySelector<HTMLElement>('#project-showcase');
+  if (showcase) {
+    const toolbar = showcase.querySelector<HTMLElement>('.project-toolbar');
+    const count = showcase.querySelector<HTMLElement>('.project-count');
+    const buttons = Array.from(showcase.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(showcase.querySelectorAll<HTMLElement>('[data-project-domain]'));
+    if (toolbar && count && buttons.length && cards.length) {
+      const applyFilter = (selectedButton: HTMLButtonElement) => {
+        const selectedDomain = selectedButton.dataset.filter;
+        let visibleCount = 0;
+        for (const card of cards) {
+          const visible = selectedDomain === 'all' || card.dataset.projectDomain === selectedDomain;
+          card.hidden = !visible;
+          if (visible) visibleCount++;
+        }
+        for (const button of buttons) {
+          button.setAttribute('aria-pressed', String(button === selectedButton));
+        }
+        count.textContent = visibleCount + (visibleCount === 1 ? ' project' : ' projects');
+      };
+      for (const button of buttons) button.addEventListener('click', () => applyFilter(button));
+      const initialButton = buttons.find(button => button.getAttribute('aria-pressed') === 'true');
+      if (initialButton) applyFilter(initialButton);
+      toolbar.hidden = false;
+    }
+  }
+</script>
