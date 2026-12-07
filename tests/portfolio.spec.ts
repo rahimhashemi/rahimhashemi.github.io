@@ -122,6 +122,14 @@ test('all case studies remain discoverable without JavaScript', async ({ browser
   }
 });
 
+test('brand link exposes its visible name to assistive technology', async ({ page }) => {
+  await page.goto('/');
+  const brand = page.getByRole('link', { name: 'Rahim Hashemi', exact: true });
+  await expect(brand).toBeVisible();
+  await expect(brand).toHaveAttribute('href', '/');
+  await expect(brand).not.toHaveAttribute('aria-label', /.+/);
+});
+
 test('theme preference persists and skip link moves focus to main', async ({ page }) => {
   await page.emulateMedia({ colorScheme: 'dark', reducedMotion: 'reduce' });
   await page.goto('/');
