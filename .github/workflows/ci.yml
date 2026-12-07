@@ -18,9 +18,26 @@ jobs:
         run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: npm run build
-      - run: npm run check:budget
       - run: npx playwright install --with-deps chromium
+      - name: Ensure PDF inspection tools
+        run: |
+          if ! command -v pdfinfo || ! command -v pdftotext || ! command -v pdftoppm; then
+            sudo apt-get update
+            sudo apt-get install -y poppler-utils
+          fi
+      - run: npm run build:cv
+      - run: npm run check:budget
       - run: npm run test:ui
+      - name: Retain generated resume for visual review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-preview
+          path: |
+            dist/rahim-hashemi-cv.pdf
+            resume-preview/resume.png
+          retention-days: 7
+          if-no-files-found: ignore
       - name: Retain browser test diagnostics
         if: always()
         uses: actions/upload-artifact@v4

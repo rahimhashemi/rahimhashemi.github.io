@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "build:cv": "node scripts/generate-resume.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "test:ui": "playwright test",

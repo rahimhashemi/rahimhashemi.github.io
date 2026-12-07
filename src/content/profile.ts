@@ -30,5 +30,12 @@ export const professionalProfile = {
       evidence: 'Independent product example: optimistic versioning, atomic history updates and explicit failure handling.',
     },
   ],
+  technicalToolkit: [
+    { title: 'Backend & integration', items: 'Java · Spring Boot · WebFlux · Reactor · REST APIs' },
+    { title: 'Security & consistency', items: 'Spring Security · Authentication · Sessions · PostgreSQL · IBM Db2 · Redis · Kafka' },
+    { title: 'Reliability & delivery', items: 'Docker · Linux · Maven · GitHub Actions · GitLab CI · Splunk' },
+    { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo' },
+  ],
+  resumeProjectIds: ['coinscope', 'secure-auth-service', 'freelancehunter', 'champions-path'],
   collaborationTopics: ['Java & Spring backend systems', 'Financial API integrations', 'Authentication & application security', 'Architecture & reliability'],
 };

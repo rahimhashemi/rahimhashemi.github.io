@@ -49,3 +49,14 @@ export function projectStructuredData(site: URL | undefined, project: Collection
     ],
   };
 }
+
+export function resumeStructuredData(site: URL | undefined, description: string) {
+  const url = siteUrl(site, '/resume/');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person(site),
+      { '@type': 'WebPage', '@id': url + '#page', url, name: professionalProfile.name + ' | Technical resume', description, inLanguage: 'en', mainEntity: { '@id': siteUrl(site, '/#person') } },
+    ],
+  };
+}
