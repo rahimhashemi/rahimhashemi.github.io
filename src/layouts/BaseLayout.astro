@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import '../styles/premium.css';
 import { siteUrl } from '../lib/site';
+import { professionalProfile } from '../content/profile';
 interface Props {
   title: string;
   description: string;
@@ -28,7 +29,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={socialType} />
-    <meta property="og:site_name" content="Rahim Hashemi — Engineering portfolio" />
+    <meta property="og:site_name" content={professionalProfile.name + " — Engineering portfolio"} />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -58,7 +59,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">RH</span><span>Rahim Hashemi</span></a>
+        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">RH</span><span>{professionalProfile.name}</span></a>
         <div class="nav-links">
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
@@ -70,8 +71,8 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="shell footer">
-      <span>Rahim Hashemi · Engineering portfolio</span>
-      <a href="https://github.com/rahimhashemi">GitHub profile ↗</a>
+      <span>{professionalProfile.name} · Engineering portfolio</span>
+      <a href={professionalProfile.github}>GitHub profile ↗</a>
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');

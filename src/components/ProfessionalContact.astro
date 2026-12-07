@@ -1,0 +1,20 @@
+---
+import { professionalProfile } from '../content/profile';
+---
+<section id="contact" class="shell section" aria-labelledby="contact-title">
+  <div class="contact-panel professional-contact">
+    <div>
+      <p class="eyebrow">Professional connections</p>
+      <h2 id="contact-title">Let's talk engineering.</h2>
+      <p>Explore my public work and connect around backend engineering, financial integrations and technical collaboration.</p>
+      <ul class="tags collaboration-topics" aria-label="Collaboration topics">
+        {professionalProfile.collaborationTopics.map(topic => <li>{topic}</li>)}
+      </ul>
+    </div>
+    <div class="contact-actions">
+      <a class="button primary" href={professionalProfile.github}>View GitHub profile <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href="#projects">Browse project case studies</a>
+      <p class="small-note">GitHub is the public profile link currently listed here. For project-specific feedback, use the relevant public repository.</p>
+    </div>
+  </div>
+</section>

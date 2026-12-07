@@ -1,4 +1,5 @@
 import type { CollectionEntry } from 'astro:content';
+import { professionalProfile } from '../content/profile';
 
 export function siteUrl(site: URL | undefined, pathname: string): string {
   if (!site) throw new Error('Configure the canonical site URL in astro.config.mjs');
@@ -13,11 +14,11 @@ function person(site: URL | undefined) {
   return {
     '@type': 'Person',
     '@id': siteUrl(site, '/#person'),
-    name: 'Rahim Hashemi',
+    name: professionalProfile.name,
     url: siteUrl(site, '/'),
-    jobTitle: 'Java Backend Engineer',
-    sameAs: ['https://github.com/rahimhashemi'],
-    knowsAbout: ['Java', 'Spring Boot', 'Digital banking', 'Reactive systems', 'Application security'],
+    jobTitle: professionalProfile.role,
+    sameAs: [professionalProfile.github],
+    knowsAbout: professionalProfile.knowsAbout,
   };
 }
 
@@ -26,8 +27,8 @@ export function profileStructuredData(site: URL | undefined, description: string
     '@context': 'https://schema.org',
     '@graph': [
       person(site),
-      { '@type': 'WebSite', '@id': siteUrl(site, '/#website'), url: siteUrl(site, '/'), name: 'Rahim Hashemi — Engineering portfolio', inLanguage: 'en', publisher: { '@id': siteUrl(site, '/#person') } },
-      { '@type': 'ProfilePage', '@id': siteUrl(site, '/#profile'), url: siteUrl(site, '/'), name: 'Rahim Hashemi | Java Backend Engineer', description, inLanguage: 'en', mainEntity: { '@id': siteUrl(site, '/#person') }, isPartOf: { '@id': siteUrl(site, '/#website') } },
+      { '@type': 'WebSite', '@id': siteUrl(site, '/#website'), url: siteUrl(site, '/'), name: professionalProfile.name + ' — Engineering portfolio', inLanguage: 'en', publisher: { '@id': siteUrl(site, '/#person') } },
+      { '@type': 'ProfilePage', '@id': siteUrl(site, '/#profile'), url: siteUrl(site, '/'), name: professionalProfile.name + ' | ' + professionalProfile.role, description, inLanguage: 'en', mainEntity: { '@id': siteUrl(site, '/#person') }, isPartOf: { '@id': siteUrl(site, '/#website') } },
     ],
   };
 }
@@ -39,7 +40,7 @@ export function projectStructuredData(site: URL | undefined, project: Collection
     '@context': 'https://schema.org',
     '@graph': [
       person(site),
-      { '@type': 'WebPage', '@id': url + '#page', url, name: title + ' | Rahim Hashemi', description: summary, inLanguage: 'en', mainEntity: { '@id': url + '#project' }, breadcrumb: { '@id': url + '#breadcrumbs' } },
+      { '@type': 'WebPage', '@id': url + '#page', url, name: title + ' | ' + professionalProfile.name, description: summary, inLanguage: 'en', mainEntity: { '@id': url + '#project' }, breadcrumb: { '@id': url + '#breadcrumbs' } },
       { '@type': 'CreativeWork', '@id': url + '#project', url, name: title, description: summary, keywords: technologies, creator: { '@id': siteUrl(site, '/#person') }, ...(repository || demo ? { sameAs: [repository, demo].filter(Boolean) } : {}) },
       { '@type': 'BreadcrumbList', '@id': url + '#breadcrumbs', itemListElement: [
         { '@type': 'ListItem', position: 1, name: 'Home', item: siteUrl(site, '/') },
