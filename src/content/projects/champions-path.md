@@ -1,4 +1,5 @@
 ---
+domain: "modeling"
 title: "Champions Path"
 category: "Public repository"
 summary: "Reproducible football tournament forecasts using calibrated match models, Monte Carlo simulation and probabilistic backtesting."

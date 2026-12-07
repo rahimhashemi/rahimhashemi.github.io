@@ -1,4 +1,5 @@
 ---
+domain: "market-data"
 title: "CoinScope"
 category: "Private product"
 summary: "Crypto market intelligence for Iranian exchanges, with normalized quotes, depth-aware arbitrage estimates and market analytics."

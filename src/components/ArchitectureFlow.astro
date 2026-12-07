@@ -1,13 +1,12 @@
 ---
 interface Props {
   steps: string[];
-  compact?: boolean;
 }
-const { steps, compact = false } = Astro.props;
+const { steps } = Astro.props;
 ---
-<figure class:list={['architecture-flow', { compact }]}>
-  <figcaption>Conceptual system flow</figcaption>
+<figure class="architecture-flow">
+  <figcaption><span>Architecture</span><span>Conceptual data flow</span></figcaption>
   <ol aria-label="Conceptual processing stages">
-    {steps.map((step, index) => <li><span class="flow-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span>{step}</span></li>)}
+    {steps.map((step, index) => <li><span class="flow-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span class="flow-label">{step}</span>{index < steps.length - 1 && <span class="flow-arrow" aria-hidden="true">↓</span>}</li>)}
   </ol>
 </figure>

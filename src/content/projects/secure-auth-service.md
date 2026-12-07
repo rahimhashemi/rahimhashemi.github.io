@@ -1,4 +1,5 @@
 ---
+domain: "security"
 title: "Secure Auth Service"
 category: "Public repository"
 summary: "Authentication backend with JWTs, refresh token rotation, revocable sessions, TOTP MFA and Redis rate limiting."

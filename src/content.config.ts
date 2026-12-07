@@ -13,6 +13,7 @@ const projects = defineCollection({
     repository: z.string().url().optional(),
     demo: z.string().url().optional(),
     focus: z.string(),
+    domain: z.enum(['market-data', 'security', 'discovery', 'modeling']),
     flow: z.array(z.string()).min(2),
     highlight: z.string(),
   }),

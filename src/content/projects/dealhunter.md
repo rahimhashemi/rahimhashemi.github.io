@@ -1,4 +1,5 @@
 ---
+domain: "discovery"
 title: "DealHunter"
 category: "Private product"
 summary: "Price intelligence and deal screening with Persian product matching, historical observations and market comparison."
