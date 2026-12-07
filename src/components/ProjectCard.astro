@@ -1,0 +1,15 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, summary, category, technologies, status } = project.data;
+---
+<article class="project-card">
+  <div class="card-meta"><span class="eyebrow">{category}</span><span class="status">{status}</span></div>
+  <h3><a href={'/projects/' + project.id + '/'}>{title}</a></h3>
+  <p>{summary}</p>
+  <ul class="tags" aria-label="Technologies">
+    {technologies.map(technology => <li>{technology}</li>)}
+  </ul>
+  <a class="text-link" href={'/projects/' + project.id + '/'} aria-label={'Explore ' + title}>Project overview <span aria-hidden="true">→</span></a>
+</article>

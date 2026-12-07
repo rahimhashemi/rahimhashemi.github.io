@@ -1,0 +1,73 @@
+---
+import '../styles/global.css';
+interface Props {
+  title: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#101827" />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <title>{title}</title>
+    <script is:inline>
+      try {
+        const savedTheme = localStorage.getItem('portfolio-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <nav class="shell nav" aria-label="Main navigation">
+        <a class="brand" href="/" aria-label="Rahim Hashemi, home"><span class="brand-mark">RH</span><span>Rahim Hashemi</span></a>
+        <div class="nav-links">
+          <a href="/#projects">Projects</a>
+          <a href="/#engineering">Engineering</a>
+          <a href="/#contact">Contact</a>
+          <button type="button" id="theme-toggle" aria-label="Switch color theme" hidden>Theme</button>
+        </div>
+      </nav>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="shell footer">
+      <span>Rahim Hashemi · Engineering portfolio</span>
+      <a href="https://github.com/rahimhashemi">GitHub profile ↗</a>
+    </footer>
+    <script>
+      const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
+      if (themeButton) {
+        const root = document.documentElement;
+        const currentTheme = () => root.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+        const updateLabel = () => {
+          const label = currentTheme() === 'dark' ? 'Light mode' : 'Dark mode';
+          themeButton.textContent = label;
+          themeButton.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
+        };
+        themeButton.hidden = false;
+        updateLabel();
+        themeButton.addEventListener('click', () => {
+          const nextTheme = currentTheme() === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = nextTheme;
+          try { localStorage.setItem('portfolio-theme', nextTheme); } catch {}
+          updateLabel();
+        });
+        matchMedia('(prefers-color-scheme: light)').addEventListener('change', updateLabel);
+      }
+    </script>
+  </body>
+</html>

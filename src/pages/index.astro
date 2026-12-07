@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+const projects = (await getCollection('projects')).sort((first, second) => first.data.order - second.data.order);
+const expertise = [
+  { title: 'Backend & integration', items: 'Java · Spring Boot · WebFlux · Reactor · REST APIs' },
+  { title: 'Security & consistency', items: 'Spring Security · Authentication · Sessions · PostgreSQL · IBM Db2 · Redis' },
+  { title: 'Reliability & delivery', items: 'Docker · Linux · Maven · GitHub Actions · GitLab CI · Splunk' },
+  { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo · Kafka' },
+];
+---
+<BaseLayout title="Rahim Hashemi | Java Backend Engineer" description="Engineering portfolio focused on Java backend architecture, FinTech, digital banking, security and independent software products.">
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow"><span class="signal"></span> Backend engineering · FinTech</p>
+      <h1 id="hero-title">Secure systems.<br /><span class="accent">Reliable foundations.</span></h1>
+      <p class="hero-intro">I'm Rahim Hashemi, a Java Backend Engineer focused on digital banking, secure APIs, reactive systems and resilient financial integrations.</p>
+      <div class="actions">
+        <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="https://github.com/rahimhashemi">GitHub ↗</a>
+      </div>
+    </div>
+    <aside class="hero-panel" aria-label="Engineering focus">
+      <p class="eyebrow">Engineering focus</p>
+      <div class="focus-row"><span>01</span><div><strong>Secure by design</strong><small>Authentication &amp; session lifecycle</small></div></div>
+      <div class="focus-row"><span>02</span><div><strong>Reliable integrations</strong><small>Reactive APIs &amp; distributed workflows</small></div></div>
+      <div class="focus-row"><span>03</span><div><strong>Evidence-driven decisions</strong><small>Testing, observability &amp; modeling</small></div></div>
+    </aside>
+  </section>
+  <section id="projects" class="shell section">
+    <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects &amp; products</h2></div><p>Open-source engineering and independent products, with clear boundaries between implemented features and future plans.</p></div>
+    <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+  </section>
+  <section id="engineering" class="shell section">
+    <div class="section-heading"><div><p class="eyebrow">How I work</p><h2>Engineering principles</h2></div><p>Pragmatic architecture, maintainable code, critical workflow testing and operational reliability.</p></div>
+    <div class="expertise-grid">{expertise.map(area => <article class="expertise-card"><h3>{area.title}</h3><p>{area.items}</p></article>)}</div>
+    <div class="principles"><p>Design before implementation.</p><p>Document trade-offs.</p><p>Test failure paths.</p><p>Keep operational boundaries explicit.</p></div>
+  </section>
+  <section id="contact" class="shell section">
+    <div class="contact-panel"><div><p class="eyebrow">Get in touch</p><h2>Explore my public work.</h2><p>Find repository documentation, source code and project discussions on GitHub.</p></div><a class="button primary" href="https://github.com/rahimhashemi">Visit GitHub ↗</a></div>
+  </section>
+</BaseLayout>
