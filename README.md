@@ -23,6 +23,8 @@ Use `npm ci` for clean installs. When intentionally changing dependencies, updat
 
 Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Project frontmatter contains focus, domain (market-data, security, discovery or modeling), highlight, conceptual flow and optional public demo or repository URLs. Domain filters progressively enhance the static project list; all projects remain visible without JavaScript. Project marks are decorative portfolio identifiers, not official product logos. Private products have non-sensitive summaries only; do not publish internal source code, credentials or banking system details.
 
+Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
+
 The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
 
 ## Deployment

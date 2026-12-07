@@ -4,7 +4,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import EngineeringSignature from '../components/EngineeringSignature.astro';
 import { profileStructuredData } from '../lib/site';
-const description = 'Engineering portfolio focused on Java backend architecture, FinTech, digital banking, security and independent software products.';
+import { professionalProfile } from '../content/profile';
+import ProfessionalExperience from '../components/ProfessionalExperience.astro';
+import ProfessionalContact from '../components/ProfessionalContact.astro';
+const { name, role, description, introduction, domains } = professionalProfile;
 const projects = (await getCollection('projects')).sort((first, second) => first.data.order - second.data.order);
 const expertise = [
   { title: 'Backend & integration', items: 'Java · Spring Boot · WebFlux · Reactor · REST APIs' },
@@ -13,17 +16,17 @@ const expertise = [
   { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo' },
 ];
 ---
-<BaseLayout title="Rahim Hashemi | Java Backend Engineer" description={description} socialType="profile" structuredData={profileStructuredData(Astro.site, description)}>
+<BaseLayout title={name + " | " + role} description={description} socialType="profile" structuredData={profileStructuredData(Astro.site, description)}>
   <section class="shell hero" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow"><span class="signal"></span> Engineering portfolio · FinTech</p>
-      <h1 id="hero-title">Rahim Hashemi</h1>
-      <p class="hero-role">Java Backend Engineer</p>
-      <p class="hero-intro">I build secure, reliable backend systems for digital banking and financial services, with a focus on reactive APIs, authentication and resilient integrations.</p>
-      <ul class="hero-domains" aria-label="Areas of expertise"><li>Digital banking</li><li>Backend architecture</li><li>Application security</li></ul>
+      <h1 id="hero-title">{name}</h1>
+      <p class="hero-role">{role}</p>
+      <p class="hero-intro">{introduction}</p>
+      <ul class="hero-domains" aria-label="Areas of expertise">{domains.map(domain => <li>{domain}</li>)}</ul>
       <div class="actions">
         <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
-        <a class="button secondary" href="https://github.com/rahimhashemi">GitHub ↗</a>
+        <a class="button secondary" href="#experience">Professional experience</a>
       </div>
     </div>
     <EngineeringSignature />
@@ -32,21 +35,11 @@ const expertise = [
     <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects &amp; products</h2></div><p>Open-source engineering and independent products, with clear boundaries between implemented features and future plans.</p></div>
     <ProjectShowcase projects={projects} />
   </section>
-  <section id="experience" class="shell section">
-    <div class="section-heading"><div><p class="eyebrow">Professional focus</p><h2>Digital banking engineering</h2></div><p>Financial workflows, reactive services and operational reliability.</p></div>
-    <div class="experience-grid">
-      <article class="experience-card"><span class="eyebrow">01 · Financial workflows</span><h3>Banking &amp; integrations</h3><p>Backend APIs, payment integrations and distributed workflows with explicit validation and failure handling.</p></article>
-      <article class="experience-card"><span class="eyebrow">02 · Architecture</span><h3>Reactive systems</h3><p>Java, Spring WebFlux and Reactor, with attention to data consistency and resilient external service boundaries.</p></article>
-      <article class="experience-card"><span class="eyebrow">03 · Operations</span><h3>Reliability &amp; observability</h3><p>Automated tests, deployment workflows, service monitoring and investigation of integration failures.</p></article>
-    </div>
-    <p class="small-note experience-note">Professional focus areas only; employer-specific systems, customer data and internal implementation details are not published.</p>
-  </section>
+  <ProfessionalExperience projects={projects} />
   <section id="engineering" class="shell section">
     <div class="section-heading"><div><p class="eyebrow">Technical toolkit</p><h2>Engineering stack</h2></div><p>Technologies and methods across backend development, delivery and data modeling.</p></div>
     <div class="expertise-grid">{expertise.map(area => <article class="expertise-card"><h3>{area.title}</h3><p>{area.items}</p></article>)}</div>
     <div class="principles" aria-label="Engineering principles"><span class="eyebrow">Working principles</span><p>Design before implementation.</p><p>Document trade-offs.</p><p>Test failure paths.</p><p>Keep operational boundaries explicit.</p></div>
   </section>
-  <section id="contact" class="shell section">
-    <div class="contact-panel"><div><p class="eyebrow">Get in touch</p><h2>Explore my public work.</h2><p>Find repository documentation, source code and project discussions on GitHub.</p></div><a class="button primary" href="https://github.com/rahimhashemi">Visit GitHub ↗</a></div>
-  </section>
+  <ProfessionalContact />
 </BaseLayout>

@@ -56,6 +56,34 @@ test('sitemap, robots, canonical metadata and structured data agree', async ({ p
   }
 });
 
+test('professional identity, related evidence and public contact remain consistent', async ({ page }) => {
+  await page.goto('/');
+  const name = await page.locator('h1').innerText();
+  const role = await page.locator('.hero-role').innerText();
+  const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
+  const person = data['@graph'].find((entry: { '@type': string }) => entry['@type'] === 'Person');
+  expect(person.name).toBe(name);
+  expect(person.jobTitle).toBe(role);
+  const github = 'https://github.com/rahimhashemi';
+  expect(person.sameAs).toEqual([github]);
+  await page.getByRole('link', { name: 'Professional experience', exact: true }).click();
+  await expect(page).toHaveURL(/#experience$/);
+  const experience = page.locator('#experience');
+  await expect(experience.getByRole('article')).toHaveCount(3);
+  for (const [title, path] of [
+    ['CoinScope', '/projects/coinscope/'],
+    ['Secure Auth Service', '/projects/secure-auth-service/'],
+    ['FreelanceHunter', '/projects/freelancehunter/'],
+  ] as const) {
+    await expect(experience.getByRole('link', { name: 'Explore ' + title, exact: true })).toHaveAttribute('href', path);
+  }
+  const contact = page.locator('#contact');
+  await expect(contact.getByRole('link', { name: 'View GitHub profile', exact: true })).toHaveAttribute('href', github);
+  await expect(contact.getByRole('link', { name: 'Browse project case studies' })).toHaveAttribute('href', '#projects');
+  await expect(contact.getByRole('list', { name: 'Collaboration topics' }).getByRole('listitem')).toHaveCount(4);
+  await expect(contact.locator('form')).toHaveCount(0);
+});
+
 test('social preview is a decodable, size-bounded PNG with declared dimensions', async ({ page, request }) => {
   const response = await request.get('/social-preview.png');
   expect(response.ok()).toBeTruthy();

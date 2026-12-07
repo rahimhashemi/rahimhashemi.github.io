@@ -92,3 +92,18 @@
   .featured-copy .actions .button { max-width: 100%; }
   .signature-bottom { overflow-wrap: anywhere; }
 }
+
+/* Professional evidence and contact. */
+.experience-card { display: flex; flex-direction: column; min-width: 0; overflow-wrap: anywhere; }
+.experience-evidence { display: grid; gap: .55rem; margin-top: auto; padding-top: 1.2rem; }
+.experience-evidence .evidence-label { border-top: 1px solid var(--line); padding-top: .9rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
+.experience-evidence p:not(.evidence-label) { font-size: .9rem; }
+.experience-evidence a { font-size: .9rem; justify-self: start; }
+.professional-contact { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+.collaboration-topics { margin-top: 1.1rem; }
+.contact-actions { display: grid; gap: .75rem; }
+.contact-actions .button { min-width: 0; text-align: center; }
+.contact-actions .small-note { margin-top: .25rem; }
+@media (max-width: 760px) {
+  .professional-contact { grid-template-columns: minmax(0, 1fr); }
+}
