@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectShowcase from '../components/ProjectShowcase.astro';
 import EngineeringSignature from '../components/EngineeringSignature.astro';
+import { profileStructuredData } from '../lib/site';
+const description = 'Engineering portfolio focused on Java backend architecture, FinTech, digital banking, security and independent software products.';
 const projects = (await getCollection('projects')).sort((first, second) => first.data.order - second.data.order);
 const expertise = [
   { title: 'Backend & integration', items: 'Java · Spring Boot · WebFlux · Reactor · REST APIs' },
@@ -11,7 +13,7 @@ const expertise = [
   { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo' },
 ];
 ---
-<BaseLayout title="Rahim Hashemi | Java Backend Engineer" description="Engineering portfolio focused on Java backend architecture, FinTech, digital banking, security and independent software products.">
+<BaseLayout title="Rahim Hashemi | Java Backend Engineer" description={description} socialType="profile" structuredData={profileStructuredData(Astro.site, description)}>
   <section class="shell hero" aria-labelledby="hero-title">
     <div>
       <p class="eyebrow"><span class="signal"></span> Engineering portfolio · FinTech</p>
