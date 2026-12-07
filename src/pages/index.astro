@@ -2,20 +2,25 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
+import FeaturedProject from '../components/FeaturedProject.astro';
 const projects = (await getCollection('projects')).sort((first, second) => first.data.order - second.data.order);
+const featuredProject = projects.find(project => project.id === 'coinscope');
+const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
 const expertise = [
   { title: 'Backend & integration', items: 'Java · Spring Boot · WebFlux · Reactor · REST APIs' },
-  { title: 'Security & consistency', items: 'Spring Security · Authentication · Sessions · PostgreSQL · IBM Db2 · Redis' },
+  { title: 'Security & consistency', items: 'Spring Security · Authentication · Sessions · PostgreSQL · IBM Db2 · Redis · Kafka' },
   { title: 'Reliability & delivery', items: 'Docker · Linux · Maven · GitHub Actions · GitLab CI · Splunk' },
-  { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo · Kafka' },
+  { title: 'Data & modeling', items: 'Python · Statistical modeling · Monte Carlo' },
 ];
 ---
 <BaseLayout title="Rahim Hashemi | Java Backend Engineer" description="Engineering portfolio focused on Java backend architecture, FinTech, digital banking, security and independent software products.">
   <section class="shell hero" aria-labelledby="hero-title">
     <div>
-      <p class="eyebrow"><span class="signal"></span> Backend engineering · FinTech</p>
-      <h1 id="hero-title">Secure systems.<br /><span class="accent">Reliable foundations.</span></h1>
-      <p class="hero-intro">I'm Rahim Hashemi, a Java Backend Engineer focused on digital banking, secure APIs, reactive systems and resilient financial integrations.</p>
+      <p class="eyebrow"><span class="signal"></span> Engineering portfolio · FinTech</p>
+      <h1 id="hero-title">Rahim Hashemi</h1>
+      <p class="hero-role">Java Backend Engineer</p>
+      <p class="hero-intro">I build secure, reliable backend systems for digital banking and financial services, with a focus on reactive APIs, authentication and resilient integrations.</p>
+      <ul class="hero-domains" aria-label="Areas of expertise"><li>Digital banking</li><li>Backend architecture</li><li>Application security</li></ul>
       <div class="actions">
         <a class="button primary" href="#projects">Explore my projects <span aria-hidden="true">↓</span></a>
         <a class="button secondary" href="https://github.com/rahimhashemi">GitHub ↗</a>
@@ -30,7 +35,17 @@ const expertise = [
   </section>
   <section id="projects" class="shell section">
     <div class="section-heading"><div><p class="eyebrow">Selected work</p><h2>Projects &amp; products</h2></div><p>Open-source engineering and independent products, with clear boundaries between implemented features and future plans.</p></div>
-    <div class="project-grid">{projects.map(project => <ProjectCard project={project} />)}</div>
+    {featuredProject && <FeaturedProject project={featuredProject} />}
+    <div class="project-grid">{otherProjects.map(project => <ProjectCard project={project} />)}</div>
+  </section>
+  <section id="experience" class="shell section">
+    <div class="section-heading"><div><p class="eyebrow">Professional focus</p><h2>Digital banking engineering</h2></div><p>Building financial software where security, consistency and operational reliability matter.</p></div>
+    <div class="experience-grid">
+      <article class="experience-card"><span class="eyebrow">01 · Financial workflows</span><h3>Banking &amp; integrations</h3><p>Backend APIs, payment integrations and distributed workflows with explicit validation and failure handling.</p></article>
+      <article class="experience-card"><span class="eyebrow">02 · Architecture</span><h3>Reactive systems</h3><p>Java, Spring WebFlux and Reactor, with attention to data consistency and resilient external service boundaries.</p></article>
+      <article class="experience-card"><span class="eyebrow">03 · Operations</span><h3>Reliability &amp; observability</h3><p>Automated tests, deployment workflows, service monitoring and investigation of integration failures.</p></article>
+    </div>
+    <p class="small-note experience-note">Professional focus areas only; employer-specific systems, customer data and internal implementation details are not published.</p>
   </section>
   <section id="engineering" class="shell section">
     <div class="section-heading"><div><p class="eyebrow">How I work</p><h2>Engineering principles</h2></div><p>Pragmatic architecture, maintainable code, critical workflow testing and operational reliability.</p></div>

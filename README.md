@@ -1,6 +1,6 @@
 # Rahim Hashemi — Portfolio
 
-Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, six project overviews, light/dark themes and GitHub Pages deployment.
+Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, a featured CoinScope section, six technical case studies, conceptual architecture flows, professional focus areas, light/dark themes and GitHub Pages deployment.
 
 ## Development
 
@@ -18,7 +18,7 @@ The initial scaffold does not include a lockfile. Generate and commit package-lo
 
 ## Content
 
-Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Private products have descriptive overviews only; do not publish internal source code, credentials or banking system details.
+Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Project frontmatter contains focus, highlight, conceptual flow and optional public demo or repository URLs. Private products have non-sensitive summaries only; do not publish internal source code, credentials or banking system details.
 
 ## Deployment
 
@@ -28,6 +28,6 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Next steps
 
-- Commit a dependency lockfile and verify the first deployment.
-- Add a sitemap, reviewed architecture diagrams and approved product screenshots.
-- Expand project overviews into evidence-backed case studies.
+- Commit a dependency lockfile and switch CI to npm ci.
+- Add a sitemap, approved real product screenshots and deeper case-study evidence.
+- Review responsive layouts and accessibility in a browser.

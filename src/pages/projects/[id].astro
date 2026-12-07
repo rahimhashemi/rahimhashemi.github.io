@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
 export async function getStaticPaths() {
   const projects = await getCollection('projects');
   return projects.map(project => ({ params: { id: project.id }, props: { project } }));
@@ -9,7 +10,7 @@ export async function getStaticPaths() {
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { Content } = await render(project);
-const { title, summary, category, status, technologies, repository } = project.data;
+const { title, summary, category, status, technologies, repository, demo, flow, highlight, focus } = project.data;
 ---
 <BaseLayout title={title + ' | Rahim Hashemi'} description={summary}>
   <article class="shell detail">
@@ -17,10 +18,16 @@ const { title, summary, category, status, technologies, repository } = project.d
     <div class="detail-heading">
       <p class="eyebrow">{category} · {status}</p>
       <h1>{title}</h1>
+      <p class="project-focus">{focus}</p>
       <p class="hero-intro">{summary}</p>
       <ul class="tags" aria-label="Technologies">{technologies.map(technology => <li>{technology}</li>)}</ul>
-      {repository && <a class="button primary" href={repository}>View repository ↗</a>}
+      <div class="detail-actions">
+        {repository && <a class="button primary" href={repository}>View repository ↗</a>}
+        {demo && <a class="button primary" href={demo}>Visit public beta ↗</a>}
+      </div>
     </div>
+    <div class="case-evidence"><p class="eyebrow">Engineering highlight</p><p>{highlight}</p></div>
+    <ArchitectureFlow steps={flow} />
     <div class="prose"><Content /></div>
   </article>
 </BaseLayout>

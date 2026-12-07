@@ -1,0 +1,22 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ArchitectureFlow from './ArchitectureFlow.astro';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { title, summary, status, technologies, demo, flow, highlight } = project.data;
+---
+<article class="featured-project">
+  <div class="featured-copy">
+    <div class="card-meta"><p class="eyebrow">Featured product · FinTech</p><span class="status">{status}</span></div>
+    <h3>{title}</h3>
+    <p>{summary}</p>
+    <div class="featured-evidence"><strong>6</strong><span>Iranian exchange integrations<br />{highlight}</span></div>
+    <ul class="tags" aria-label="Technologies">{technologies.map(technology => <li>{technology}</li>)}</ul>
+    <div class="actions">
+      <a class="button primary" href={'/projects/' + project.id + '/'}>Read case study →</a>
+      {demo && <a class="button secondary" href={demo}>Visit public beta ↗</a>}
+    </div>
+    <p class="small-note">Private source code. Market estimates are not guaranteed executable trades. Live availability may vary.</p>
+  </div>
+  <ArchitectureFlow steps={flow} />
+</article>

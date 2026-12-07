@@ -11,6 +11,10 @@ const projects = defineCollection({
     technologies: z.array(z.string()),
     order: z.number(),
     repository: z.string().url().optional(),
+    demo: z.string().url().optional(),
+    focus: z.string(),
+    flow: z.array(z.string()).min(2),
+    highlight: z.string(),
   }),
 });
 
