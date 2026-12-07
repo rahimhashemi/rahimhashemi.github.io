@@ -1,0 +1,42 @@
+---
+import type { CollectionEntry } from 'astro:content';
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { gallery } = project.data;
+---
+{gallery.length > 0 && (
+  <section id="visual-evidence" class="project-gallery" aria-labelledby="visual-evidence-title">
+    <p class="eyebrow">Project showcase</p>
+    <h2 id="visual-evidence-title">Visual evidence</h2>
+    <div class="gallery-grid">
+      {gallery.map(item => {
+        const imagePath = '/project-media/' + encodeURIComponent(project.id) + '/' + item.file;
+        return (
+          <figure class="gallery-item">
+            <img src={imagePath} alt={item.alt} width={item.width} height={item.height} loading="lazy" decoding="async" />
+            <figcaption>
+              <p class="eyebrow">{item.kind === 'screenshot' ? 'Product screenshot' : 'Published report'}</p>
+              <h3>{item.title}</h3>
+              <p class="gallery-caption">{item.caption}</p>
+              <div class="gallery-links">
+                <a class="text-link" href={imagePath}>Open full-size image: {item.title}</a>
+                {item.source && <a class="text-link" href={item.source}>Original source: {item.title}</a>}
+              </div>
+            </figcaption>
+          </figure>
+        );
+      })}
+    </div>
+  </section>
+)}
+<style>
+  .project-gallery { margin-block: 2rem; }
+  .project-gallery h2 { font-size: 1.65rem; margin-block: .5rem 1rem; }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+  .gallery-item { min-width: 0; margin: 0; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; padding: 1rem; }
+  .gallery-item img { display: block; max-width: 100%; height: auto; margin-inline: auto; border-radius: 6px; }
+  .gallery-item figcaption { display: grid; gap: .6rem; padding-top: 1rem; overflow-wrap: anywhere; }
+  .gallery-item h3 { font-size: 1.15rem; }
+  .gallery-caption { color: var(--muted); font-size: .9rem; }
+  .gallery-links { display: flex; flex-wrap: wrap; gap: .6rem 1rem; font-size: .85rem; }
+</style>

@@ -10,6 +10,15 @@ repository: "https://github.com/rahimhashemi/champions-path"
 focus: "Probabilistic modeling & simulation"
 flow: ["Historical match data","Calibrate probabilities","Simulate tournament","Summarize uncertainty"]
 highlight: "3.2% lower log loss versus raw Elo on 144 validation matches."
+gallery:
+  - file: calibration.svg
+    kind: report
+    title: "Probability calibration"
+    alt: "Calibration plot comparing predicted probability with observed frequency. Blue points rise from the lower left toward the upper right, with a dashed diagonal reference."
+    caption: "Original calibration chart from the public Champions Path backtest report. It compares predicted probabilities with observed frequencies; the dashed diagonal represents ideal calibration. The chart is descriptive evidence, not proof of tournament-level forecast accuracy."
+    width: 560
+    height: 560
+    source: "https://github.com/rahimhashemi/champions-path/blob/e7533262078843290591061e23cca1506377dbae/reports/calibration.svg"
 ---
 
 ## Problem

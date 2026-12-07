@@ -5,7 +5,7 @@ import ProjectMark from './ProjectMark.astro';
 import { projectPath } from '../lib/site';
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
-const { title, summary, status, technologies, demo, flow, highlight, domain } = project.data;
+const { title, summary, status, technologies, demo, flow, highlight, domain, gallery } = project.data;
 ---
 <article class="featured-project" data-project-domain={domain}>
   <div class="featured-copy">
@@ -16,6 +16,7 @@ const { title, summary, status, technologies, demo, flow, highlight, domain } = 
     <ul class="tags" aria-label="Technologies">{technologies.map(technology => <li>{technology}</li>)}</ul>
     <div class="actions">
       <a class="button primary" href={projectPath(project.id)}>Read case study →</a>
+      {gallery.length > 0 && <a class="button secondary" href={projectPath(project.id) + "#visual-evidence"}>Visual evidence</a>}
       {demo && <a class="button secondary" href={demo}>Visit public beta ↗</a>}
     </div>
     <p class="small-note">Private source code. Market estimates are not guaranteed executable trades. Live availability may vary.</p>
