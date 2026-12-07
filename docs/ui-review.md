@@ -14,6 +14,8 @@ Run `npm run check`, `npm run build` and `npm run preview`.
 - Enable reduced motion and confirm hover movement and smooth scrolling are disabled.
 - Open each case study, verify its project mark and architecture flow, and check links to public repositories and the documented public beta.
 
+- On case studies with visual evidence, check image scaling, captions, full-size links and keyboard navigation in both themes. Pages without approved media must not show empty galleries.
+
 ## Content boundaries
 
 The RH signature and project marks are decorative, not a portrait or official brand assets. Architecture flows are conceptual. Real product screenshots, verified contact details and employment history require approval before publication.

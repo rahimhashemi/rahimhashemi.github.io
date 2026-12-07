@@ -25,6 +25,8 @@ Edit Markdown files in src/content/projects/ to update project summaries and det
 
 Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
 
+Optional project galleries display approved screenshots and sourced report images. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
+
 The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
 
 ## Deployment
@@ -35,5 +37,5 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Next steps
 
-- Add approved real product screenshots and deeper case-study evidence.
+- Populate project galleries with approved real product screenshots and deeper case-study evidence.
 - Review both themes, keyboard filters, reduced motion and responsive layouts in a browser. See [UI review checklist](docs/ui-review.md).

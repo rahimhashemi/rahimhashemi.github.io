@@ -101,6 +101,44 @@ test('social preview is a decodable, size-bounded PNG with declared dimensions',
   expect(dimensions).toEqual({ width: 1200, height: 630 });
 });
 
+test('project visual evidence uses local, decodable images and accessible source links', async ({ page, request }) => {
+  await page.goto('/');
+  const evidenceLink = page.getByRole('link', { name: 'Visual evidence', exact: true });
+  await expect(evidenceLink).toHaveAttribute('href', '/projects/champions-path/#visual-evidence');
+  await evidenceLink.click();
+  await expect(page).toHaveURL(/\/projects\/champions-path\/#visual-evidence$/);
+  const gallery = page.getByRole('region', { name: 'Visual evidence' });
+  await expect(gallery).toBeVisible();
+  await expect(gallery.getByText('Published report', { exact: true })).toBeVisible();
+  await expect(gallery.getByRole('link', { name: 'Original source: Probability calibration' })).toHaveAttribute('href', 'https://github.com/rahimhashemi/champions-path/blob/e7533262078843290591061e23cca1506377dbae/reports/calibration.svg');
+  for (const path of projectPaths) {
+    await page.goto(path);
+    const section = page.locator('#visual-evidence');
+    if (path === '/projects/champions-path/') await expect(section).toHaveCount(1);
+    else await expect(section).toHaveCount(0);
+    for (const figure of await section.locator('figure').all()) {
+      const image = figure.locator('img');
+      await expect(image).toHaveAttribute('alt', /\S+/);
+      await expect(image).toHaveAttribute('loading', 'lazy');
+      await expect(image).toHaveAttribute('decoding', 'async');
+      const src = await image.getAttribute('src');
+      expect(src).toMatch(/^\/project-media\//);
+      const response = await request.get(src!);
+      expect(response.ok()).toBeTruthy();
+      expect(response.headers()['content-type']).toMatch(/^image\//);
+      expect((await response.body()).length).toBeLessThanOrEqual(500 * 1024);
+      await image.scrollIntoViewIfNeeded();
+      const dimensions = await image.evaluate(async (element: HTMLImageElement) => {
+        await element.decode();
+        return { width: element.naturalWidth, height: element.naturalHeight };
+      });
+      expect(dimensions.width).toBe(Number(await image.getAttribute('width')));
+      expect(dimensions.height).toBe(Number(await image.getAttribute('height')));
+      await expect(figure.getByRole('link', { name: /^Open full-size image:/ })).toHaveAttribute('href', src!);
+    }
+  }
+});
+
 test('internal links and fragment targets resolve on every page', async ({ page, request, baseURL }) => {
   const localOrigin = new URL(baseURL!).origin;
   const destinations = new Map<string, Set<string>>();
@@ -170,6 +208,9 @@ test('all case studies remain discoverable without JavaScript', async ({ browser
     await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
     await expect(page.locator('.project-toolbar')).toBeHidden();
     await expect(page.locator('#theme-toggle')).toBeHidden();
+    await page.goto('/projects/champions-path/');
+    await expect(page.getByRole('region', { name: 'Visual evidence' })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Open full-size image: Probability calibration' })).toHaveAttribute('href', '/project-media/champions-path/calibration.svg');
   } finally {
     await context.close();
   }

@@ -1,6 +1,20 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const galleryItem = z.object({
+  file: z.string().regex(/^[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|svg)$/),
+  kind: z.enum(['screenshot', 'report']),
+  title: z.string().trim().min(1),
+  alt: z.string().trim().min(1),
+  caption: z.string().trim().min(1),
+  width: z.number().int().positive(),
+  height: z.number().int().positive(),
+  source: z.string().url().refine(url => url.startsWith('https://')).optional(),
+}).refine(item => item.kind !== 'report' || Boolean(item.source), {
+  message: 'Report images require a public source URL',
+  path: ['source'],
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -16,6 +30,7 @@ const projects = defineCollection({
     domain: z.enum(['market-data', 'security', 'discovery', 'modeling']),
     flow: z.array(z.string()).min(2),
     highlight: z.string(),
+    gallery: z.array(galleryItem).max(8).default([]),
   }),
 });
 

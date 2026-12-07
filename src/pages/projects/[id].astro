@@ -4,6 +4,7 @@ import type { CollectionEntry } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ArchitectureFlow from '../../components/ArchitectureFlow.astro';
 import ProjectMark from '../../components/ProjectMark.astro';
+import ProjectGallery from '../../components/ProjectGallery.astro';
 import { projectStructuredData } from '../../lib/site';
 import { professionalProfile } from '../../content/profile';
 export async function getStaticPaths() {
@@ -31,6 +32,7 @@ const { title, summary, category, status, technologies, repository, demo, flow, 
     </div>
     <div class="case-evidence"><p class="eyebrow">Engineering highlight</p><p>{highlight}</p></div>
     <ArchitectureFlow steps={flow} />
+    <ProjectGallery project={project} />
     <div class="prose"><Content /></div>
   </article>
 </BaseLayout>
