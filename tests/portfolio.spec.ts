@@ -328,3 +328,87 @@ test('Persian pages and language navigation work without JavaScript', async ({ b
     await expect(page).toHaveURL(/\/projects\/champions-path\/$/);
   } finally { await context.close(); }
 });
+
+test('published pages load without runtime errors, failed assets or third-party requests', async ({ page, baseURL }) => {
+  const localOrigin = new URL(baseURL!).origin;
+  const externalRequests: string[] = [];
+  const runtimeErrors: string[] = [];
+  const failedResponses: string[] = [];
+  page.on('request', request => {
+    const url = new URL(request.url());
+    if ((url.protocol === 'http:' || url.protocol === 'https:') && url.origin !== localOrigin) {
+      externalRequests.push(request.url());
+    }
+  });
+  page.on('pageerror', error => runtimeErrors.push(error.message));
+  page.on('response', response => {
+    if (response.status() >= 400) failedResponses.push(response.status() + ' ' + response.url());
+  });
+  for (const path of paths) {
+    const response = await page.goto(path, { waitUntil: 'load' });
+    expect(response?.ok(), path).toBeTruthy();
+    await page.locator('footer').scrollIntoViewIfNeeded();
+    const unsafeLinks = await page.locator('a[href]').evaluateAll(anchors => anchors.flatMap(anchor => {
+      const href = anchor.getAttribute('href') ?? '';
+      try {
+        const url = new URL(href, document.baseURI);
+        return (url.username || url.password || (url.origin !== location.origin && url.protocol !== 'https:')) ? [href] : [];
+      } catch {
+        return [href];
+      }
+    }));
+    expect(unsafeLinks, path).toEqual([]);
+    expect(externalRequests, path).toEqual([]);
+    expect(runtimeErrors, path).toEqual([]);
+    expect(failedResponses, path).toEqual([]);
+  }
+});
+
+test('missing routes return a bilingual, non-indexable recovery page without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const path of ['/missing-portfolio-page/', '/fa/missing-portfolio-page/']) {
+      const response = await page.goto(path);
+      expect(response?.status(), path).toBe(404);
+      await expect(page.getByRole('heading', { level: 1, name: 'Page not found' })).toBeVisible();
+      await expect(page.getByRole('heading', { name: 'صفحه پیدا نشد' })).toBeVisible();
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+      await expect(page.locator('link[rel="canonical"], link[hreflang]')).toHaveCount(0);
+      await expect(page.getByRole('link', { name: 'English homepage' })).toHaveAttribute('href', '/');
+      await expect(page.getByRole('link', { name: 'صفحه اصلی فارسی' })).toHaveAttribute('href', '/fa/');
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+    await page.getByRole('link', { name: 'صفحه اصلی فارسی' }).click();
+    await expect(page).toHaveURL(/\/fa\/$/);
+  } finally {
+    await context.close();
+  }
+});
+
+test('recovery page passes automated accessibility checks in both themes', async ({ page }) => {
+  for (const colorScheme of ['dark', 'light'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    await page.goto('/missing-portfolio-page/');
+    const result = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+    expect(result.violations.map(violation => violation.id), colorScheme).toEqual([]);
+  }
+});
+
+test('capture bilingual homepages for manual visual review', async ({ page }, testInfo) => {
+  test.setTimeout(60_000);
+  for (const colorScheme of ['dark', 'light'] as const) {
+    await page.emulateMedia({ colorScheme, reducedMotion: 'reduce' });
+    for (const width of [390, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      for (const [locale, path] of [['en', '/'], ['fa', '/fa/']] as const) {
+        await page.goto(path);
+        await page.evaluate(() => document.fonts.ready.then(() => undefined));
+        const name = locale + '-' + colorScheme + '-' + width;
+        const screenshotPath = testInfo.outputPath(name + '.png');
+        await page.screenshot({ path: screenshotPath, fullPage: true, animations: 'disabled' });
+        await testInfo.attach(name, { path: screenshotPath, contentType: 'image/png' });
+      }
+    }
+  }
+});

@@ -34,3 +34,11 @@ The production pipeline generates the PDF after Astro build and Chromium install
 ## Dependency reproducibility
 
 The committed `package-lock.json` fixes the resolved dependency graph and package integrity hashes. CI always runs `npm ci` and fails if the lockfile is missing or incompatible with `package.json`; it never falls back to `npm install`. For intentional dependency changes, use `npm install` locally and commit the updated manifest and lockfile together. Node.js and the runner image are not pinned to exact patch versions, so this is dependency reproducibility rather than a guarantee of byte-identical builds. No workflow writes to the repository. Browser test reports and failure traces are retained for diagnosis. Deployment depends on the entire build job.
+
+## Production readiness
+
+The browser suite additionally checks that all sixteen published pages load without uncaught JavaScript exceptions, HTTP error responses or third-party HTTP(S) requests during navigation. External anchor destinations must use HTTPS without embedded credentials; repository, demo and report URLs are validated at content load time. These checks do not prove that external destinations are reachable or that the site is free of vulnerabilities.
+
+A static bilingual `404.html` provides recovery links without JavaScript, is marked noindex, and is excluded from the sitemap. CI tests missing routes in the local preview. The deployed GitHub Pages behavior must also be verified.
+
+The Playwright report and test-results artifact include eight full-page homepage screenshots (English/Persian, dark/light, 390/1440 px). These are review evidence, not pixel-diff assertions. See [production readiness](production-readiness.md) for the release acceptance criteria.

@@ -1,6 +1,16 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Public links must use HTTPS and must not embed credentials.
+const publicHttpsUrl = z.string().url().refine(value => {
+  try {
+    const url = new URL(value);
+    return url.protocol === 'https:' && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}, { message: 'Use a public HTTPS URL without embedded credentials' });
+
 const galleryItem = z.object({
   file: z.string().regex(/^[a-z0-9][a-z0-9-]*\.(?:png|jpe?g|webp|svg)$/),
   kind: z.enum(['screenshot', 'report']),
@@ -9,7 +19,7 @@ const galleryItem = z.object({
   caption: z.string().trim().min(1),
   width: z.number().int().positive(),
   height: z.number().int().positive(),
-  source: z.string().url().refine(url => url.startsWith('https://')).optional(),
+  source: publicHttpsUrl.optional(),
 }).refine(item => item.kind !== 'report' || Boolean(item.source), {
   message: 'Report images require a public source URL',
   path: ['source'],
@@ -24,8 +34,8 @@ const projects = defineCollection({
     status: z.string(),
     technologies: z.array(z.string()),
     order: z.number(),
-    repository: z.string().url().optional(),
-    demo: z.string().url().optional(),
+    repository: publicHttpsUrl.optional(),
+    demo: publicHttpsUrl.optional(),
     focus: z.string(),
     domain: z.enum(['market-data', 'security', 'discovery', 'modeling']),
     flow: z.array(z.string()).min(2),

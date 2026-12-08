@@ -1,0 +1,39 @@
+---
+import '../styles/global.css';
+import '../styles/premium.css';
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="description" content="This portfolio page could not be found. Return to the English or Persian homepage." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Page not found | Rahim Hashemi</title>
+  </head>
+  <body>
+    <main class="shell not-found">
+      <p class="eyebrow">404 · Engineering portfolio</p>
+      <h1>Page not found</h1>
+      <p class="hero-intro">The page may have moved, or the address may be incorrect. Return to the portfolio to continue.</p>
+      <section lang="fa" dir="rtl" aria-labelledby="persian-heading" class="persian-message">
+        <h2 id="persian-heading">صفحه پیدا نشد</h2>
+        <p>ممکن است صفحه جابه‌جا شده باشد یا آدرس اشتباه باشد. برای ادامه به صفحه اصلی پورتفولیو برگردید.</p>
+      </section>
+      <nav class="recovery-links" aria-label="Return to portfolio">
+        <a class="button primary" href="/">English homepage</a>
+        <a class="button secondary" href="/fa/" lang="fa" dir="rtl">صفحه اصلی فارسی</a>
+      </nav>
+    </main>
+  </body>
+</html>
+<style>
+  .not-found { max-width: 720px; padding-block: clamp(3rem, 10vw, 7rem); }
+  .not-found h1 { margin-top: .8rem; overflow-wrap: anywhere; }
+  .persian-message { margin-block: 2rem; padding: 1.25rem; border: 1px solid var(--line); background: var(--surface); border-radius: 12px; font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; line-height: 1.85; }
+  .persian-message h2 { font-size: 1.4rem; letter-spacing: normal; margin-bottom: .5rem; }
+  .persian-message p { color: var(--muted); }
+  .recovery-links { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .recovery-links [lang="fa"] { font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
+</style>
