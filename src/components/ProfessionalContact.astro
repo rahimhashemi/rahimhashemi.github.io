@@ -1,5 +1,5 @@
 ---
-import { localeFromPath, localize } from '../lib/i18n';
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
 import { getProfile } from '../content/profile-fa';
 const locale = localeFromPath(Astro.url.pathname);
 const tr = (english: string, persian: string) => localize(locale, english, persian);
