@@ -1,21 +1,25 @@
 ---
-import { professionalProfile } from '../content/profile';
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
+import { getProfile } from '../content/profile-fa';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+const professionalProfile = getProfile(locale);
 ---
 <section id="contact" class="shell section" aria-labelledby="contact-title">
   <div class="contact-panel professional-contact">
     <div>
-      <p class="eyebrow">Professional connections</p>
-      <h2 id="contact-title">Let's talk engineering.</h2>
-      <p>Explore my public work and connect around backend engineering, financial integrations and technical collaboration.</p>
-      <ul class="tags collaboration-topics" aria-label="Collaboration topics">
+      <p class="eyebrow">{tr("Professional connections", "ارتباط حرفه‌ای")}</p>
+      <h2 id="contact-title">{tr("Let's talk engineering.", "درباره مهندسی گفتگو کنیم.")}</h2>
+      <p>{tr("Explore my public work and connect around backend engineering, financial integrations and technical collaboration.", "نمونه کارهای عمومی من را ببینید و درباره مهندسی بک‌اند، یکپارچه‌سازی مالی و همکاری فنی ارتباط برقرار کنید.")}</p>
+      <ul class="tags collaboration-topics" aria-label={tr("Collaboration topics", "زمینه‌های همکاری")}>
         {professionalProfile.collaborationTopics.map(topic => <li>{topic}</li>)}
       </ul>
     </div>
     <div class="contact-actions">
-      <a class="button primary" href={professionalProfile.github}>View GitHub profile <span aria-hidden="true">↗</span></a>
-      <a class="button secondary" href="/resume/">View technical resume</a>
-      <a class="button secondary" href="#projects">Browse project case studies</a>
-      <p class="small-note">GitHub is the public profile link currently listed here. For project-specific feedback, use the relevant public repository.</p>
+      <a class="button primary" href={professionalProfile.github}>{tr('View GitHub profile', 'مشاهده پروفایل گیت‌هاب')} <span aria-hidden="true">↗</span></a>
+      <a class="button secondary" href={localizedPath("/resume/", locale)}>{tr("View technical resume", "مشاهده رزومه فنی")}</a>
+      <a class="button secondary" href="#projects">{tr("Browse project case studies", "مشاهده مطالعات موردی")}</a>
+      <p class="small-note">{tr("GitHub is the public profile link currently listed here. For project-specific feedback, use the relevant public repository.", "در حال حاضر گیت‌هاب تنها پروفایل عمومی معرفی‌شده در سایت است. برای بازخورد پروژه از مخزن عمومی مربوط استفاده کنید.")}</p>
     </div>
   </div>
 </section>

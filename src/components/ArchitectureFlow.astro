@@ -1,12 +1,15 @@
 ---
+import { localeFromPath, localize } from '../lib/i18n';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
 interface Props {
   steps: string[];
 }
 const { steps } = Astro.props;
 ---
 <figure class="architecture-flow">
-  <figcaption><span>Architecture</span><span>Conceptual data flow</span></figcaption>
-  <ol aria-label="Conceptual processing stages">
+  <figcaption><span>{tr("Architecture", "معماری")}</span><span>{tr("Conceptual data flow", "جریان مفهومی داده")}</span></figcaption>
+  <ol aria-label={tr("Conceptual processing stages", "مراحل مفهومی پردازش")}>
     {steps.map((step, index) => <li><span class="flow-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span class="flow-label">{step}</span>{index < steps.length - 1 && <span class="flow-arrow" aria-hidden="true">↓</span>}</li>)}
   </ol>
 </figure>

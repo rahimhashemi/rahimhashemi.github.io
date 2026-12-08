@@ -1,25 +1,28 @@
 ---
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
 import type { CollectionEntry } from 'astro:content';
 import ArchitectureFlow from './ArchitectureFlow.astro';
 import ProjectMark from './ProjectMark.astro';
 import { projectPath } from '../lib/site';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { title, summary, status, technologies, demo, flow, highlight, domain, gallery } = project.data;
 ---
 <article class="featured-project" data-project-domain={domain}>
   <div class="featured-copy">
-    <div class="card-meta"><p class="eyebrow">Featured product · FinTech</p><span class="status">{status}</span></div>
-    <div class="featured-title"><ProjectMark projectId={project.id} /><h3>{title}</h3></div>
+    <div class="card-meta"><p class="eyebrow">{tr("Featured product · FinTech", "محصول منتخب · فناوری مالی")}</p><span class="status">{status}</span></div>
+    <div class="featured-title"><ProjectMark projectId={project.id} /><h3 lang="en" dir="ltr">{title}</h3></div>
     <p>{summary}</p>
-    <div class="featured-evidence"><strong>6</strong><span>Iranian exchange integrations<br />{highlight}</span></div>
-    <ul class="tags" aria-label="Technologies">{technologies.map(technology => <li>{technology}</li>)}</ul>
+    <div class="featured-evidence"><strong>{tr('6', '۶')}</strong><span>{tr('Iranian exchange integrations', 'اتصال به صرافی ایرانی')}<br />{highlight}</span></div>
+    <ul class="tags" aria-label={tr("Technologies", "فناوری‌ها")}>{technologies.map(technology => <li lang="en" dir="ltr">{technology}</li>)}</ul>
     <div class="actions">
-      <a class="button primary" href={projectPath(project.id)}>Read case study →</a>
-      {gallery.length > 0 && <a class="button secondary" href={projectPath(project.id) + "#visual-evidence"}>Visual evidence</a>}
-      {demo && <a class="button secondary" href={demo}>Visit public beta ↗</a>}
+      <a class="button primary" href={localizedPath(projectPath(project.id), locale)}>{tr("Read case study →", "مطالعه موردی ←")}</a>
+      {gallery.length > 0 && <a class="button secondary" href={localizedPath(projectPath(project.id), locale) + "#visual-evidence"}>{tr("Visual evidence", "شواهد بصری")}</a>}
+      {demo && <a class="button secondary" href={demo}>{tr("Visit public beta ↗", "مشاهده نسخه بتای عمومی ↗")}</a>}
     </div>
-    <p class="small-note">Private source code. Market estimates are not guaranteed executable trades. Live availability may vary.</p>
+    <p class="small-note">{tr("Private source code. Market estimates are not guaranteed executable trades. Live availability may vary.", "کد منبع خصوصی است. برآورد بازار تضمین اجرای معامله نیست و دسترسی زنده ممکن است تغییر کند.")}</p>
   </div>
   <ArchitectureFlow steps={flow} />
 </article>

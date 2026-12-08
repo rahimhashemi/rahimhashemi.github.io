@@ -1,0 +1,37 @@
+---
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
+import { renderLocalizedProject } from '../lib/projects';
+import type { CollectionEntry } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ArchitectureFlow from './ArchitectureFlow.astro';
+import ProjectMark from './ProjectMark.astro';
+import ProjectGallery from './ProjectGallery.astro';
+import { projectStructuredData } from '../lib/site';
+import { getProfile } from '../content/profile-fa';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+interface Props { project: CollectionEntry<'projects'> }
+const { project } = Astro.props;
+const { Content } = await renderLocalizedProject(project, locale);
+const { title, summary, category, status, technologies, repository, demo, flow, highlight, focus } = project.data;
+---
+<BaseLayout title={title + ' | ' + getProfile(locale).name} description={summary} structuredData={projectStructuredData(Astro.site, project, locale)}>
+  <article class="shell detail">
+    <a class="text-link" href={localizedPath("/", locale) + "#projects"}>{tr("← All projects", "→ همه پروژه‌ها")}</a>
+    <div class="detail-heading">
+      <p class="eyebrow">{category === 'Public repository' ? tr(category, 'مخزن عمومی') : tr(category, 'محصول خصوصی')} · {status}</p>
+      <div class="detail-title"><ProjectMark projectId={project.id} /><h1 lang="en" dir="ltr">{title}</h1></div>
+      <p class="project-focus">{focus}</p>
+      <p class="hero-intro">{summary}</p>
+      <ul class="tags" aria-label={tr("Technologies", "فناوری‌ها")}>{technologies.map(technology => <li lang="en" dir="ltr">{technology}</li>)}</ul>
+      <div class="detail-actions">
+        {repository && <a class="button primary" href={repository}>{tr("View repository ↗", "مشاهده مخزن ↗")}</a>}
+        {demo && <a class="button primary" href={demo}>{tr("Visit public beta ↗", "مشاهده نسخه بتای عمومی ↗")}</a>}
+      </div>
+    </div>
+    <div class="case-evidence"><p class="eyebrow">{tr("Engineering highlight", "نکته مهندسی")}</p><p>{highlight}</p></div>
+    <ArchitectureFlow steps={flow} />
+    <ProjectGallery project={project} />
+    <div class="prose"><Content /></div>
+  </article>
+</BaseLayout>

@@ -1,7 +1,11 @@
 ---
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
 import type { CollectionEntry } from 'astro:content';
-import { professionalProfile } from '../content/profile';
+import { getProfile } from '../content/profile-fa';
 import { projectPath } from '../lib/site';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+const professionalProfile = getProfile(locale);
 
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
@@ -13,8 +17,8 @@ const areas = professionalProfile.experienceAreas.map(area => {
 ---
 <section id="experience" class="shell section" aria-labelledby="experience-title">
   <div class="section-heading">
-    <div><p class="eyebrow">Professional experience</p><h2 id="experience-title">Backend engineering for financial systems</h2></div>
-    <p>My professional focus spans financial workflows, secure service design and operational reliability. Independent projects illustrate related engineering decisions.</p>
+    <div><p class="eyebrow">{tr("Professional experience", "تجربه حرفه‌ای")}</p><h2 id="experience-title">{tr("Backend engineering for financial systems", "مهندسی بک‌اند برای سامانه‌های مالی")}</h2></div>
+    <p>{tr("My professional focus spans financial workflows, secure service design and operational reliability. Independent projects illustrate related engineering decisions.", "تمرکز حرفه‌ای من بر فرایندهای مالی، طراحی سرویس امن و پایداری عملیاتی است. پروژه‌های مستقل نمونه‌هایی از تصمیم‌های مهندسی مرتبط هستند.")}</p>
   </div>
   <div class="experience-grid">
     {areas.map((area, index) => (
@@ -23,12 +27,12 @@ const areas = professionalProfile.experienceAreas.map(area => {
         <h3>{area.title}</h3>
         <p>{area.description}</p>
         <div class="experience-evidence">
-          <p class="evidence-label">Related portfolio evidence</p>
+          <p class="evidence-label">{tr("Related portfolio evidence", "شاهد مرتبط از نمونه کارها")}</p>
           <p>{area.evidence}</p>
-          <a class="text-link" href={projectPath(area.project.id)}>Explore {area.project.data.title} <span aria-hidden="true">↗</span></a>
+          <a class="text-link" href={localizedPath(projectPath(area.project.id), locale)}>{tr('Explore ', 'مشاهده ')}<bdi lang="en">{area.project.data.title}</bdi> <span aria-hidden="true">↗</span></a>
         </div>
       </article>
     ))}
   </div>
-  <p class="small-note experience-note">These are professional focus areas, not a dated employment history. Linked projects are independent work, not employer deliverables. Internal systems and customer data are not published.</p>
+  <p class="small-note experience-note">{tr("These are professional focus areas, not a dated employment history. Linked projects are independent work, not employer deliverables. Internal systems and customer data are not published.", "این موارد حوزه‌های تمرکز حرفه‌ای هستند، نه تاریخچه استخدام. پروژه‌های مرتبط مستقل هستند و محصول کارفرما محسوب نمی‌شوند. سامانه‌های داخلی و داده مشتریان منتشر نمی‌شوند.")}</p>
 </section>

@@ -1,26 +1,29 @@
 ---
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
 import type { CollectionEntry } from 'astro:content';
 import ProjectMark from './ProjectMark.astro';
 import { projectPath } from '../lib/site';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
 interface Props { project: CollectionEntry<'projects'> }
 const { project } = Astro.props;
 const { title, summary, category, technologies, status, focus, highlight, repository, domain, gallery } = project.data;
-const projectUrl = projectPath(project.id);
+const projectUrl = localizedPath(projectPath(project.id), locale);
 ---
 <article class:list={['project-card', category === 'Public repository' ? 'public-project' : 'private-project']} data-project-domain={domain}>
   <div class="project-card-top">
     <ProjectMark projectId={project.id} />
-    <div class="project-classification"><span class="eyebrow">{category}</span><span class="status">{status}</span></div>
+    <div class="project-classification"><span class="eyebrow">{category === 'Public repository' ? tr(category, 'مخزن عمومی') : tr(category, 'محصول خصوصی')}</span><span class="status">{status}</span></div>
   </div>
-  <div class="project-title"><h3><a href={projectUrl}>{title}</a></h3><p class="project-focus">{focus}</p></div>
+  <div class="project-title"><h3><a href={projectUrl} lang="en" dir="ltr">{title}</a></h3><p class="project-focus">{focus}</p></div>
   <p>{summary}</p>
   <div class="project-highlight">{highlight}</div>
-  <ul class="tags" aria-label="Technologies">
-    {technologies.map(technology => <li>{technology}</li>)}
+  <ul class="tags" aria-label={tr("Technologies", "فناوری‌ها")}>
+    {technologies.map(technology => <li lang="en" dir="ltr">{technology}</li>)}
   </ul>
   <div class="card-actions">
-    <a class="text-link" href={projectUrl} aria-label={'Read ' + title + ' case study'}>Case study <span aria-hidden="true">→</span></a>
-    {gallery.length > 0 && <a class="text-link" href={projectUrl + "#visual-evidence"}>Visual evidence <span aria-hidden="true">→</span></a>}
-    {repository && <a class="text-link secondary-link" href={repository} aria-label={'Source for ' + title}>Source <span aria-hidden="true">↗</span></a>}
+    <a class="text-link" href={projectUrl} aria-label={locale === 'fa' ? 'مطالعه موردی ' + title : 'Read ' + title + ' case study'}>{tr('Case study', 'مطالعه موردی')} <span aria-hidden="true">{tr('→', '←')}</span></a>
+    {gallery.length > 0 && <a class="text-link" href={projectUrl + "#visual-evidence"}>{tr('Visual evidence', 'شواهد بصری')} <span aria-hidden="true">{tr('→', '←')}</span></a>}
+    {repository && <a class="text-link secondary-link" href={repository} aria-label={locale === 'fa' ? 'کد منبع ' + title : 'Source for ' + title}>{tr('Source', 'کد منبع')} <span aria-hidden="true">↗</span></a>}
   </div>
 </article>

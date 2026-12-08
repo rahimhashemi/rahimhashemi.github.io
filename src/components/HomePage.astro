@@ -1,0 +1,44 @@
+---
+import { localeFromPath, localize } from '../lib/i18n';
+import { getLocalizedProjects } from '../lib/projects';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProjectShowcase from './ProjectShowcase.astro';
+import EngineeringSignature from './EngineeringSignature.astro';
+import { profileStructuredData } from '../lib/site';
+import { getProfile } from '../content/profile-fa';
+import ProfessionalExperience from './ProfessionalExperience.astro';
+import ProfessionalContact from './ProfessionalContact.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+const professionalProfile = getProfile(locale);
+const { name, role, description, introduction, domains } = professionalProfile;
+const projects = (await getLocalizedProjects(locale)).sort((first, second) => first.data.order - second.data.order);
+const expertise = professionalProfile.technicalToolkit;
+---
+<BaseLayout title={name + " | " + role} description={description} socialType="profile" structuredData={profileStructuredData(Astro.site, description, locale)}>
+  <section class="shell hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow"><span class="signal"></span>{tr('Engineering portfolio · FinTech', 'پورتفولیوی مهندسی · فناوری مالی')}</p>
+      <h1 id="hero-title">{name}</h1>
+      <p class="hero-role">{role}</p>
+      <p class="hero-intro">{introduction}</p>
+      <ul class="hero-domains" aria-label={tr("Areas of expertise", "حوزه‌های تخصص")}>{domains.map(domain => <li>{domain}</li>)}</ul>
+      <div class="actions">
+        <a class="button primary" href="#projects">{tr('Explore my projects', 'مشاهده پروژه‌ها')} <span aria-hidden="true">↓</span></a>
+        <a class="button secondary" href="#experience">{tr("Professional experience", "تجربه حرفه‌ای")}</a>
+      </div>
+    </div>
+    <EngineeringSignature />
+  </section>
+  <section id="projects" class="shell section">
+    <div class="section-heading"><div><p class="eyebrow">{tr("Selected work", "نمونه کارها")}</p><h2>{tr("Projects & products", "پروژه‌ها و محصولات")}</h2></div><p>{tr("Open-source engineering and independent products, with clear boundaries between implemented features and future plans.", "پروژه‌های متن‌باز و محصولات مستقل، با تفکیک قابلیت‌های پیاده‌سازی‌شده از برنامه‌های آینده.")}</p></div>
+    <ProjectShowcase projects={projects} />
+  </section>
+  <ProfessionalExperience projects={projects} />
+  <section id="engineering" class="shell section">
+    <div class="section-heading"><div><p class="eyebrow">{tr("Technical toolkit", "ابزارهای فنی")}</p><h2>{tr("Engineering stack", "فناوری‌های مهندسی")}</h2></div><p>{tr("Technologies and methods across backend development, delivery and data modeling.", "فناوری‌ها و روش‌های توسعه بک‌اند، تحویل نرم‌افزار و مدل‌سازی داده.")}</p></div>
+    <div class="expertise-grid">{expertise.map(area => <article class="expertise-card"><h3>{area.title}</h3><p dir="ltr" lang="en">{area.items}</p></article>)}</div>
+    <div class="principles" aria-label={tr("Engineering principles", "اصول مهندسی")}><span class="eyebrow">{tr("Working principles", "اصول کاری")}</span><p>{tr("Design before implementation.", "طراحی پیش از پیاده‌سازی.")}</p><p>{tr("Document trade-offs.", "مستندسازی مزایا و محدودیت تصمیم‌ها.")}</p><p>{tr("Test failure paths.", "آزمون مسیرهای شکست.")}</p><p>{tr("Keep operational boundaries explicit.", "شفافیت مرزهای عملیاتی.")}</p></div>
+  </section>
+  <ProfessionalContact />
+</BaseLayout>

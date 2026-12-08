@@ -1,8 +1,12 @@
 ---
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
 import '../styles/global.css';
 import '../styles/premium.css';
 import { siteUrl } from '../lib/site';
-import { professionalProfile } from '../content/profile';
+import { getProfile } from '../content/profile-fa';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+const professionalProfile = getProfile(locale);
 interface Props {
   title: string;
   description: string;
@@ -15,22 +19,25 @@ const socialPreview = {
   url: siteUrl(Astro.site, '/social-preview.png'),
   width: 1200,
   height: 630,
-  alt: 'Rahim Hashemi — Java Backend Engineer. Digital banking, backend architecture and application security.',
+  alt: tr('Rahim Hashemi — Java Backend Engineer. Digital banking, backend architecture and application security.', 'Rahim Hashemi — رحیم هاشمی، مهندس بک‌اند جاوا. بانکداری دیجیتال، معماری بک‌اند و امنیت نرم‌افزار.'),
 };
 const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <meta name="theme-color" content="#101827" />
     <link rel="canonical" href={canonical} />
+    {(['en', 'fa'] as const).map(language => <link rel="alternate" hreflang={language} href={siteUrl(Astro.site, localizedPath(Astro.url.pathname, language))} />)}
+    <link rel="alternate" hreflang="x-default" href={siteUrl(Astro.site, localizedPath(Astro.url.pathname, 'en'))} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta property="og:type" content={socialType} />
-    <meta property="og:site_name" content={professionalProfile.name + " — Engineering portfolio"} />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:site_name" content={professionalProfile.name + " — " + tr("Engineering portfolio", "پورتفولیوی مهندسی")} />
+    <meta property="og:locale" content={locale === "fa" ? "fa_IR" : "en_US"} />
+    <meta property="og:locale:alternate" content={locale === "fa" ? "en_US" : "fa_IR"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -56,24 +63,25 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{tr("Skip to content", "رفتن به محتوا")}</a>
     <header class="site-header">
-      <nav class="shell nav" aria-label="Main navigation">
-        <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">RH</span><span>{professionalProfile.name}</span></a>
+      <nav class="shell nav" aria-label={tr("Main navigation", "منوی اصلی")}>
+        <a class="brand" href={localizedPath("/", locale)}><span class="brand-mark" aria-hidden="true">RH</span><span>{professionalProfile.name}</span></a>
         <div class="nav-links">
-          <a href="/#projects">Projects</a>
-          <a href="/#experience">Experience</a>
-          <a href="/#engineering">Engineering</a>
-          <a href="/resume/" aria-current={Astro.url.pathname === "/resume/" ? "page" : undefined}>Resume</a>
-          <a href="/#contact">Contact</a>
-          <button type="button" id="theme-toggle" aria-label="Switch color theme" hidden>Theme</button>
+          <a href={localizedPath("/", locale) + "#projects"}>{tr("Projects", "پروژه‌ها")}</a>
+          <a href={localizedPath("/", locale) + "#experience"}>{tr("Experience", "تجربه")}</a>
+          <a href={localizedPath("/", locale) + "#engineering"}>{tr("Engineering", "مهندسی")}</a>
+          <a href={localizedPath("/resume/", locale)} aria-current={Astro.url.pathname === localizedPath("/resume/", locale) ? "page" : undefined}>{tr("Resume", "رزومه")}</a>
+          <a href={localizedPath("/", locale) + "#contact"}>{tr("Contact", "ارتباط")}</a>
+          <a class="language-switch" href={localizedPath(Astro.url.pathname, locale === 'fa' ? 'en' : 'fa')} hreflang={locale === 'fa' ? 'en' : 'fa'} lang={locale === 'fa' ? 'en' : 'fa'} dir={locale === 'fa' ? 'ltr' : 'rtl'}>{locale === 'fa' ? 'English' : 'فارسی'}</a>
+          <button type="button" id="theme-toggle" data-light={tr("Light mode", "تم روشن")} data-dark={tr("Dark mode", "تم تیره")} data-switch-light={tr("Switch to light mode", "تغییر به تم روشن")} data-switch-dark={tr("Switch to dark mode", "تغییر به تم تیره")} aria-label={tr("Switch color theme", "تغییر تم رنگی")} hidden>{tr("Theme", "تم")}</button>
         </div>
       </nav>
     </header>
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="shell footer">
-      <span>{professionalProfile.name} · Engineering portfolio</span>
-      <a href={professionalProfile.github}>GitHub profile ↗</a>
+      <span>{professionalProfile.name} · {tr("Engineering portfolio", "پورتفولیوی مهندسی")}</span>
+      <a href={professionalProfile.github}>{tr("GitHub profile", "پروفایل گیت‌هاب")} ↗</a>
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');
@@ -81,9 +89,9 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
         const root = document.documentElement;
         const currentTheme = () => root.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
         const updateLabel = () => {
-          const label = currentTheme() === 'dark' ? 'Light mode' : 'Dark mode';
-          themeButton.textContent = label;
-          themeButton.setAttribute('aria-label', 'Switch to ' + label.toLowerCase());
+          const dark = currentTheme() === 'dark';
+          themeButton.textContent = (dark ? themeButton.dataset.light : themeButton.dataset.dark) ?? '';
+          themeButton.setAttribute('aria-label', (dark ? themeButton.dataset.switchLight : themeButton.dataset.switchDark) ?? '');
         };
         themeButton.hidden = false;
         updateLabel();

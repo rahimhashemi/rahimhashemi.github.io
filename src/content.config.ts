@@ -34,4 +34,20 @@ const projects = defineCollection({
   }),
 });
 
-export const collections = { projects };
+const projectsFa = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/projects-fa' }),
+  schema: z.object({
+    summary: z.string().trim().min(1),
+    status: z.string().trim().min(1),
+    focus: z.string().trim().min(1),
+    flow: z.array(z.string().trim().min(1)).min(2),
+    highlight: z.string().trim().min(1),
+    gallery: z.array(z.object({
+      file: z.string(),
+      title: z.string().trim().min(1),
+      alt: z.string().trim().min(1),
+      caption: z.string().trim().min(1),
+    })).default([]),
+  }),
+});
+export const collections = { projects, projectsFa };
