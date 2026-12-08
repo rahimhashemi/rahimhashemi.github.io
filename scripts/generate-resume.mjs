@@ -1,6 +1,7 @@
 import { chromium } from '@playwright/test';
 import { spawn, execFileSync } from 'node:child_process';
-import { access, mkdir, stat } from 'node:fs/promises';
+import { access, mkdir, readFile, stat } from 'node:fs/promises';
+import { resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const origin = 'http://127.0.0.1:4322';
@@ -13,7 +14,13 @@ for (const command of ['pdfinfo', 'pdftotext', 'pdftoppm']) {
 }
 const occupied = await fetch(origin, { signal: AbortSignal.timeout(1000) }).then(() => true, () => false);
 if (occupied) throw new Error('Resume preview port 4322 is already in use');
-const server = spawn(process.execPath, ['node_modules/astro/astro.js', 'preview', '--host', '127.0.0.1', '--port', '4322'], { stdio: 'inherit' });
+// Resolve the CLI from Astro's published package metadata, so its path can change
+// across major versions without leaving a wrapper process behind after PDF generation.
+const astroManifest = JSON.parse(await readFile('node_modules/astro/package.json', 'utf8'));
+const astroCliRelativePath = typeof astroManifest.bin === 'string' ? astroManifest.bin : astroManifest.bin?.astro;
+if (typeof astroCliRelativePath !== 'string') throw new Error('Astro CLI binary is missing from package.json');
+const astroCliPath = resolve('node_modules/astro', astroCliRelativePath);
+const server = spawn(process.execPath, [astroCliPath, 'preview', '--host', '127.0.0.1', '--port', '4322'], { stdio: 'inherit' });
 let browser;
 let serverError;
 server.on('error', error => { serverError = error; });

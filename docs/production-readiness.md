@@ -69,3 +69,23 @@ Expect HTTP 200 for the published resources and 404 for the missing route. Inspe
 ## Limits and remaining review
 
 Automated axe checks are not a full WCAG conformance audit. Chromium screenshot capture does not establish cross-browser rendering or human visual approval. Browser network checks cover the tested navigation, not all possible interactions. GitHub Pages controls HTTP response headers; this change does not claim custom CSP or other server-side header configuration. Dependency advisories, external link availability, public-site smoke tests, Lighthouse, manual accessibility, linguistic review and profile alignment remain separate checks. The release tag is deliberately not created by this change.
+
+## Automated release verification
+
+The independent `dependency-audit` CI job runs npm advisory checks for the full lockfile and production dependency graph. Both JSON reports are retained even on failure. High/critical advisories and registry failures make the job fail; lower severities remain visible for review. The existing deploy job still depends on the build job only: an advisory failure does not roll back or prevent a Pages deployment, but must be resolved or explicitly accepted before a formal release.
+
+After a successful master deployment, `verify-deployment` checks all 16 public HTML pages, sitemap coverage, robots.txt, the PDF signature/size and bilingual 404 responses. It uses Node's built-in fetch and bounded retries for transient propagation failures. Run independently with Node 22:
+
+```bash
+node scripts/check-deployed-site.mjs
+```
+
+This checks public availability and expected content, not exact deployed commit identity or Lighthouse metrics. A failure is visible in CI but does not roll back a completed deployment. Manual visual, linguistic and professional-claim review remains required.
+
+The GitHub profile README was reviewed against the portfolio: engineering focus and selected projects agree, but a direct portfolio/resume link was absent at review time. Updating the separate profile repository requires owner approval.
+
+## Dependency advisory remediation — 8 December 2026
+
+The first dependency-audit workflow on PR #12 (run 48069711253) detected 5 vulnerable packages: one critical (Astro), three high (sharp, zod and zod-to-ts) and one low (esbuild). The original lockfile pinned Astro 5.18.2. npm audit proposed Astro 7.4.14 as a SemVer-major remediation. The migration resolved a fresh, npm-generated lockfile with Astro 7.4.14, sharp 0.35.6 and zod 4.6.7; the obsolete zod-to-ts dependency was removed by resolution. Node.js >=22.23.4 is required.
+
+This is a major Astro upgrade (v5 -> v7). The content schema now imports Zod 4 from `astro/zod`, following Astro's official migration guide. The same static deployment and project data structures remain. A PR build, the full audit, browser tests and production deployment must succeed before claiming remediation complete; the initial failing audit is not ignored.

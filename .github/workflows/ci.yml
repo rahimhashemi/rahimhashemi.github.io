@@ -17,6 +17,7 @@ jobs:
       - name: Install dependencies
         run: npm ci --no-audit --no-fund
       - run: npm run check
+      - run: node --check scripts/check-deployed-site.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Ensure PDF inspection tools
@@ -69,3 +70,42 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  dependency-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Audit full dependency graph
+        shell: bash
+        run: npm audit --audit-level=high --json | tee audit-all.json
+      - name: Audit production dependencies
+        if: always()
+        shell: bash
+        run: npm audit --omit=dev --audit-level=high --json | tee audit-production.json
+      - name: Retain advisory reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dependency-audit
+          path: |
+            audit-all.json
+            audit-production.json
+          retention-days: 7
+          if-no-files-found: warn
+  verify-deployment:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: deploy
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify published portfolio
+        run: node scripts/check-deployed-site.mjs
+

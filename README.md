@@ -4,7 +4,7 @@ Static engineering portfolio built with Astro and TypeScript. Includes a respons
 
 ## Development
 
-Requires Node.js 22+ and npm.
+Requires Node.js 22.23.4+ and npm. Astro is pinned to 7.4.14; update the manifest and lockfile together.
 
 ```bash
 npm ci
@@ -47,3 +47,5 @@ Expected site: https://rahimhashemi.github.io/
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and the generated resume preview. Missing routes use a bilingual recovery page.
 
 Future content updates: add approved product screenshots and deeper case-study evidence; review both languages using the [UI checklist](docs/ui-review.md).
+
+CI also retains dependency advisory reports and verifies the public site after a successful Pages deployment. See [production readiness](docs/production-readiness.md#automated-release-verification).
