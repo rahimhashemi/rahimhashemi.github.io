@@ -1,25 +1,28 @@
 ---
+import { localeFromPath, localize } from '../lib/i18n';
 import type { CollectionEntry } from 'astro:content';
 import ProjectCard from './ProjectCard.astro';
 import FeaturedProject from './FeaturedProject.astro';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
 interface Props { projects: CollectionEntry<'projects'>[] }
 const { projects } = Astro.props;
 const featuredProject = projects.find(project => project.id === 'coinscope');
 const otherProjects = projects.filter(project => project.id !== featuredProject?.id);
 const filters = [
-  { value: 'all', label: 'All projects' },
-  { value: 'market-data', label: 'Market data' },
-  { value: 'security', label: 'Security' },
-  { value: 'discovery', label: 'Discovery & matching' },
-  { value: 'modeling', label: 'Modeling' },
+  { value: 'all', label: tr('All projects', 'همه پروژه‌ها') },
+  { value: 'market-data', label: tr('Market data', 'داده بازار') },
+  { value: 'security', label: tr('Security', 'امنیت') },
+  { value: 'discovery', label: tr('Discovery & matching', 'کشف و تطبیق') },
+  { value: 'modeling', label: tr('Modeling', 'مدل‌سازی') },
 ];
 ---
 <div id="project-showcase">
   <div class="project-toolbar" hidden>
-    <div class="project-filters" role="group" aria-label="Filter projects by expertise">
+    <div class="project-filters" role="group" aria-label={tr("Filter projects by expertise", "فیلتر پروژه‌ها بر اساس تخصص")}>
       {filters.map(filter => <button type="button" data-filter={filter.value} aria-pressed={filter.value === 'all'} aria-controls="project-results">{filter.label}</button>)}
     </div>
-    <p class="project-count" role="status" aria-live="polite">{projects.length} projects</p>
+    <p class="project-count" role="status" aria-live="polite" data-locale={locale}>{locale === 'fa' ? projects.length.toLocaleString('fa-IR') + ' پروژه' : projects.length + ' projects'}</p>
   </div>
   <div class="project-results" id="project-results">
     {featuredProject && <FeaturedProject project={featuredProject} />}
@@ -45,7 +48,7 @@ const filters = [
         for (const button of buttons) {
           button.setAttribute('aria-pressed', String(button === selectedButton));
         }
-        count.textContent = visibleCount + (visibleCount === 1 ? ' project' : ' projects');
+        count.textContent = count.dataset.locale === 'fa' ? visibleCount.toLocaleString('fa-IR') + ' پروژه' : visibleCount + (visibleCount === 1 ? ' project' : ' projects');
       };
       for (const button of buttons) button.addEventListener('click', () => applyFilter(button));
       const initialButton = buttons.find(button => button.getAttribute('aria-pressed') === 'true');

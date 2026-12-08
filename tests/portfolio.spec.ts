@@ -9,7 +9,8 @@ const projectPaths = [
   '/projects/champions-path/',
   '/projects/crypto-intelligence-engine/',
 ];
-const paths = ['/', '/resume/', ...projectPaths];
+const englishPaths = ['/', '/resume/', ...projectPaths];
+const paths = [...englishPaths, ...englishPaths.map(path => '/fa' + path)];
 const canonicalOrigin = 'https://rahimhashemi.github.io';
 
 test('sitemap, robots, canonical metadata and structured data agree', async ({ page, request }) => {
@@ -31,6 +32,14 @@ test('sitemap, robots, canonical metadata and structured data agree', async ({ p
     const response = await page.goto(path);
     expect(response?.ok(), path).toBeTruthy();
     await expect(page.locator('h1')).toHaveCount(1);
+    const isPersian = path.startsWith('/fa/');
+    const englishPath = isPersian ? path.slice(3) : path;
+    await expect(page.locator('html')).toHaveAttribute('lang', isPersian ? 'fa' : 'en');
+    await expect(page.locator('html')).toHaveAttribute('dir', isPersian ? 'rtl' : 'ltr');
+    for (const [language, target] of [['en', englishPath], ['fa', '/fa' + englishPath], ['x-default', englishPath]]) {
+      await expect(page.locator('link[rel="alternate"][hreflang="' + language + '"]')).toHaveAttribute('href', canonicalOrigin + target);
+    }
+    await expect(page.locator('.language-switch')).toHaveAttribute('href', isPersian ? englishPath : '/fa' + englishPath);
     const title = await page.title();
     expect(title.trim()).not.toBe('');
     expect(titles.has(title), title).toBeFalsy();
@@ -52,7 +61,7 @@ test('sitemap, robots, canonical metadata and structured data agree', async ({ p
     expect(data['@context']).toBe('https://schema.org');
     const graph = data['@graph'];
     expect(graph.some((entry: { '@type': string }) => entry['@type'] === 'Person')).toBeTruthy();
-    expect(graph.some((entry: { '@type': string; url?: string }) => entry['@type'] === (path === '/' ? 'ProfilePage' : 'WebPage') && entry.url === canonicalOrigin + path)).toBeTruthy();
+    expect(graph.some((entry: { '@type': string; url?: string }) => entry['@type'] === (path === '/' || path === '/fa/' ? 'ProfilePage' : 'WebPage') && entry.url === canonicalOrigin + path)).toBeTruthy();
   }
 });
 
@@ -287,3 +296,35 @@ for (const colorScheme of ['dark', 'light'] as const) {
     });
   }
 }
+
+test('Persian navigation, translated case studies, filters and resume work', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('link', { name: 'فارسی', exact: true }).click();
+  await expect(page).toHaveURL(/\/fa\/$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('رحیم هاشمی');
+  await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+  await page.getByRole('button', { name: 'امنیت', exact: true }).click();
+  await expect(page.locator('[data-project-domain]:visible')).toHaveCount(1);
+  await expect(page.getByRole('status')).toHaveText('۱ پروژه');
+  await page.getByRole('link', { name: 'Secure Auth Service', exact: true }).click();
+  await expect(page).toHaveURL(/\/fa\/projects\/secure-auth-service\/$/);
+  await expect(page.locator('.prose').getByRole('heading', { name: 'تصمیم‌های کلیدی طراحی' })).toBeVisible();
+  await page.getByRole('link', { name: 'English', exact: true }).click();
+  await expect(page).toHaveURL(/\/projects\/secure-auth-service\/$/);
+  await page.goto('/fa/resume/');
+  await expect(page.getByRole('link', { name: 'دانلود رزومه انگلیسی (PDF)' })).toHaveAttribute('href', '/rahim-hashemi-cv.pdf');
+  await expect(page.locator('.resume-project')).toHaveCount(4);
+});
+test('Persian pages and language navigation work without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL });
+  try {
+    const page = await context.newPage();
+    await page.goto('/fa/');
+    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+    await expect(page.locator('.project-toolbar')).toBeHidden();
+    await page.goto('/fa/projects/champions-path/');
+    await expect(page.getByRole('region', { name: 'شواهد بصری' })).toBeVisible();
+    await page.getByRole('link', { name: 'English', exact: true }).click();
+    await expect(page).toHaveURL(/\/projects\/champions-path\/$/);
+  } finally { await context.close(); }
+});

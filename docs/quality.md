@@ -2,11 +2,11 @@
 
 ## SEO
 
-Astro generates one canonical page per project, a homepage and a technical resume. The sitemap and robots endpoint derive URLs from astro.config.mjs and the project collection. The homepage describes a Person, WebSite and ProfilePage; case studies describe a CreativeWork and breadcrumbs. Metadata uses the published content, not inferred employment, ratings, or product availability. Open Graph and Twitter metadata include the shared branded social preview, while each page retains its own title, description and canonical URL.
+Astro generates English and Persian versions of each project, homepage and technical resume, with self-canonical URLs and reciprocal hreflang links (including x-default). The sitemap and robots endpoint derive URLs from astro.config.mjs and the project collection. The homepage describes a Person, WebSite and ProfilePage; case studies describe a CreativeWork and breadcrumbs. Metadata uses the published content, not inferred employment, ratings, or product availability. Open Graph and Twitter metadata include the shared branded social preview, while each page retains its own title, description and canonical URL.
 
 ## Social preview
 
-All eight HTML pages use the same portfolio brand image, not product screenshots. The PNG is committed at `public/social-preview.png` (1200 × 630, 100 KiB maximum). The editable vector source is [social-preview.svg](assets/social-preview.svg). To update it, edit the SVG, export a 1200 × 630 PNG with a vector editor (for example Inkscape or CairoSVG), optimize it if needed, and commit both files. If the dimensions or text change, update the metadata and tests as well. The build does not require an image editor, extra npm dependency or external service.
+All sixteen HTML pages use the same portfolio brand image, not product screenshots. The PNG is committed at `public/social-preview.png` (1200 × 630, 100 KiB maximum). The editable vector source is [social-preview.svg](assets/social-preview.svg). To update it, edit the SVG, export a 1200 × 630 PNG with a vector editor (for example Inkscape or CairoSVG), optimize it if needed, and commit both files. If the dimensions or text change, update the metadata and tests as well. The build does not require an image editor, extra npm dependency or external service.
 
 CI checks the absolute image URLs, image type, dimensions, alternative text and large Twitter card on every page. It also checks that the PNG is served locally, decodes in Chromium and fits the size budget. Social platforms cache and crop previews independently; inspect the deployed URL with the platform's preview inspector after publishing.
 

@@ -107,3 +107,18 @@
 @media (max-width: 760px) {
   .professional-contact { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Persian layout: mirror directional details and preserve Latin identifiers. */
+.language-switch { border: 1px solid var(--line); border-radius: 8px; padding: .4rem .7rem; }
+html[dir="rtl"] body { font-family: Tahoma, "Noto Sans Arabic", Arial, sans-serif; line-height: 1.85; }
+html[dir="rtl"] :is(h1,h2,h3,.eyebrow,.hero-role,.signature-top,.architecture-flow figcaption) { letter-spacing: normal; }
+html[dir="rtl"] :is(h1,h2,h3) { line-height: 1.4; }
+html[dir="rtl"] .signature-top { font-family: inherit; }
+html[dir="rtl"] .project-classification { text-align: end; }
+html[dir="rtl"] :is(.project-highlight,.case-evidence) { border-left: 0; border-inline-start: 3px solid var(--accent); border-radius: 8px 0 0 8px; }
+html[dir="rtl"] .flow-arrow { left: auto; right: 1.4rem; }
+html[dir="rtl"] .signal { margin-right: 0; margin-inline-end: .4rem; }
+html[dir="rtl"] .prose :is(th,td) { text-align: start; }
+html[dir="rtl"] .prose :is(ul,ol) { padding-inline-start: 1.5em; }
+html[dir="rtl"] .resume-document { overflow-wrap: anywhere; }
+html[dir="rtl"] .resume-document h3 { letter-spacing: normal; }
