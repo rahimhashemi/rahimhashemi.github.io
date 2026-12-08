@@ -42,7 +42,8 @@ In repository Settings → Pages, select GitHub Actions as the source. Pull requ
 
 Expected site: https://rahimhashemi.github.io/
 
-## Next steps
+## Release readiness
 
-- Populate project galleries with approved real product screenshots and deeper case-study evidence.
-- Review both themes, keyboard filters, reduced motion and responsive layouts in a browser. See [UI review checklist](docs/ui-review.md).
+See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and the generated resume preview. Missing routes use a bilingual recovery page.
+
+Future content updates: add approved product screenshots and deeper case-study evidence; review both languages using the [UI checklist](docs/ui-review.md).
