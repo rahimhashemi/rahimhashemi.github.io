@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { professionalProfile } from '../content/profile';
+import { projectPath, resumeStructuredData, siteUrl } from '../lib/site';
+const profile = professionalProfile;
+const projects = await getCollection('projects');
+const selectedProjects = profile.resumeProjectIds.map(projectId => {
+  const project = projects.find(candidate => candidate.id === projectId);
+  if (!project) throw new Error('Missing resume project: ' + projectId);
+  return project;
+});
+const description = 'Project-based technical resume for ' + profile.name + ', ' + profile.role + '.';
+const portfolioUrl = siteUrl(Astro.site, '/');
+---
+<BaseLayout title={profile.name + ' | Technical resume'} description={description} structuredData={resumeStructuredData(Astro.site, description)}>
+  <div class="shell resume-shell">
+    <div class="resume-toolbar">
+      <div>
+        <p class="eyebrow">Professional profile</p>
+        <p class="small-note">Project-based technical resume · English · A4</p>
+      </div>
+      <a class="button primary" href="/rahim-hashemi-cv.pdf" download="rahim-hashemi-cv.pdf">Download CV (PDF)</a>
+    </div>
+    <article class="resume-document" aria-labelledby="resume-name">
+      <header class="resume-heading">
+        <h1 id="resume-name">{profile.name}</h1>
+        <p class="resume-role">{profile.role}</p>
+        <p class="resume-links">
+          <a href={portfolioUrl}>{portfolioUrl}</a>
+          <a href={profile.github}>{profile.github}</a>
+        </p>
+      </header>
+      <section aria-labelledby="resume-summary">
+        <h2 id="resume-summary">Professional summary</h2>
+        <p>{profile.description}</p>
+      </section>
+      <section aria-labelledby="resume-skills">
+        <h2 id="resume-skills">Technical skills</h2>
+        <ul class="resume-skills">
+          {profile.technicalToolkit.map(area => <li><strong>{area.title}:</strong> {area.items.replaceAll(' · ', ', ')}</li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="resume-focus">
+        <h2 id="resume-focus">Professional focus</h2>
+        <ul>
+          {profile.experienceAreas.map(area => <li><strong>{area.title}:</strong> {area.description}</li>)}
+        </ul>
+      </section>
+      <section aria-labelledby="resume-projects">
+        <h2 id="resume-projects">Selected independent projects</h2>
+        {selectedProjects.map(project => (
+          <div class="resume-project">
+            <h3><a href={siteUrl(Astro.site, projectPath(project.id))}>{project.data.title}</a> <span>— {project.data.category}</span></h3>
+            <p>{project.data.summary} {project.data.highlight}</p>
+          </div>
+        ))}
+      </section>
+    </article>
+    <p class="small-note resume-scope">This public technical resume summarizes professional focus and independent projects. It does not include a dated employment history, education or private contact information.</p>
+  </div>
+</BaseLayout>
+<style>
+  .resume-shell { max-width: 860px; padding-block: 2rem 3rem; }
+  .resume-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem; }
+  .resume-document { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(1rem, 4vw, 2.5rem); overflow-wrap: anywhere; }
+  .resume-document h1 { font-size: clamp(2rem, 5vw, 3rem); }
+  .resume-role { color: var(--accent); font-weight: 650; font-size: 1.2rem; margin-top: .3rem; }
+  .resume-links { display: flex; flex-wrap: wrap; gap: .25rem 1rem; margin-top: .6rem; font-size: .85rem; }
+  .resume-document section { margin-top: 1.25rem; }
+  .resume-document h2 { font-size: 1.25rem; border-bottom: 1px solid var(--line); padding-bottom: .3rem; margin-bottom: .5rem; }
+  .resume-document h3 { font-size: 1rem; letter-spacing: 0; margin-bottom: .2rem; }
+  .resume-document h3 span { font-size: .85em; font-weight: 400; color: var(--muted); }
+  .resume-document ul { margin: 0; padding-left: 1.2em; }
+  .resume-document li + li { margin-top: .2em; }
+  .resume-project + .resume-project { margin-top: .7rem; }
+  .resume-scope { margin-top: 1rem; }
+  @page { size: A4; margin: 14mm 16mm; }
+  @media print {
+    :global(html), :global(body) { color-scheme: light; background: #fff !important; color: #17212b !important; }
+    :global(.site-header), :global(.footer), :global(.skip-link), .resume-toolbar, .resume-scope { display: none !important; }
+    .resume-shell { width: 100%; max-width: none; padding: 0; margin: 0; }
+    .resume-document { color: #17212b; background: #fff; border: 0; border-radius: 0; padding: 0; font: 10.5pt/1.35 Arial, sans-serif; }
+    .resume-document h1 { font-size: 25pt; letter-spacing: -.025em; }
+    .resume-role { font-size: 13pt; color: #204e76; margin-top: 2pt; }
+    .resume-links { display: block; font-size: 9pt; margin-top: 4pt; }
+    .resume-links a { display: block; }
+    .resume-document a { color: #204e76; text-decoration: underline; }
+    .resume-document section { margin-top: 10pt; }
+    .resume-document h2 { color: #17212b; font-size: 12pt; letter-spacing: 0; border-color: #9aa8b6; padding-bottom: 2pt; margin-bottom: 4pt; break-after: avoid; }
+    .resume-document h3 { font-size: 10.5pt; margin-bottom: 2pt; break-after: avoid; }
+    .resume-document h3 span { color: #3e4c59; }
+    .resume-document li { break-inside: avoid; }
+    .resume-project { break-inside: avoid; }
+    .resume-project + .resume-project { margin-top: 5pt; }
+  }
+</style>

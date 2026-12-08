@@ -2,11 +2,11 @@
 
 ## SEO
 
-Astro generates one canonical page per project and a homepage. The sitemap and robots endpoint derive URLs from astro.config.mjs and the project collection. The homepage describes a Person, WebSite and ProfilePage; case studies describe a CreativeWork and breadcrumbs. Metadata uses the published content, not inferred employment, ratings, or product availability. Open Graph and Twitter metadata include the shared branded social preview, while each page retains its own title, description and canonical URL.
+Astro generates one canonical page per project, a homepage and a technical resume. The sitemap and robots endpoint derive URLs from astro.config.mjs and the project collection. The homepage describes a Person, WebSite and ProfilePage; case studies describe a CreativeWork and breadcrumbs. Metadata uses the published content, not inferred employment, ratings, or product availability. Open Graph and Twitter metadata include the shared branded social preview, while each page retains its own title, description and canonical URL.
 
 ## Social preview
 
-All seven pages use the same portfolio brand image, not product screenshots. The PNG is committed at `public/social-preview.png` (1200 × 630, 100 KiB maximum). The editable vector source is [social-preview.svg](assets/social-preview.svg). To update it, edit the SVG, export a 1200 × 630 PNG with a vector editor (for example Inkscape or CairoSVG), optimize it if needed, and commit both files. If the dimensions or text change, update the metadata and tests as well. The build does not require an image editor, extra npm dependency or external service.
+All eight HTML pages use the same portfolio brand image, not product screenshots. The PNG is committed at `public/social-preview.png` (1200 × 630, 100 KiB maximum). The editable vector source is [social-preview.svg](assets/social-preview.svg). To update it, edit the SVG, export a 1200 × 630 PNG with a vector editor (for example Inkscape or CairoSVG), optimize it if needed, and commit both files. If the dimensions or text change, update the metadata and tests as well. The build does not require an image editor, extra npm dependency or external service.
 
 CI checks the absolute image URLs, image type, dimensions, alternative text and large Twitter card on every page. It also checks that the PNG is served locally, decodes in Chromium and fits the size budget. Social platforms cache and crop previews independently; inspect the deployed URL with the platform's preview inspector after publishing.
 
@@ -17,14 +17,19 @@ Run after installing dependencies:
 ```bash
 npm run check
 npm run build
-npm run check:budget
 npx playwright install chromium
+npm run build:cv
+npm run check:budget
 npm run test:ui
 ```
 
 Playwright tests the built site through Astro preview: sitemap coverage, canonical metadata, JSON-LD, internal links and fragments, keyboard filters, no-JavaScript discovery, theme persistence, skip navigation, reduced motion, overflow at four viewport widths, and axe WCAG A/AA rules on every page in both themes. External destinations are not contacted in CI, so outages do not block unrelated changes. Automated accessibility checks do not establish full WCAG compliance; retain the [manual UI checklist](ui-review.md).
 
 The build budget is a deliberately conservative regression guard: at most 80 KiB of generated JavaScript files, 60 KiB of CSS files and 100 KiB for the largest HTML file (uncompressed). Inline content is counted in HTML. These limits are not measured Core Web Vitals or Lighthouse scores. Project gallery media under `dist/project-media/` is additionally limited to 500 KiB per image and 3 MiB in total. Browser tests check local image decoding, declared dimensions, source links and no-JavaScript access.
+
+## Resume PDF
+
+The production pipeline generates the PDF after Astro build and Chromium installation. Poppler verifies A4 size, one page and extractable headings, and renders a PNG for visual review. The browser suite verifies the download and print layout. See [resume guidance](resume.md).
 
 ## Dependency reproducibility
 

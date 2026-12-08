@@ -64,6 +64,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
           <a href="/#projects">Projects</a>
           <a href="/#experience">Experience</a>
           <a href="/#engineering">Engineering</a>
+          <a href="/resume/" aria-current={Astro.url.pathname === "/resume/" ? "page" : undefined}>Resume</a>
           <a href="/#contact">Contact</a>
           <button type="button" id="theme-toggle" aria-label="Switch color theme" hidden>Theme</button>
         </div>

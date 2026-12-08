@@ -11,11 +11,14 @@ npm ci
 npm run dev
 npm run check
 npm run build
-npm run check:budget
 npx playwright install chromium
+npm run build:cv
+npm run check:budget
 npm run test:ui
 npm run preview
 ```
+
+PDF generation requires Chromium and Poppler CLI tools (`pdfinfo`, `pdftotext`, `pdftoppm`; on Ubuntu install `poppler-utils`). The HTML resume works in development; its PDF download is generated in the production build workflow. See [resume guidance](docs/resume.md).
 
 Use `npm ci` for clean installs. When intentionally changing dependencies, update and commit `package.json` and `package-lock.json` together.
 
@@ -26,6 +29,8 @@ Edit Markdown files in src/content/projects/ to update project summaries and det
 Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
 
 Optional project galleries display approved screenshots and sourced report images. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
+
+The project-based technical resume at `/resume/` uses the same profile and selected project data. CI generates its downloadable PDF from the built page.
 
 The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
 

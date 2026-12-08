@@ -9,7 +9,7 @@ const projectPaths = [
   '/projects/champions-path/',
   '/projects/crypto-intelligence-engine/',
 ];
-const paths = ['/', ...projectPaths];
+const paths = ['/', '/resume/', ...projectPaths];
 const canonicalOrigin = 'https://rahimhashemi.github.io';
 
 test('sitemap, robots, canonical metadata and structured data agree', async ({ page, request }) => {
@@ -82,6 +82,31 @@ test('professional identity, related evidence and public contact remain consiste
   await expect(contact.getByRole('link', { name: 'Browse project case studies' })).toHaveAttribute('href', '#projects');
   await expect(contact.getByRole('list', { name: 'Collaboration topics' }).getByRole('listitem')).toHaveCount(4);
   await expect(contact.locator('form')).toHaveCount(0);
+});
+
+test('technical resume is discoverable, printable and downloadable', async ({ page, request }) => {
+  await page.goto('/');
+  await page.getByRole('navigation', { name: 'Main navigation' }).getByRole('link', { name: 'Resume', exact: true }).click();
+  await expect(page).toHaveURL(/\/resume\/$/);
+  const resume = page.locator('.resume-document');
+  await expect(resume.getByRole('heading', { level: 1 })).toHaveText('Rahim Hashemi');
+  await expect(resume.getByRole('heading', { name: 'Technical skills' })).toBeVisible();
+  await expect(resume.getByRole('heading', { name: 'Selected independent projects' })).toBeVisible();
+  await expect(resume.locator('.resume-project')).toHaveCount(4);
+  const download = page.getByRole('link', { name: 'Download CV (PDF)', exact: true });
+  await expect(download).toHaveAttribute('href', '/rahim-hashemi-cv.pdf');
+  await expect(download).toHaveAttribute('download', 'rahim-hashemi-cv.pdf');
+  const response = await request.get('/rahim-hashemi-cv.pdf');
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()['content-type']).toMatch(/^application\/pdf(?:;|$)/i);
+  const bytes = await response.body();
+  expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
+  expect(bytes.length).toBeLessThanOrEqual(250 * 1024);
+  await page.emulateMedia({ media: 'print' });
+  await expect(resume).toBeVisible();
+  await expect(download).toBeHidden();
+  await expect(page.locator('.site-header')).toBeHidden();
+  await expect(page.locator('.footer')).toBeHidden();
 });
 
 test('social preview is a decodable, size-bounded PNG with declared dimensions', async ({ page, request }) => {
