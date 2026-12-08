@@ -1,8 +1,9 @@
-import { defineCollection, z } from 'astro:content';
+import { defineCollection } from 'astro:content';
+import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
 // Public links must use HTTPS and must not embed credentials.
-const publicHttpsUrl = z.string().url().refine(value => {
+const publicHttpsUrl = z.url().refine(value => {
   try {
     const url = new URL(value);
     return url.protocol === 'https:' && !url.username && !url.password;
