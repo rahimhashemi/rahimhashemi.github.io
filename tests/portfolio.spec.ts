@@ -412,3 +412,29 @@ test('capture bilingual homepages for manual visual review', async ({ page }, te
     }
   }
 });
+
+
+test('secure auth case study presents bilingual source-pinned evidence and limitations', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    const source = 'https://github.com/rahimhashemi/secure-auth-service/blob/00bde338c524fa36d1dc717c917ea5503d2d3240/';
+    for (const [prefix, headings, evidence, limits] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'], 'Measured CI evidence', 'not a production-ready identity provider'],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'], 'نتیجه واقعی CI', 'نه تامین‌کننده هویت آماده محیط عملیاتی'],
+    ] as const) {
+      await page.goto(prefix + '/projects/secure-auth-service/');
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      await expect(prose).toContainText(evidence);
+      await expect(prose).toContainText(limits);
+      await expect(prose.getByRole('link', { name: 'Java 17', exact: true })).toHaveAttribute('href', 'https://github.com/rahimhashemi/secure-auth-service/actions/runs/47697486348/job/146233685607');
+      await expect(prose.getByRole('link', { name: 'Java 21', exact: true })).toHaveAttribute('href', 'https://github.com/rahimhashemi/secure-auth-service/actions/runs/47697486348/job/146233685895');
+      const sourceLinks = await prose.locator('a[href^="' + source + '"]').count();
+      expect(sourceLinks).toBeGreaterThanOrEqual(10);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
