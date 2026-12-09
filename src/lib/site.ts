@@ -21,7 +21,7 @@ function person(site: URL | undefined, locale: Locale) {
     alternateName: getProfile(locale === 'fa' ? 'en' : 'fa').name,
     url: siteUrl(site, '/'),
     jobTitle: professionalProfile.role,
-    sameAs: [professionalProfile.github],
+    sameAs: [professionalProfile.github, ...(professionalProfile.linkedin ? [professionalProfile.linkedin] : [])],
     knowsAbout: professionalProfile.knowsAbout,
   };
 }

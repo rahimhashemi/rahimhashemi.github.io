@@ -13,3 +13,12 @@ The public profile configuration in `src/content/profile.ts` supplies the homepa
 ## Updating
 
 Edit the public profile configuration, confirm that each evidence project ID exists in the project collection, and update the browser regression expectations if public content changes. Run the existing quality gates. The build rejects missing evidence project IDs. Review the experience and contact sections in both themes and on narrow screens.
+
+
+## Professional contact and LinkedIn
+
+The homepage hero and every standard page footer link to the localized contact section. The web resume also links back to contact. GitHub remains the public work profile and is not presented as a messaging service.
+
+After the owner supplies and approves the exact personal LinkedIn URL, replace the `undefined` argument in `linkedin: validateLinkedInProfileUrl(undefined)` in `src/content/profile.ts` with that URL. The validator accepts only clean HTTPS personal profile paths on linkedin.com or www.linkedin.com with an ASCII alphanumeric/hyphen slug; it canonicalizes the host and trailing slash. Other paths, credentials, explicit ports, queries, fragments and whitespace fail the build. URL syntax validation does not verify ownership or reachability; the owner must verify both. Do not infer a URL from a name or add a placeholder.
+
+When configured, the same URL appears as the primary professional contact action, a footer link, a visible resume link (including the generated English PDF) and Person.sameAs in both locales. When unset, no LinkedIn link or metadata is rendered, and GitHub remains the primary action. No external embeds, tracking scripts, contact form, mail service or third-party requests are introduced. Existing accessibility, mobile, PDF and link gates still apply; review the PDF and both locales after enabling the URL. The browser tests cover the configured/unconfigured markup contract and URL validation; the default production build exercises the unconfigured branch until an approved URL is supplied.

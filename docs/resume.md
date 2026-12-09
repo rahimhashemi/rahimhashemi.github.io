@@ -19,3 +19,5 @@ The PDF uses a single column, real text, semantic headings, visible portfolio an
 ## Update
 
 Edit the shared profile and project entries, or change the selected project IDs. Keep the resume concise; CI fails if it exceeds one A4 page. Add dated career history, education or direct contact details only after owner confirmation and approval for public display. Do not copy confidential employer or customer information.
+
+An owner-approved LinkedIn profile configured in the shared profile appears as a visible URL in the HTML and generated English PDF. Leave it unset until approved. Re-run the one-page PDF gate and inspect the artifact after adding it. The web-only contact link is hidden in print with the scope note.

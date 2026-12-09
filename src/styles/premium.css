@@ -122,3 +122,6 @@ html[dir="rtl"] .prose :is(th,td) { text-align: start; }
 html[dir="rtl"] .prose :is(ul,ol) { padding-inline-start: 1.5em; }
 html[dir="rtl"] .resume-document { overflow-wrap: anywhere; }
 html[dir="rtl"] .resume-document h3 { letter-spacing: normal; }
+
+/* Public profile links wrap without introducing horizontal overflow. */
+.footer-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; min-width: 0; }

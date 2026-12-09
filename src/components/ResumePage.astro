@@ -32,6 +32,7 @@ const portfolioUrl = siteUrl(Astro.site, localizedPath('/', locale));
         <p class="resume-links">
           <a href={portfolioUrl} dir="ltr" lang="en">{portfolioUrl}</a>
           <a href={profile.github} dir="ltr" lang="en">{profile.github}</a>
+          {profile.linkedin && <a href={profile.linkedin} dir="ltr" lang="en">{profile.linkedin}</a>}
         </p>
       </header>
       <section aria-labelledby="resume-summary">
@@ -60,7 +61,7 @@ const portfolioUrl = siteUrl(Astro.site, localizedPath('/', locale));
         ))}
       </section>
     </article>
-    <p class="small-note resume-scope">{tr("This public technical resume summarizes professional focus and independent projects. It does not include a dated employment history, education or private contact information.", "این رزومه فنی عمومی خلاصه حوزه‌های حرفه‌ای و پروژه‌های مستقل است و شامل تاریخچه استخدام، تحصیلات یا اطلاعات تماس خصوصی نیست.")}</p>
+    <p class="small-note resume-scope">{tr("This public technical resume summarizes professional focus and independent projects. It does not include a dated employment history, education or private contact information.", "این رزومه فنی عمومی خلاصه حوزه‌های حرفه‌ای و پروژه‌های مستقل است و شامل تاریخچه استخدام، تحصیلات یا اطلاعات تماس خصوصی نیست.")} <a href={localizedPath("/", locale) + "#contact"}>{tr("Professional contact", "ارتباط حرفه‌ای")}</a></p>
   </div>
 </BaseLayout>
 <style>
