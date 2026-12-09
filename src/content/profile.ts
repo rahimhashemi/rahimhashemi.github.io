@@ -1,8 +1,12 @@
+import { validateLinkedInProfileUrl } from '../lib/professional-links';
+
 // Public professional information only. Do not add private contact or employer details.
 export const professionalProfile = {
   name: 'Rahim Hashemi',
   role: 'Java Backend Engineer',
   github: 'https://github.com/rahimhashemi',
+  // Set only after the owner confirms the exact URL and approves public display.
+  linkedin: validateLinkedInProfileUrl('https://www.linkedin.com/in/rahim-hashemi-shahraki/'),
   description: 'Java backend engineer focused on digital banking, secure authentication, reactive APIs and resilient financial integrations.',
   introduction: 'I design and build backend systems for digital banking and financial services, with a focus on secure APIs, reactive workflows and reliable integrations.',
   domains: ['Digital banking', 'Backend architecture', 'Application security'],

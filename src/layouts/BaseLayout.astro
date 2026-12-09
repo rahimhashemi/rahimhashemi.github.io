@@ -81,7 +81,11 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
     <main id="main" tabindex="-1"><slot /></main>
     <footer class="shell footer">
       <span>{professionalProfile.name} · {tr("Engineering portfolio", "پورتفولیوی مهندسی")}</span>
-      <a href={professionalProfile.github}>{tr("GitHub profile", "پروفایل گیت‌هاب")} ↗</a>
+      <div class="footer-links">
+        <a href={localizedPath("/", locale) + "#contact"}>{tr("Professional contact", "ارتباط حرفه‌ای")}</a>
+        <a href={professionalProfile.github}>{tr("GitHub profile", "پروفایل گیت‌هاب")} <span aria-hidden="true">↗</span></a>
+        {professionalProfile.linkedin && <a href={professionalProfile.linkedin}>{tr("LinkedIn profile", "پروفایل لینکدین")} <span aria-hidden="true">↗</span></a>}
+      </div>
     </footer>
     <script>
       const themeButton = document.querySelector<HTMLButtonElement>('#theme-toggle');

@@ -28,7 +28,7 @@ English is the default language; Persian pages are available under `/fa/` with R
 
 Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Project frontmatter contains focus, domain (market-data, security, discovery or modeling), highlight, conceptual flow and optional public demo or repository URLs. Domain filters progressively enhance the static project list; all projects remain visible without JavaScript. Project marks are decorative portfolio identifiers, not official product logos. Private products have non-sensitive summaries only; do not publish internal source code, credentials or banking system details.
 
-Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
+Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. The contact section, footer, resume and Person structured data share the owner-approved LinkedIn profile URL from the central configuration. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
 
 Optional project galleries display approved screenshots and sourced report images. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
 

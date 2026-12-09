@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { professionalProfile } from '../src/content/profile';
+import { validateLinkedInProfileUrl } from '../src/lib/professional-links';
 
 const projectPaths = [
   '/projects/coinscope/',
@@ -60,7 +62,8 @@ test('sitemap, robots, canonical metadata and structured data agree', async ({ p
     const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '');
     expect(data['@context']).toBe('https://schema.org');
     const graph = data['@graph'];
-    expect(graph.some((entry: { '@type': string }) => entry['@type'] === 'Person')).toBeTruthy();
+    const person = graph.find((entry: { '@type': string }) => entry['@type'] === 'Person');
+    expect(person?.sameAs).toEqual([professionalProfile.github, ...(professionalProfile.linkedin ? [professionalProfile.linkedin] : [])]);
     expect(graph.some((entry: { '@type': string; url?: string }) => entry['@type'] === (path === '/' || path === '/fa/' ? 'ProfilePage' : 'WebPage') && entry.url === canonicalOrigin + path)).toBeTruthy();
   }
 });
@@ -74,7 +77,7 @@ test('professional identity, related evidence and public contact remain consiste
   expect(person.name).toBe(name);
   expect(person.jobTitle).toBe(role);
   const github = 'https://github.com/rahimhashemi';
-  expect(person.sameAs).toEqual([github]);
+  expect(person.sameAs).toEqual([github, ...(professionalProfile.linkedin ? [professionalProfile.linkedin] : [])]);
   await page.getByRole('link', { name: 'Professional experience', exact: true }).click();
   await expect(page).toHaveURL(/#experience$/);
   const experience = page.locator('#experience');
@@ -565,6 +568,55 @@ test('crypto intelligence case study presents pinned ingestion evidence and curr
       await expect(prose.locator('a[href="https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/47694421286/job/146224025712"]')).toHaveCount(1);
       expect(await prose.locator('a[href^="' + source + '"]').count()).toBeGreaterThanOrEqual(14);
       expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
+
+
+test('LinkedIn profile validation rejects unapproved URL shapes and normalizes personal profiles', () => {
+  expect(validateLinkedInProfileUrl(undefined)).toBeUndefined();
+  expect(validateLinkedInProfileUrl('https://linkedin.com/in/example-person')).toBe('https://www.linkedin.com/in/example-person/');
+  expect(validateLinkedInProfileUrl('https://www.linkedin.com/in/example-person/')).toBe('https://www.linkedin.com/in/example-person/');
+  for (const invalid of ['', 'http://www.linkedin.com/in/example-person/', 'https://www.linkedin.com.evil.example/in/example-person/', 'https://www.linkedin.com/company/example/', 'https://www.linkedin.com/in/example-person/?trk=example', 'https://www.linkedin.com/in/example-person/#about', 'https://user@www.linkedin.com/in/example-person/', 'https://www.linkedin.com:443/in/example-person/', 'https://www.linkedin.com/in/example-person/\n', 'https://www.linkedin.com/in/../']) {
+    expect(() => validateLinkedInProfileUrl(invalid), invalid).toThrow();
+  }
+});
+
+test('professional contact is consistent across locales without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, contactLabel, githubLabel, linkedInLabel] of [
+      ['', 'Professional contact', 'View GitHub profile', 'Connect on LinkedIn'],
+      ['/fa', 'ارتباط حرفه‌ای', 'مشاهده پروفایل گیت‌هاب', 'ارتباط در لینکدین'],
+    ] as const) {
+      await page.goto(prefix + '/');
+      await page.locator('.hero').getByRole('link', { name: contactLabel, exact: true }).click();
+      await expect(page).toHaveURL(/#contact$/);
+      const contact = page.locator('#contact');
+      await expect(contact.getByRole('link', { name: githubLabel, exact: true })).toHaveAttribute('href', professionalProfile.github);
+      await expect(contact.locator('form')).toHaveCount(0);
+      if (professionalProfile.linkedin) {
+        await expect(contact.getByRole('link', { name: linkedInLabel, exact: true })).toHaveAttribute('href', professionalProfile.linkedin);
+        await expect(contact.locator('.button.primary')).toHaveAttribute('href', professionalProfile.linkedin);
+      } else {
+        await expect(contact.getByRole('link', { name: linkedInLabel, exact: true })).toHaveCount(0);
+        await expect(contact.locator('.button.primary')).toHaveAttribute('href', professionalProfile.github);
+      }
+      for (const path of ['/', '/resume/', '/projects/secure-auth-service/']) {
+        await page.goto(prefix + path);
+        await expect(page.locator('.footer').getByRole('link', { name: contactLabel, exact: true })).toHaveAttribute('href', prefix + '/#contact');
+        const linkedInLinks = page.locator('a[href^="https://www.linkedin.com/"]');
+        if (professionalProfile.linkedin) {
+          await expect(page.locator('.footer a[href="' + professionalProfile.linkedin + '"]')).toHaveCount(1);
+          if (path === '/resume/') await expect(page.locator('.resume-links a[href="' + professionalProfile.linkedin + '"]')).toHaveCount(1);
+        } else {
+          await expect(linkedInLinks).toHaveCount(0);
+        }
+        expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      }
     }
   } finally {
     await context.close();
