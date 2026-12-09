@@ -42,3 +42,7 @@ The browser suite additionally checks that all sixteen published pages load with
 A static bilingual `404.html` provides recovery links without JavaScript, is marked noindex, and is excluded from the sitemap. CI tests missing routes in the local preview. The deployed GitHub Pages behavior must also be verified.
 
 The Playwright report and test-results artifact include eight full-page homepage screenshots (English/Persian, dark/light, 390/1440 px). These are review evidence, not pixel-diff assertions. See [production readiness](production-readiness.md) for the release acceptance criteria.
+
+## Release gate and Lighthouse
+
+Pages deployment requires both the build and dependency-audit jobs. The public-site smoke job then verifies the deployment. Lighthouse runs afterward against the two published homepages in mobile and desktop configurations. The isolated CLI installation is audited and its resolved lockfile retained alongside the four JSON/HTML reports. The CI summary records actual scores and lab metrics; there are no speculative score thresholds. The summary parser is covered by `node --test scripts/summarize-lighthouse.test.mjs`. See [production readiness](production-readiness.md#final-production-audit--9-december-2026).
