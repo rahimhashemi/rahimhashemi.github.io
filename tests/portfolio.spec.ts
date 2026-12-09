@@ -518,3 +518,27 @@ test('champions path case study presents pinned probabilistic evidence and limit
     await context.close();
   }
 });
+
+
+test('dealhunter case study distinguishes price evidence and delivery guarantees in both languages', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, headings, statements] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'],
+        ['title equality does not verify the seller', 'The planned 15-point historical component is not implemented', 'Distinct prices are not independent sellers', 'Exactly-once external delivery is not guaranteed', '114 backend tests passed', '18 PostgreSQL 17 integration tests', 'All 10 frontend tests passed', 'not independently reproducible public evidence']],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'],
+        ['برابری عنوان، فروشنده', 'مؤلفه ۱۵ امتیازی تاریخچه هنوز پیاده‌سازی نشده است', 'قیمت‌های متمایز به معنی فروشندگان مستقل نیستند', 'ارسال خارجی دقیقاً یک‌بار تضمین نمی‌شود', '۱۱۴ تست موفق بک‌اند', '۱۸ تست یکپارچه‌سازی PostgreSQL 17', 'هر ۱۰ تست فرانت‌اند', 'نه شواهد عمومی قابل بازتولید مستقل']],
+    ] as const) {
+      const response = await page.goto(prefix + '/projects/dealhunter/');
+      expect(response?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      await expect(page.locator('a[href*="github.com/rahimhashemi/deal-hunter" i], a[href*="api.github.com/repos/rahimhashemi/deal-hunter" i]')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
