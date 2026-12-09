@@ -18,6 +18,8 @@ jobs:
         run: npm ci --no-audit --no-fund
       - run: npm run check
       - run: node --check scripts/check-deployed-site.mjs
+      - run: node --check scripts/summarize-lighthouse.mjs
+      - run: node --test scripts/summarize-lighthouse.test.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Ensure PDF inspection tools
@@ -55,7 +57,7 @@ jobs:
           path: dist
   deploy:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
-    needs: build
+    needs: [build, dependency-audit]
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -108,4 +110,59 @@ jobs:
           node-version: '22'
       - name: Verify published portfolio
         run: node scripts/check-deployed-site.mjs
-
+  lighthouse:
+    if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
+    needs: verify-deployment
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated Lighthouse CLI
+        shell: bash
+        run: |
+          tool_dir="$RUNNER_TEMP/portfolio-lighthouse"
+          mkdir -p "$tool_dir"
+          npm install --prefix "$tool_dir" --save-exact --ignore-scripts --no-audit --no-fund lighthouse@13.7.0
+          npm audit --prefix "$tool_dir" --audit-level=high
+          "$tool_dir/node_modules/.bin/lighthouse" --version
+          google-chrome --version
+      - name: Measure both languages on mobile and desktop
+        shell: bash
+        env:
+          CI: 'true'
+        run: |
+          report_dir="$RUNNER_TEMP/portfolio-lighthouse-reports"
+          mkdir -p "$report_dir"
+          export CHROME_PATH="$(command -v google-chrome)"
+          lighthouse="$RUNNER_TEMP/portfolio-lighthouse/node_modules/.bin/lighthouse"
+          status=0
+          for locale in en fa; do
+            url="https://rahimhashemi.github.io/"
+            if [ "$locale" = fa ]; then url="${url}fa/"; fi
+            for device in mobile desktop; do
+              preset=()
+              if [ "$device" = desktop ]; then preset=(--preset=desktop); fi
+              "$lighthouse" "$url" "${preset[@]}" --quiet --no-enable-error-reporting \
+                --chrome-flags="--headless" --output=json --output=html \
+                --output-path="$report_dir/$locale-$device" || status=1
+            done
+          done
+          exit "$status"
+      - name: Summarize Lighthouse results
+        if: always()
+        shell: bash
+        run: |
+          node scripts/summarize-lighthouse.mjs "$RUNNER_TEMP/portfolio-lighthouse-reports" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Retain Lighthouse reports and resolved tool lockfile
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lighthouse-reports
+          path: |
+            ${{ runner.temp }}/portfolio-lighthouse-reports/
+            ${{ runner.temp }}/portfolio-lighthouse/package-lock.json
+          retention-days: 7
+          if-no-files-found: warn

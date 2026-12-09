@@ -38,7 +38,7 @@ The shared social preview is served from `public/social-preview.png`. Its editab
 
 ## Deployment
 
-In repository Settings → Pages, select GitHub Actions as the source. Pull requests run type checks, the static build, asset-size budgets and Chromium browser tests (including axe accessibility checks). Pushes to master deploy only after these checks pass. Sitemap and robots.txt are generated from the configured site URL. See [quality checks](docs/quality.md).
+In repository Settings → Pages, select GitHub Actions as the source. Pull requests run type checks, the static build, asset-size budgets and Chromium browser tests (including axe accessibility checks). Pushes to master deploy only after these checks and the high/critical dependency advisory gate pass. Sitemap and robots.txt are generated from the configured site URL. See [quality checks](docs/quality.md).
 
 Expected site: https://rahimhashemi.github.io/
 
@@ -48,4 +48,4 @@ See [production readiness](docs/production-readiness.md) for the release checkli
 
 Future content updates: add approved product screenshots and deeper case-study evidence; review both languages using the [UI checklist](docs/ui-review.md).
 
-CI also retains dependency advisory reports and verifies the public site after a successful Pages deployment. See [production readiness](docs/production-readiness.md#automated-release-verification).
+CI also retains dependency advisory reports, verifies the public site after a successful Pages deployment, and captures Lighthouse lab reports for both languages on mobile and desktop. See [production readiness](docs/production-readiness.md#automated-release-verification).

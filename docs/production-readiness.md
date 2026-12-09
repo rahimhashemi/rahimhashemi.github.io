@@ -24,7 +24,7 @@ These are historical measurements, not measurements of the release candidate. A 
 - Browser checks for runtime errors, HTTP error responses, third-party HTTP(S) requests, external link protocols and missing-route recovery.
 - Eight homepage screenshots in the existing CI browser artifact for manual visual review.
 
-The static architecture, dependencies, lockfile, existing page URLs and deployment mechanism remain unchanged. No external service, analytics or new personal information is introduced.
+The original production-readiness changes preserved the static architecture, dependencies, lockfile, existing page URLs and deployment mechanism. The later security remediation upgraded Astro and regenerated the lockfile. No external service, analytics or new personal information is introduced.
 
 ## Acceptance checklist (before tagging v1.0.0)
 
@@ -72,7 +72,7 @@ Automated axe checks are not a full WCAG conformance audit. Chromium screenshot 
 
 ## Automated release verification
 
-The independent `dependency-audit` CI job runs npm advisory checks for the full lockfile and production dependency graph. Both JSON reports are retained even on failure. High/critical advisories and registry failures make the job fail; lower severities remain visible for review. The existing deploy job still depends on the build job only: an advisory failure does not roll back or prevent a Pages deployment, but must be resolved or explicitly accepted before a formal release.
+The independent `dependency-audit` CI job runs npm advisory checks for the full lockfile and production dependency graph. Both JSON reports are retained even on failure. High/critical advisories and registry failures make the job fail; lower severities remain visible for review. The deploy job requires both build and dependency-audit to succeed. A failed high/critical advisory check or registry failure prevents a new deployment; it does not roll back an already published version.
 
 After a successful master deployment, `verify-deployment` checks all 16 public HTML pages, sitemap coverage, robots.txt, the PDF signature/size and bilingual 404 responses. It uses Node's built-in fetch and bounded retries for transient propagation failures. Run independently with Node 22:
 
@@ -89,3 +89,27 @@ The GitHub profile README was reviewed against the portfolio: engineering focus 
 The first dependency-audit workflow on PR #12 (run 48069711253) detected 5 vulnerable packages: one critical (Astro), three high (sharp, zod and zod-to-ts) and one low (esbuild). The original lockfile pinned Astro 5.18.2. npm audit proposed Astro 7.4.14 as a SemVer-major remediation. The migration resolved a fresh, npm-generated lockfile with Astro 7.4.14, sharp 0.35.6 and zod 4.6.7; the obsolete zod-to-ts dependency was removed by resolution. Node.js >=22.23.4 is required.
 
 This is a major Astro upgrade (v5 -> v7). The content schema now imports Zod 4 from `astro/zod`, following Astro's official migration guide. The same static deployment and project data structures remain. A PR build, the full audit, browser tests and production deployment must succeed before claiming remediation complete; the initial failing audit is not ignored.
+
+## Final production audit — 9 December 2026
+
+Evidence from master revision `c33a276d55946877fbfcd4102a3a874636949880`, [workflow 48090302881](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48090302881), completed 8 December 2026 UTC:
+
+| Check | Observed result |
+| --- | --- |
+| Build, PDF, budgets and Chromium suite | Success; 52 browser tests passed |
+| Full and production npm audit | 0 reported vulnerabilities in each |
+| Pages deployment | Success |
+| Public-site smoke | 21/21 checks passed (16 HTML pages, sitemap, robots, PDF and two 404 routes) |
+| Generated CSS | 17,226 bytes |
+| Largest HTML | 27,492 bytes |
+| Generated PDF | 47,073 bytes, one A4 page, extractable text |
+
+The [browser artifact](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48090302881/artifacts/16179968944) and [resume artifact](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48090302881/artifacts/16181955813) were downloaded and inspected. Eight homepage screenshots cover both languages, both themes, and 390/1440 px widths. No obvious clipping, overlapping elements or broken RTL layout was seen in those captures. The mobile homepage is long (approximately 8,200–8,500 px at 390 px width), a future content-density improvement. The PDF preview is legible with no obvious clipping; pdfinfo and pdftotext confirm one A4 page and extractable text. It is a project-based resume, not a verified employment chronology.
+
+Documentation-level comparison of all six case studies with their corresponding repository READMEs and available technical reports found the main claims consistent. In particular, the Secure Auth Service MFA documentation confirms challenge-only password login, the Champions Path backtest confirms the 144-match validation figures, and the Crypto Intelligence Engine README confirms its limited manual-ingestion scope. Private-product descriptions were reviewed without publishing internal source or operational details. This is not a full source-code or security audit of the six projects. The CoinScope public beta's current availability and the reachability of every external link remain unverified.
+
+### Release gate and Lighthouse
+
+The release-gate change requires both build and dependency-audit before deployment. After successful public smoke verification, an isolated Lighthouse 13.7.0 CLI installation runs four audits: English/Persian homepages, mobile/desktop. The CLI version is pinned; its temporary transitive lockfile is retained, and the tool's dependency graph is audited before use. The project manifest and lockfile do not change. JSON/HTML reports and the resolved tool lockfile are retained for seven days; the job summary includes category scores, LCP, TBT and CLS. The report parser has three Node unit tests and rejects missing or invalid data. Scores are observational until a measured baseline exists; failed report generation or missing metrics fail the Lighthouse job, not an already completed deployment.
+
+No Lighthouse scores are asserted until the new job runs. Direct public-site access from the review environment failed DNS resolution, but the prior CI smoke succeeded against the public URLs. Remaining release requirements: new master workflow and Lighthouse evidence, external-link reachability and CoinScope beta availability, broader keyboard/cross-browser/linguistic review, owner confirmation of professional claims, repository branch-protection review, and profile integration. No release tag is created by this change.
