@@ -10,4 +10,12 @@ Reviewed source revision: `00bde338c524fa36d1dc717c917ea5503d2d3240`. Reviewed R
 
 The portfolio test suite checks the bilingual sections, source-pinned links, CI links, limitations and 320 px layout with JavaScript disabled. Existing accessibility and link checks also cover both pages. No new dependency or page template is required.
 
-Next candidates: CoinScope, FreelanceHunter, Champions Path, DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
+## CoinScope
+
+Reviewed the current private source and CI on 9 December 2026. The public case study summarizes ports and adapters, reactive aggregation, independent trade/book freshness where supported, bounded scanning, full-fill estimates, sampled history and durable notification delivery. It distinguishes cache-only radar reads from comparison cache misses, partial coverage from full market coverage, and a verified transfer route from guaranteed execution.
+
+The reviewed required CI succeeded; the main backend run reported 239 tests, 229 passed, 10 skipped, no failures or errors. Additional integration and operational checks passed. Private repository URLs, revision identifiers, raw logs, source code, configuration and operational details are deliberately excluded from the public repository. This evidence is a dated source-review summary, not a public reproducibility claim. Live beta availability, deployed revision and provider health remain unverified.
+
+The portfolio test checks both locales, explicit limitations, the existing beta link, absence of private CoinScope repository links and 320 px layout without JavaScript. No new dependencies or page templates.
+
+Next candidates: FreelanceHunter, Champions Path, DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.

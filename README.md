@@ -46,6 +46,6 @@ Expected site: https://rahimhashemi.github.io/
 
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and the generated resume preview. Missing routes use a bilingual recovery page.
 
-Case-study evidence: Secure Auth Service now includes bilingual source-pinned architecture, trade-offs, failure handling and measured CI results. See [case-study guidance](docs/case-studies.md). Future content updates: add approved product screenshots and deepen the remaining case studies; review both languages using the [UI checklist](docs/ui-review.md).
+Case-study evidence: Secure Auth Service includes bilingual source-pinned technical evidence; CoinScope includes a bilingual, non-sensitive source-review summary of market-data quality, execution modeling, reliability and CI. Both explain architecture, trade-offs and limitations. See [case-study guidance](docs/case-studies.md). Future content updates: add approved product screenshots and deepen the remaining case studies; review both languages using the [UI checklist](docs/ui-review.md).
 
 CI also retains dependency advisory reports, verifies the public site after a successful Pages deployment, and captures Lighthouse lab reports for both languages on mobile and desktop. See [production readiness](docs/production-readiness.md#automated-release-verification).

@@ -438,3 +438,28 @@ test('secure auth case study presents bilingual source-pinned evidence and limit
     await context.close();
   }
 });
+
+
+test('coinscope case study explains data quality and reliability without exposing private evidence links', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, headings, statements] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'],
+        ['fresh book does not make an old trade fresh', 'interactive comparison may still call providers on a cache miss', 'duplicate delivery', '10 skipped', 'not independently reproducible public evidence']],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'],
+        ['دفتر سفارش تازه، معامله قدیمی را تازه نمی‌کند', 'مقایسه تعاملی در صورت نبود داده در کش', 'ارسال تکراری', '۱۰ ردشده (Skip)', 'نه شواهد عمومی قابل بازتولید مستقل']],
+    ] as const) {
+      const response = await page.goto(prefix + '/projects/coinscope/');
+      expect(response?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      await expect(page.locator('a[href="https://coinscope.arzmind.ir"]')).not.toHaveCount(0);
+      await expect(page.locator('a[href*="github.com/rahimhashemi/coinscope" i], a[href*="api.github.com/repos/rahimhashemi/coinscope" i]')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
