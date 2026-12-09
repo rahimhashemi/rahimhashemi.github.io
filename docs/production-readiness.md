@@ -112,4 +112,17 @@ Documentation-level comparison of all six case studies with their corresponding 
 
 The release-gate change requires both build and dependency-audit before deployment. After successful public smoke verification, an isolated Lighthouse 13.7.0 CLI installation runs four audits: English/Persian homepages, mobile/desktop. The CLI version is pinned; its temporary transitive lockfile is retained, and the tool's dependency graph is audited before use. The project manifest and lockfile do not change. JSON/HTML reports and the resolved tool lockfile are retained for seven days; the job summary includes category scores, LCP, TBT and CLS. The report parser has three Node unit tests and rejects missing or invalid data. Scores are observational until a measured baseline exists; failed report generation or missing metrics fail the Lighthouse job, not an already completed deployment.
 
-No Lighthouse scores are asserted until the new job runs. Direct public-site access from the review environment failed DNS resolution, but the prior CI smoke succeeded against the public URLs. Remaining release requirements: new master workflow and Lighthouse evidence, external-link reachability and CoinScope beta availability, broader keyboard/cross-browser/linguistic review, owner confirmation of professional claims, repository branch-protection review, and profile integration. No release tag is created by this change.
+The initial Lighthouse scores were not asserted before the new job ran. See the measured baseline below. Direct public-site access from the review environment failed DNS resolution, but the prior CI smoke succeeded against the public URLs. Remaining release requirements: external-link reachability and CoinScope beta availability, broader keyboard/cross-browser/linguistic review, owner confirmation of professional claims, repository branch-protection review, and profile integration. No release tag is created by this change.
+
+## Measured Lighthouse baseline — 9 December 2026
+
+Master revision `35931710e05440968a8b0d6c4056b77f40bfe5e9`, [workflow 48266538744](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48266538744), completed successfully: both npm audits reported zero vulnerabilities, 52 browser tests passed, Pages deployed and all 21 deployed-site checks passed. The [Lighthouse job](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48266538744/job/148174319852) used Lighthouse 13.7.0 and headless Chrome on ubuntu-latest.
+
+| Locale | Device | Performance | Accessibility | Best practices | SEO | LCP (s) | TBT (ms) | CLS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| en | mobile | 100 | 100 | 100 | 100 | 0.94 | 0 | 0.000 |
+| en | desktop | 100 | 100 | 100 | 100 | 0.27 | 0 | 0.008 |
+| fa | mobile | 99 | 100 | 100 | 100 | 0.90 | 118 | 0.056 |
+| fa | desktop | 100 | 100 | 100 | 100 | 0.29 | 0 | 0.004 |
+
+These are single-run homepage lab measurements, not field Core Web Vitals, a site-wide performance guarantee or a complete accessibility audit. No score threshold is introduced. Profile integration is proposed in [profile PR #2](https://github.com/rahimhashemi/rahimhashemi/pull/2), still open at review time. The release tag remains uncreated.
