@@ -34,4 +34,12 @@ On 6 December 2026 UTC, the [Python 3.12 CI job](https://github.com/rahimhashemi
 
 The portfolio test checks both locales, the four-model table, source-pinned links, CI link, original chart provenance, explicit limitations and 320 px layout without JavaScript. No new dependencies or page templates.
 
-Next candidates: DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
+## DealHunter
+
+Reviewed current private master source on 9 December 2026, including V4 matching, normalization, score/confidence engines, market quote validation and ranking, provider policy/reservations, scan/checkpoint transactions, history, market digest preparation, fenced outbox delivery and selected database tests. The bilingual case study distinguishes screening score, conditional user-attested deal score and market review priority. It records the unimplemented historical score component, provisional thresholds, single-instance scan gate, separate file checkpoint and incomplete downstream data-policy enforcement. No live access or verified savings is claimed.
+
+The reviewed master CI on 29 November 2026 UTC passed both jobs: 114 backend tests (including 18 PostgreSQL 17 integration tests), zero failures/errors/skips; 10 frontend tests passed and the production build succeeded. CI checks the actual integration test report. Coverage is reported without a mandatory threshold. Tests use synthetic fixtures and a disposable database, not live provider or bot validation. Private repository URLs, revision identifiers, raw logs, source and configuration are deliberately omitted. The source repository itself is unchanged.
+
+The portfolio test checks both locales, evidence distinctions, delivery limitations, measured CI statements, absence of private repository links and 320 px layout without JavaScript. No new dependencies or page templates.
+
+Next candidate: Crypto Intelligence Engine. Verify separately before publishing.
