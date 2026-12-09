@@ -542,3 +542,31 @@ test('dealhunter case study distinguishes price evidence and delivery guarantees
     await context.close();
   }
 });
+
+
+test('crypto intelligence case study presents pinned ingestion evidence and current CI limitations in both languages', async ({ browser, baseURL }) => {
+  const source = 'https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/blob/94ddb372d9000f044b0ac68b9b31b3eee8f1922d/';
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, headings, statements] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'],
+        ['not a reactive pipeline', 'NUMERIC(38,18)', 'ON CONFLICT DO NOTHING', 'Existing closed candles are immutable', 'all 11 tests passed', 'The latest reviewed CI failed', 'API 1.32', 'not implemented']],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'],
+        ['نه پردازش واکنشی', 'NUMERIC(38,18)', 'ON CONFLICT DO NOTHING', 'کندل بسته موجود تغییرناپذیر است', 'هر ۱۱ تست موفق', 'آخرین CI بررسی‌شده ناموفق بود', 'API 1.32', 'پیاده‌سازی نشده‌اند']],
+    ] as const) {
+      const response = await page.goto(prefix + '/projects/crypto-intelligence-engine/');
+      expect(response?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      await expect(prose.locator('a[href="' + source + 'api/src/main/resources/db/migration/V2__coinex_candle_integrity.sql"]')).toHaveCount(1);
+      await expect(prose.locator('a[href="https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/38627115331/job/116068962524"]')).toHaveCount(1);
+      await expect(prose.locator('a[href="https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/47694421286/job/146224025712"]')).toHaveCount(1);
+      expect(await prose.locator('a[href^="' + source + '"]').count()).toBeGreaterThanOrEqual(14);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});

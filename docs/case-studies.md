@@ -42,4 +42,12 @@ The reviewed master CI on 29 November 2026 UTC passed both jobs: 114 backend tes
 
 The portfolio test checks both locales, evidence distinctions, delivery limitations, measured CI statements, absence of private repository links and 320 px layout without JavaScript. No new dependencies or page templates.
 
-Next candidate: Crypto Intelligence Engine. Verify separately before publishing.
+## Crypto Intelligence Engine
+
+Reviewed public source revision `94ddb372d9000f044b0ac68b9b31b3eee8f1922d` on 9 December 2026: Maven modules, domain and source contract, synchronous CoinEx adapter, MVC controller, validation/orchestration, JDBC transaction, Flyway V1/V2, local Compose and test suites. The case study explicitly describes synchronous MVC/JDBC rather than WebFlux, validation before writing, closed-candle deduplication, chronological insertion and immutable exchange-aware keys. Provider corrections, historical gaps, scoring and automatic ingestion are not implemented.
+
+The [14 October 2026 CI job](https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/38627115331/job/116068962524) passed 11 tests (2 core, 2 ingest, 7 PostgreSQL 16.6 API integration) with no failures/errors/skips, executable archive verification and Compose/API/migration smoke checks. The [6 December 2026 CI job](https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/47694421286/job/146224025712) passed four unit tests but failed to initialize Testcontainers: Docker API client 1.32 was rejected by the runner's minimum 1.40. Compose and smoke steps did not run. The [comparison](https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/compare/9c8ab812ac40b482cf5f0c0377ee62d7cac94f9d...94ddb372d9000f044b0ac68b9b31b3eee8f1922d) confirms only README changes between the two revisions. Do not present historical success as current green CI. Restore Docker compatibility and rerun full verification in the source repository before updating this evidence. No source-repository changes or independent test rerun were made.
+
+The portfolio test checks both locales, pinned migration and CI links, explicit synchronous architecture, immutable storage, current CI failure and 320 px layout without JavaScript. No new dependencies or page templates.
+
+All six initial case studies have been expanded. Keep dated evidence current, obtain owner approval for public claims and approved screenshots, and review both locales before a portfolio release.
