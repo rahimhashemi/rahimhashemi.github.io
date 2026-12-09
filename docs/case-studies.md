@@ -42,4 +42,8 @@ The reviewed master CI on 29 November 2026 UTC passed both jobs: 114 backend tes
 
 The portfolio test checks both locales, evidence distinctions, delivery limitations, measured CI statements, absence of private repository links and 320 px layout without JavaScript. No new dependencies or page templates.
 
-Next candidate: Crypto Intelligence Engine. Verify separately before publishing.
+## Crypto Intelligence Engine
+
+Reviewed public revision `94ddb372d9000f044b0ac68b9b31b3eee8f1922d`. Both locales describe the synchronous MVC/JDBC three-module foundation, full-response validation, closed-candle deduplication, transaction boundaries, exchange-aware uniqueness and immutable first-write behavior. The [6 December 2026 CI job](https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/47694421286/job/146224025712) passed four unit tests but failed at Testcontainers Docker discovery; integration and later smoke gates remain unverified. No source repository changes or independent rerun. Source-pinned links and explicit limitations are retained in both languages.
+
+All six case studies now have expanded bilingual engineering evidence. Maintain source and CI evidence as projects evolve.

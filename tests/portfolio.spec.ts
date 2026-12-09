@@ -542,3 +542,24 @@ test('dealhunter case study distinguishes price evidence and delivery guarantees
     await context.close();
   }
 });
+
+
+test('crypto engine case study distinguishes implemented ingestion from unverified integration', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, statements] of [
+      ['', ['synchronous and blocking', 'Conflicting closed duplicates', 'passed four unit tests', 'could not find a valid Docker environment', 'not implemented']],
+      ['/fa', ['همگام و Blocking', 'تکرار متعارض کندل بسته', 'چهار تست واحد موفق', 'شناسایی نشدن محیط معتبر Docker', 'پیاده‌سازی نشده‌اند']],
+    ] as const) {
+      expect((await page.goto(prefix + '/projects/crypto-intelligence-engine/'))?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      await expect(prose.locator('a[href="https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/actions/runs/47694421286/job/146224025712"]')).toHaveCount(1);
+      expect(await prose.locator('a[href^="https://github.com/rahimhashemi/open-source-crypto-intelligence-engine/blob/94ddb372d9000f044b0ac68b9b31b3eee8f1922d/"]').count()).toBeGreaterThanOrEqual(9);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});
