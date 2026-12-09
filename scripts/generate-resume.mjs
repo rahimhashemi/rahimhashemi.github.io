@@ -39,7 +39,7 @@ try {
   await page.goto(resumeUrl, { waitUntil: 'networkidle' });
   await page.emulateMedia({ media: 'print' });
   await page.evaluate(() => document.fonts.ready);
-  const expectedText = await page.locator('.resume-document h1, .resume-role, .resume-document h2, .resume-project h3').allTextContents();
+  const expectedText = await page.locator('.resume-document h1, .resume-role, .resume-document h2, .resume-project h3, .resume-links a').allTextContents();
   if (expectedText.length < 10) throw new Error('Resume content is incomplete');
   await page.pdf({ path: pdfPath, preferCSSPageSize: true, printBackground: true, tagged: true, displayHeaderFooter: false });
   const env = { ...process.env, LC_ALL: 'C' };
