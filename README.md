@@ -44,6 +44,8 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Release readiness
 
+The manifest and lockfile target version 1.0.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 16 HTML pages, sitemap, robots.txt and PDF. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
+
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and the generated resume preview. Missing routes use a bilingual recovery page.
 
 Case-study evidence: Secure Auth Service, Champions Path and Crypto Intelligence Engine include bilingual source-pinned technical evidence, including probabilistic backtesting and validated candle ingestion. CoinScope, FreelanceHunter and DealHunter include non-sensitive source-review summaries of market-data reliability, explainable opportunity discovery and evidence-aware price screening, respectively. All six explain architecture, trade-offs, limitations and dated CI results, including unsuccessful runs where relevant. See [case-study guidance](docs/case-studies.md). Future content updates: refresh evidence after source changes and add approved product screenshots; review both languages using the [UI checklist](docs/ui-review.md).

@@ -19,7 +19,7 @@ jobs:
       - run: npm run check
       - run: node --check scripts/check-deployed-site.mjs
       - run: node --check scripts/summarize-lighthouse.mjs
-      - run: node --test scripts/summarize-lighthouse.test.mjs
+      - run: node --test scripts/summarize-lighthouse.test.mjs scripts/release-manifest.test.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - name: Ensure PDF inspection tools
@@ -29,6 +29,8 @@ jobs:
             sudo apt-get install -y poppler-utils
           fi
       - run: npm run build:cv
+      - name: Generate release identity and content digests
+        run: node scripts/release-manifest.mjs
       - run: npm run check:budget
       - run: npm run test:ui
       - name: Retain generated resume for visual review
@@ -51,6 +53,13 @@ jobs:
             test-results/
           retention-days: 7
           if-no-files-found: ignore
+      - name: Retain trusted build manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-manifest
+          path: dist/release.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
@@ -108,8 +117,12 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Verify published portfolio
-        run: node scripts/check-deployed-site.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: release-manifest
+          path: ${{ runner.temp }}/portfolio-release
+      - name: Verify published portfolio and build identity
+        run: node scripts/check-deployed-site.mjs "$RUNNER_TEMP/portfolio-release/release.json"
   lighthouse:
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     needs: verify-deployment

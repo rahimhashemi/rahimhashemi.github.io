@@ -1,13 +1,29 @@
 import assert from 'node:assert/strict';
 import { setTimeout as delay } from 'node:timers/promises';
+import { readFile } from 'node:fs/promises';
+import { publishedPaths, validateManifest, verifyReleaseBytes } from './release-manifest.mjs';
 
 const origin = 'https://rahimhashemi.github.io';
-const englishPaths = [
-  '/', '/resume/', '/projects/coinscope/', '/projects/secure-auth-service/',
-  '/projects/dealhunter/', '/projects/freelancehunter/', '/projects/champions-path/',
-  '/projects/crypto-intelligence-engine/',
-];
-const publishedPaths = [...englishPaths, ...englishPaths.map(path => '/fa' + path)];
+const manifestPath = process.argv[2];
+if (process.env.GITHUB_ACTIONS === 'true' && !manifestPath) throw new Error('CI requires the build manifest artifact');
+const expectedManifestBytes = manifestPath ? await readFile(manifestPath) : null;
+const { version } = JSON.parse(await readFile('package.json', 'utf8'));
+const expectedManifest = expectedManifestBytes
+  ? validateManifest(JSON.parse(expectedManifestBytes.toString('utf8')), version, process.env.GITHUB_SHA ?? JSON.parse(expectedManifestBytes.toString('utf8')).revision)
+  : null;
+if (!expectedManifest) console.log('Availability/content smoke only; pass a trusted build manifest to verify release bytes.');
+
+async function releaseBytes(path, response) {
+  const bytes = Buffer.from(await response.arrayBuffer());
+  if (expectedManifest) verifyReleaseBytes(expectedManifest, path, bytes);
+  return bytes;
+}
+
+async function verifyManifest() {
+  const response = await fetchResource('/release.json', 200, /^application\/json(?:;|$)/i);
+  const actual = Buffer.from(await response.arrayBuffer());
+  assert.deepEqual(actual, expectedManifestBytes, 'Published release manifest differs from build artifact');
+}
 
 async function fetchResource(path, expectedStatus, contentType) {
   const url = origin + path;
@@ -24,7 +40,7 @@ async function fetchResource(path, expectedStatus, contentType) {
 
 async function verifyPage(path) {
   const response = await fetchResource(path, 200, /^text\/html(?:;|$)/i);
-  const html = await response.text();
+  const html = (await releaseBytes(path, response)).toString('utf8');
   const locale = path.startsWith('/fa/') ? 'fa' : 'en';
   assert.match(html, new RegExp('<html\\b[^>]*\\blang=["\']' + locale + '["\']', 'i'), 'Language for ' + path);
   const canonical = Array.from(html.matchAll(/<link\b[^>]*>/gi), match => match[0])
@@ -36,19 +52,19 @@ async function verifyPage(path) {
 
 async function verifySitemap() {
   const response = await fetchResource('/sitemap.xml', 200, /^(?:application|text)\/xml(?:;|$)/i);
-  const xml = await response.text();
+  const xml = (await releaseBytes('/sitemap.xml', response)).toString('utf8');
   const urls = Array.from(xml.matchAll(/<loc>([^<]+)<\/loc>/g), match => match[1]);
   assert.deepEqual(urls.sort(), publishedPaths.map(path => origin + path).sort(), 'Sitemap URL coverage');
 }
 
 async function verifyRobots() {
   const response = await fetchResource('/robots.txt', 200, /^text\/plain(?:;|$)/i);
-  assert.ok((await response.text()).includes('Sitemap: ' + origin + '/sitemap.xml'), 'Robots sitemap reference');
+  assert.ok((await releaseBytes('/robots.txt', response)).toString('utf8').includes('Sitemap: ' + origin + '/sitemap.xml'), 'Robots sitemap reference');
 }
 
 async function verifyResume() {
   const response = await fetchResource('/rahim-hashemi-cv.pdf', 200, /^application\/pdf(?:;|$)/i);
-  const bytes = Buffer.from(await response.arrayBuffer());
+  const bytes = await releaseBytes('/rahim-hashemi-cv.pdf', response);
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', 'PDF signature');
   assert.ok(bytes.length > 0 && bytes.length <= 250 * 1024, 'PDF size budget');
 }
@@ -61,6 +77,7 @@ async function verifyMissingRoute(path) {
 }
 
 const checks = [
+  ...(expectedManifest ? [{ name: 'release manifest', run: verifyManifest }] : []),
   ...publishedPaths.map(path => ({ name: path, run: () => verifyPage(path) })),
   { name: 'sitemap', run: verifySitemap },
   { name: 'robots', run: verifyRobots },
