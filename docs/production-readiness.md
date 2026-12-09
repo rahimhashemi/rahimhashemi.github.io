@@ -126,3 +126,53 @@ Master revision `35931710e05440968a8b0d6c4056b77f40bfe5e9`, [workflow 4826653874
 | fa | desktop | 100 | 100 | 100 | 100 | 0.29 | 0 | 0.004 |
 
 These are single-run homepage lab measurements, not field Core Web Vitals, a site-wide performance guarantee or a complete accessibility audit. No score threshold is introduced. Profile integration is proposed in [profile PR #2](https://github.com/rahimhashemi/rahimhashemi/pull/2), still open at review time. The release tag remains uncreated.
+
+
+## Release candidate audit — 9 December 2026
+
+Pre-candidate master revision `a65dace59c8d944a884d5a0f4932a82f8b532184`, [workflow 48310204041](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48310204041), completed successfully. These measurements describe the deployed pre-candidate build, not the new candidate.
+
+| Check | Observed result |
+| --- | --- |
+| Build and Chromium suite | 60 passed; asset budgets passed |
+| Full and production npm audit JSON | 0 vulnerabilities at all severities in both |
+| Pages deployment and public smoke | Success; 21/21 |
+| CSS / largest HTML / generated JS files | 17,295 / 27,969 / 0 bytes (inline JS is in HTML) |
+| English PDF | 47,621 bytes, one A4 page, tagged, extractable text including approved LinkedIn URL |
+| Profile integration | [Profile PR #2](https://github.com/rahimhashemi/rahimhashemi/pull/2) merged; [master CI](https://github.com/rahimhashemi/rahimhashemi/actions/runs/48311375669) passed; refresh skipped on push as designed |
+
+The actual [resume artifact](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48310204041/artifacts/16288012800), [browser artifact](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48310204041/artifacts/16288162429) and [audit reports](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48310204041/artifacts/16287288080) were inspected. The PDF has no obvious clipping; the three public profile URLs are visible and extractable. Eight homepage screenshots (both themes and languages, 390/1440 px) show no obvious major overlap or broken layout in overview review. Mobile page height is 8,715 px English and 8,338 px Persian; content density remains a UX improvement. This is not a full keyboard, linguistic, case-study visual or cross-browser audit.
+
+Lighthouse 13.7.0 / headless Chrome 158.0.8127.88 on ubuntu-latest:
+
+| Locale | Device | Performance | Accessibility | Best practices | SEO | LCP (s) | TBT (ms) | CLS |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| en | mobile | 100 | 100 | 100 | 100 | 0.94 | 0 | 0.000 |
+| en | desktop | 100 | 100 | 100 | 100 | 0.24 | 0 | 0.000 |
+| fa | mobile | 97 | 100 | 100 | 100 | 0.90 | 160 | 0.056 |
+| fa | desktop | 100 | 100 | 100 | 100 | 0.28 | 0 | 0.004 |
+
+Persian mobile performance decreased from 99 to 97 in these single lab runs; no causal regression is established. All six expanded case studies have dated evidence and explicit limits (see [case-study guidance](case-studies.md)). Secure Auth dependency-graph submission and Crypto Intelligence Engine Docker/Testcontainers failures are documented in the source evidence, not silently treated as green. The owner-approved LinkedIn and portfolio links are present in the merged profile README. The scheduled profile refresh has not yet been observed.
+
+### Candidate release identity
+
+The manifest and lockfile root versions move to 1.0.0 without changing dependency resolution. After the PDF is generated, CI creates `dist/release.json` containing schema 1, version, full build revision and SHA-256 digests of 19 core resources. It uploads the manifest separately from the Pages artifact. Post-deployment CI downloads the trusted manifest from the same run, validates version/revision/path coverage, compares the public manifest byte-for-byte, and checks each core resource against its digest while retaining existing status/content checks. The two missing-route checks remain semantic HTTP 404 checks. There are 22 public checks with the manifest, and 21 in local smoke-only mode. No new dependency or application runtime is needed.
+
+This detects stale or changed core HTML/PDF/sitemap/robots bytes, not every asset, malicious changes to the CI trust boundary, or the exact identity of every CDN edge. A failure blocks the verification job, not an already completed deployment. CI uses bounded retries and fails if the trusted artifact is missing. Local commands:
+
+```bash
+node --test scripts/release-manifest.test.mjs
+node scripts/release-manifest.mjs "$(git rev-parse HEAD)"
+node scripts/check-deployed-site.mjs dist/release.json
+```
+
+Generate the manifest only after a clean build and PDF generation; the local revision argument is caller-supplied. To check a deployed build, use its trusted CI manifest rather than a manifest from an unrelated local build. The no-argument smoke command remains available outside CI.
+
+### Remaining release decisions
+
+- Candidate PR CI, merged master deployment, manifest identity verification and Lighthouse must pass; inspect new evidence before tagging.
+- Owner review of professional claims, Persian wording and manual keyboard/cross-browser behavior remains outstanding. The current resume deliberately does not claim employment dates or education.
+- Direct access to the portfolio, CoinScope beta and LinkedIn from the review environment failed DNS resolution. CI verified the portfolio itself, but external link reachability and beta availability remain unverified.
+- Branch protection read returned HTTP 403; the rulesets list was empty. Owner must verify required checks and Pages settings in GitHub. No settings changed.
+- Profile rendering and scheduled/manual statistics refresh need owner verification. Source-project CI repairs are separate work.
+- No tag or GitHub Release is created until owner approval of the verified candidate and explicit acceptance of remaining limitations.
