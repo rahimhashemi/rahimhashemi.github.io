@@ -487,3 +487,34 @@ test('freelancehunter case study distinguishes scoring, evidence and authorized 
     await context.close();
   }
 });
+
+
+test('champions path case study presents pinned probabilistic evidence and limits in both languages', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    const source = 'https://github.com/rahimhashemi/champions-path/blob/e7533262078843290591061e23cca1506377dbae/';
+    for (const [prefix, headings, statements] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'],
+        ['144 structural combinations', '3.2% lower log loss', '4.3% lower Brier', 'Only eight validation matchdays', 'passed all 11 tests', 'not independently validated tournament-level champion probabilities', 'later-round pairing and leg order are simplified']],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'],
+        ['۱۴۴ ترکیب ساختاری', '۳.۲٪ Log Loss', '۴.۳٪ Brier', 'تنها هشت هفته اعتبارسنجی', 'هر ۱۱ تست', 'نه احتمال قهرمانی تورنمنت که مستقلاً اعتبارسنجی شده باشد', 'جفت‌سازی مراحل بعدی و ترتیب میزبانی ساده‌سازی شده‌اند']],
+    ] as const) {
+      const response = await page.goto(prefix + '/projects/champions-path/');
+      expect(response?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      const table = prose.getByRole('table');
+      await expect(table.getByRole('row')).toHaveCount(5);
+      for (const value of ['0.9989', '0.1986', '0.9667', '0.1899']) await expect(table.getByRole('cell', { name: value, exact: true })).toBeVisible();
+      await expect(prose.locator('a[href="' + source + 'reports/backtest.json"]')).toHaveCount(1);
+      await expect(prose.locator('a[href="https://github.com/rahimhashemi/champions-path/actions/runs/47700621099/job/146243592724"]')).toHaveCount(1);
+      expect(await prose.locator('a[href^="' + source + '"]').count()).toBeGreaterThanOrEqual(10);
+      await expect(page.locator('a[href="' + source + 'reports/calibration.svg"]')).toHaveCount(1);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});

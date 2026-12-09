@@ -26,4 +26,12 @@ Required CI passed: backend 135 tests reported (134 passed, one skipped, zero fa
 
 The portfolio test checks both locales, model and evidence distinctions, limitations, absence of private FreelanceHunter repository links and 320 px layout without JavaScript. No new dependencies or page templates.
 
-Next candidates: Champions Path, DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
+## Champions Path
+
+Reviewed source revision `e7533262078843290591061e23cca1506377dbae`: historical parser, calibration, probability matrix, Bayesian blend, optional feature contract, simulation, backtest, CLI, committed parameters/reports and selected tests. The bilingual case study preserves the original sourced reliability plot and reports all four validation baselines, training/validation separation, paired matchday-bootstrap intervals and reproduction commands. The historical match layer improves log loss by 3.2% and class-averaged Brier by 4.3% versus raw Elo on 144 validation matches. The full committed report was reviewed rather than independently regenerated during this update.
+
+On 6 December 2026 UTC, the [Python 3.12 CI job](https://github.com/rahimhashemi/champions-path/actions/runs/47700621099/job/146243592724) passed all 11 tests. Simulation tests exercise 1,000 draws per competition, not the full 300,000 default forecast. The backtest does not independently validate the Bayesian current-season blend or tournament probabilities; UEL parameters are provisional. Source review also identified simplified later-round pairings and leg order, incomplete tie-break criteria and a dependency environment that is not fully locked. These limitations are explicit in both locales. No changes were made to the research repository.
+
+The portfolio test checks both locales, the four-model table, source-pinned links, CI link, original chart provenance, explicit limitations and 320 px layout without JavaScript. No new dependencies or page templates.
+
+Next candidates: DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
