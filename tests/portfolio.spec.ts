@@ -463,3 +463,27 @@ test('coinscope case study explains data quality and reliability without exposin
     await context.close();
   }
 });
+
+
+test('freelancehunter case study distinguishes scoring, evidence and authorized discovery in both languages', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, headings, statements] of [
+      ['', ['Architecture and responsibilities', 'Key design decisions', 'Failure handling', 'Evidence and validation', 'Boundaries'],
+        ['405 canonical skills', 'rule-v4', 'Evidence coverage is reported separately', 'A missing listing does not prove closure', '134 passed, one skipped', 'synthetic parser fixtures', 'not machine learning', 'does not automatically submit proposals']],
+      ['/fa', ['معماری و مسئولیت اجزا', 'تصمیم‌های کلیدی طراحی', 'مدیریت شکست', 'شواهد و اعتبارسنجی', 'محدودیت‌ها'],
+        ['۴۰۵ مهارت استاندارد', 'rule-v4', 'پوشش شواهد جدا از امتیاز', 'نبود آگهی اثبات بسته‌شدن آن نیست', '۱۳۴ موفق، یک تست اجرا‌نشده', 'نمونه‌های مصنوعی Parser', 'نه یادگیری ماشین', 'پیشنهاد همکاری را خودکار ارسال نمی‌کند']],
+    ] as const) {
+      const response = await page.goto(prefix + '/projects/freelancehunter/');
+      expect(response?.ok()).toBeTruthy();
+      const prose = page.locator('.prose');
+      for (const heading of headings) await expect(prose.getByRole('heading', { name: heading, exact: true })).toBeVisible();
+      for (const statement of statements) await expect(prose).toContainText(statement);
+      await expect(page.locator('a[href*="github.com/rahimhashemi/freelancehunter" i], a[href*="api.github.com/repos/rahimhashemi/freelancehunter" i]')).toHaveCount(0);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+    }
+  } finally {
+    await context.close();
+  }
+});

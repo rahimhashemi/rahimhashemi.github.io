@@ -18,4 +18,12 @@ The reviewed required CI succeeded; the main backend run reported 239 tests, 229
 
 The portfolio test checks both locales, explicit limitations, the existing beta link, absence of private CoinScope repository links and 320 px layout without JavaScript. No new dependencies or page templates.
 
-Next candidates: FreelanceHunter, Champions Path, DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
+## FreelanceHunter
+
+Reviewed current private source and CI on 9 December 2026. The bilingual case study covers authorized collection, normalized identity, atomic project revisions, reviewed enrichment, the 405-skill catalog and rule-v4 scoring, bounded candidate windows, independent availability and versioned personal tracking. It distinguishes missing evidence from low fit, rule-based matching from machine learning, and reviewed feedback metrics from validated prediction accuracy.
+
+Required CI passed: backend 135 tests reported (134 passed, one skipped, zero failures/errors), including 23 PostgreSQL collector integration tests; frontend 17 tests passed and build succeeded. Deployment smoke checks, offline release archive verification and tested image publication succeeded. The skipped real-provider fixture suite requires separately reviewed samples; ordinary CI uses synthetic fixtures. Live source compatibility, deployment state and recommendation quality on real listings remain unverified. Private repository URLs, revision identifiers, raw logs, source and configuration are deliberately omitted.
+
+The portfolio test checks both locales, model and evidence distinctions, limitations, absence of private FreelanceHunter repository links and 320 px layout without JavaScript. No new dependencies or page templates.
+
+Next candidates: Champions Path, DealHunter and Crypto Intelligence Engine. Verify each separately before publishing.
