@@ -2,6 +2,10 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { professionalProfile } from '../src/content/profile';
 import { validateLinkedInProfileUrl } from '../src/lib/professional-links';
+import { readFileSync } from 'node:fs';
+
+// Read the shared slug registry without relying on Node JSON module import attributes.
+const blogSlugs: string[] = JSON.parse(readFileSync(new URL('../src/content/blog-slugs.json', import.meta.url), 'utf8'));
 
 const projectPaths = [
   '/projects/coinscope/',
@@ -11,7 +15,7 @@ const projectPaths = [
   '/projects/champions-path/',
   '/projects/crypto-intelligence-engine/',
 ];
-const englishPaths = ['/', '/resume/', ...projectPaths];
+const englishPaths = ['/', '/resume/', ...projectPaths, '/blog/', ...blogSlugs.map(slug => '/blog/' + slug + '/')];
 const paths = [...englishPaths, ...englishPaths.map(path => '/fa' + path)];
 const canonicalOrigin = 'https://rahimhashemi.github.io';
 
@@ -660,6 +664,42 @@ test('both localized resumes expose both PDFs and Persian print remains RTL', as
     expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
     expect(bytes.length).toBeLessThanOrEqual(250 * 1024);
     expect(bytes.equals(await (await request.get('/rahim-hashemi-cv.pdf')).body())).toBeFalsy();
+  } finally {
+    await context.close();
+  }
+});
+
+
+test('technical blog is bilingual, discoverable and readable without JavaScript', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [prefix, navLabel, backLabel] of [['', 'Blog', '← All articles'], ['/fa', 'مقالات', '→ همه مقالات']]) {
+      await page.goto(prefix + '/');
+      await page.getByRole('navigation').getByRole('link', { name: navLabel, exact: true }).click();
+      await expect(page).toHaveURL(prefix + '/blog/');
+      await expect(page.locator('.blog-card')).toHaveCount(blogSlugs.length);
+      for (const slug of blogSlugs) {
+        const path = prefix + '/blog/' + slug + '/';
+        await page.locator('.blog-card h2 a[href="' + path + '"]').click();
+        await expect(page).toHaveURL(path);
+        await expect(page.locator('meta[property="og:type"]')).toHaveAttribute('content', 'article');
+        const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent() ?? '')['@graph'];
+        const article = graph.find((entry: { '@type': string }) => entry['@type'] === 'BlogPosting');
+        expect(article?.url).toBe(canonicalOrigin + path);
+        expect(article?.inLanguage).toBe(prefix ? 'fa' : 'en');
+        expect(article?.datePublished).toBe('2026-12-10');
+        await expect(page.locator('.blog-article .prose h2')).not.toHaveCount(0);
+        const relatedProject = slug === 'refresh-token-rotation' ? 'secure-auth-service' : 'coinscope';
+        await expect(page.locator('.blog-article .prose a[href="' + prefix + '/projects/' + relatedProject + '/"]')).toHaveCount(1);
+        await expect(page.locator('a[href*="github.com/rahimhashemi/coinscope" i]')).toHaveCount(0);
+        await page.locator('.language-switch').click();
+        await expect(page).toHaveURL((prefix ? '' : '/fa') + '/blog/' + slug + '/');
+        await page.locator('.language-switch').click();
+        await page.getByRole('link', { name: backLabel, exact: true }).click();
+        await expect(page).toHaveURL(prefix + '/blog/');
+      }
+    }
   } finally {
     await context.close();
   }

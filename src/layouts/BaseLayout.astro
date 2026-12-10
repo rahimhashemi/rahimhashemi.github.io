@@ -11,7 +11,7 @@ interface Props {
   title: string;
   description: string;
   structuredData: Record<string, unknown>;
-  socialType?: 'website' | 'profile';
+  socialType?: 'website' | 'profile' | 'article';
 }
 const { title, description, structuredData, socialType = 'website' } = Astro.props;
 const canonical = siteUrl(Astro.site, Astro.url.pathname);
@@ -71,6 +71,7 @@ const jsonLd = JSON.stringify(structuredData).replace(/</g, '\\u003c');
           <a href={localizedPath("/", locale) + "#projects"}>{tr("Projects", "پروژه‌ها")}</a>
           <a href={localizedPath("/", locale) + "#experience"}>{tr("Experience", "تجربه")}</a>
           <a href={localizedPath("/", locale) + "#engineering"}>{tr("Engineering", "مهندسی")}</a>
+          <a href={localizedPath("/blog/", locale)} aria-current={Astro.url.pathname === localizedPath("/blog/", locale) ? "page" : undefined}>{tr("Blog", "مقالات")}</a>
           <a href={localizedPath("/resume/", locale)} aria-current={Astro.url.pathname === localizedPath("/resume/", locale) ? "page" : undefined}>{tr("Resume", "رزومه")}</a>
           <a href={localizedPath("/", locale) + "#contact"}>{tr("Contact", "ارتباط")}</a>
           <a class="language-switch" href={localizedPath(Astro.url.pathname, locale === 'fa' ? 'en' : 'fa')} hreflang={locale === 'fa' ? 'en' : 'fa'} lang={locale === 'fa' ? 'en' : 'fa'} dir={locale === 'fa' ? 'ltr' : 'rtl'}>{locale === 'fa' ? 'English' : 'فارسی'}</a>

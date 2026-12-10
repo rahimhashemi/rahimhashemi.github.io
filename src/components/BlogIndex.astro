@@ -1,0 +1,38 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getBlogPosts } from '../lib/blog';
+import { blogPath, blogStructuredData } from '../lib/site';
+import { localeFromPath, localizedPath, localize } from '../lib/i18n';
+import { getProfile } from '../content/profile-fa';
+const locale = localeFromPath(Astro.url.pathname);
+const tr = (english: string, persian: string) => localize(locale, english, persian);
+const posts = await getBlogPosts(locale);
+const title = tr('Engineering notes', 'یادداشت‌های مهندسی');
+const description = tr('Practical design decisions, failure modes and trade-offs in backend engineering, security and financial systems.', 'تصمیم‌های عملی طراحی، سناریوهای شکست و موازنه‌های معماری در مهندسی بک‌اند، امنیت و سامانه‌های مالی.');
+---
+<BaseLayout title={title + ' | ' + getProfile(locale).name} description={description} structuredData={blogStructuredData(Astro.site, title, description, locale)}>
+  <section class="shell detail blog-index" aria-labelledby="blog-title">
+    <div class="detail-heading">
+      <p class="eyebrow">{tr('Technical writing', 'مقالات تخصصی')}</p>
+      <h1 id="blog-title">{title}</h1>
+      <p class="hero-intro">{description}</p>
+    </div>
+    <div class="blog-list">
+      {posts.map(post => (
+        <article class="blog-card">
+          <time class="small-note" datetime={post.publishedOn} dir="ltr">{post.publishedOn}</time>
+          <h2><a href={localizedPath(blogPath(post.id), locale)}>{post.title}</a></h2>
+          <p>{post.summary}</p>
+          <ul class="tags" aria-label={tr('Topics', 'موضوعات')}>{post.tags.map(tag => <li lang="en" dir="ltr">{tag}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .blog-list { display: grid; gap: 1rem; }
+  .blog-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: clamp(1rem, 3vw, 1.6rem); min-width: 0; overflow-wrap: anywhere; }
+  .blog-card h2 { font-size: clamp(1.25rem, 3vw, 1.65rem); margin-block: .4rem .65rem; }
+  .blog-card h2 a { color: var(--text); text-decoration: underline; text-underline-offset: .15em; }
+  .blog-card p { color: var(--muted); margin-block: .5rem 1rem; }
+</style>

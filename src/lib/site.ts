@@ -67,3 +67,30 @@ export function resumeStructuredData(site: URL | undefined, description: string,
     ],
   };
 }
+
+
+export function blogPath(postId: string): string {
+  return '/blog/' + encodeURIComponent(postId) + '/';
+}
+
+export function blogStructuredData(
+  site: URL | undefined,
+  title: string,
+  description: string,
+  locale: Locale,
+  post?: { id: string; publishedOn: string; tags: string[] },
+) {
+  const url = siteUrl(site, localizedPath(post ? blogPath(post.id) : '/blog/', locale));
+  const blogUrl = siteUrl(site, localizedPath('/blog/', locale));
+  const entityId = url + (post ? '#article' : '#blog');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      person(site, locale),
+      { '@type': 'WebPage', '@id': url + '#page', url, name: title, description, inLanguage: locale, mainEntity: { '@id': entityId } },
+      post
+        ? { '@type': 'BlogPosting', '@id': entityId, url, headline: title, description, datePublished: post.publishedOn, inLanguage: locale, keywords: post.tags, author: { '@id': siteUrl(site, '/#person') }, mainEntityOfPage: { '@id': url + '#page' }, isPartOf: { '@id': blogUrl + '#blog' } }
+        : { '@type': 'Blog', '@id': entityId, url, name: title, description, inLanguage: locale, publisher: { '@id': siteUrl(site, '/#person') } },
+    ],
+  };
+}

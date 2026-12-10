@@ -1,6 +1,6 @@
 # Rahim Hashemi — Portfolio
 
-Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, a featured CoinScope section, six technical case studies, conceptual architecture flows, professional focus areas, expertise filters, project-specific visual marks, light/dark themes and GitHub Pages deployment.
+Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, a featured CoinScope section, six technical case studies, bilingual engineering articles, conceptual architecture flows, professional focus areas, expertise filters, project-specific visual marks, light/dark themes and GitHub Pages deployment.
 
 ## Development
 
@@ -34,6 +34,8 @@ Optional project galleries display approved screenshots and sourced report image
 
 The project-based technical resumes at `/resume/` and `/fa/resume/` use the same profile and selected project data. CI generates both downloadable PDFs from the built pages.
 
+Technical articles live in `src/content/blog/` and `src/content/blog-fa/`. The bilingual blog uses a shared route registry and the same static build, metadata and verification gates. See [blog guidance](docs/blog.md).
+
 The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
 
 ## Deployment
@@ -44,7 +46,7 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Release readiness
 
-The manifest and lockfile target version 1.1.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 16 HTML pages, sitemap, robots.txt and both PDFs. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
+The manifest and lockfile target version 1.2.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 22 HTML pages, sitemap, robots.txt and both PDFs. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
 
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and both generated resume previews. Missing routes use a bilingual recovery page.
 

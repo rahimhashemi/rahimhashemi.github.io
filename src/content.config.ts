@@ -61,4 +61,19 @@ const projectsFa = defineCollection({
     })).default([]),
   }),
 });
-export const collections = { projects, projectsFa };
+const blogText = z.object({
+  title: z.string().trim().min(1),
+  summary: z.string().trim().min(1),
+});
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: blogText.extend({
+    publishedOn: z.iso.date(),
+    tags: z.array(z.string().trim().min(1)).min(1).max(5),
+  }),
+});
+const blogFa = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog-fa' }),
+  schema: blogText,
+});
+export const collections = { projects, projectsFa, blog, blogFa };
