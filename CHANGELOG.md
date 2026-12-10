@@ -1,6 +1,12 @@
 # Changelog
 
-## 1.1.0 — release candidate
+## 1.2.0 — release candidate
+
+- Add bilingual technical blog indexes and two paired engineering articles on refresh-token rotation and market-data freshness.
+- Add validated article collections, shared slug registry, localized navigation, BlogPosting metadata and sitemap entries.
+- Extend browser checks to 22 HTML pages, release manifest to 26 resources and deployed-site verification to 29 checks.
+
+## 1.1.0 — deployed candidate
 
 - Generate a Persian RTL A4 PDF from the existing localized resume with an embedded Noto Sans Arabic subset.
 - Offer both language downloads from both resume pages; preserve the English PDF URL.

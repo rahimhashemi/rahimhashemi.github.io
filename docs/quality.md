@@ -46,3 +46,7 @@ The Playwright report and test-results artifact include eight full-page homepage
 ## Release gate and Lighthouse
 
 Pages deployment requires both the build and dependency-audit jobs. The public-site smoke job then verifies the deployment. Lighthouse runs afterward against the two published homepages in mobile and desktop configurations. The isolated CLI installation is audited and its resolved lockfile retained alongside the four JSON/HTML reports. The CI summary records actual scores and lab metrics; there are no speculative score thresholds. The summary parser is covered by `node --test scripts/summarize-lighthouse.test.mjs`. See [production readiness](production-readiness.md#final-production-audit--9-december-2026).
+
+## Technical blog
+
+The shared browser route list includes both blog indexes and every registered article in both languages. Existing metadata, link, overflow, accessibility and runtime checks cover them. A no-JavaScript test checks index navigation, language switching, article metadata and localized case-study links. The release manifest covers the 22 HTML routes and four core resources; the deployed-site gate performs 29 checks. See [blog guidance](blog.md).
