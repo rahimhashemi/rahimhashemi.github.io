@@ -2,7 +2,10 @@ import { expect, test } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { professionalProfile } from '../src/content/profile';
 import { validateLinkedInProfileUrl } from '../src/lib/professional-links';
-import blogSlugs from '../src/content/blog-slugs.json';
+import { readFileSync } from 'node:fs';
+
+// Read the shared slug registry without relying on Node JSON module import attributes.
+const blogSlugs: string[] = JSON.parse(readFileSync(new URL('../src/content/blog-slugs.json', import.meta.url), 'utf8'));
 
 const projectPaths = [
   '/projects/coinscope/',
