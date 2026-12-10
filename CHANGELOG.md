@@ -1,8 +1,14 @@
 # Changelog
 
-## 1.0.0 — release candidate
+## 1.1.0 — release candidate
 
-Not tagged or released yet. See [release readiness](docs/production-readiness.md) for acceptance evidence and outstanding checks.
+- Generate a Persian RTL A4 PDF from the existing localized resume with an embedded Noto Sans Arabic subset.
+- Offer both language downloads from both resume pages; preserve the English PDF URL.
+- Validate both PDFs and retain visual previews in CI; extend release manifest coverage to 20 resources and deployed-site verification to 23 checks.
+
+## 1.0.0 — 2026-12-10
+
+[Released v1.0.0](https://github.com/rahimhashemi/rahimhashemi.github.io/releases/tag/v1.0.0). See [release readiness](docs/production-readiness.md) for acceptance evidence and outstanding checks.
 
 - Responsive static bilingual portfolio with six technical case studies, architecture flows, project filters and light/dark themes.
 - Shared professional profile, owner-approved LinkedIn, web resume and generated one-page English PDF.

@@ -18,13 +18,13 @@ npm run test:ui
 npm run preview
 ```
 
-PDF generation requires Chromium and Poppler CLI tools (`pdfinfo`, `pdftotext`, `pdftoppm`; on Ubuntu install `poppler-utils`). The HTML resume works in development; its PDF download is generated in the production build workflow. See [resume guidance](docs/resume.md).
+PDF generation requires Chromium, Poppler CLI tools and Noto Sans Arabic (Ubuntu: `sudo apt-get install poppler-utils fontconfig fonts-noto-core`). Both HTML resumes work in development; both PDF downloads are generated in the production build workflow. See [resume guidance](docs/resume.md).
 
 Use `npm ci` for clean installs. When intentionally changing dependencies, update and commit `package.json` and `package-lock.json` together.
 
 ## Content
 
-English is the default language; Persian pages are available under `/fa/` with RTL layout and reciprocal language links. See [localization guidance](docs/localization.md) for updating both languages. The downloadable PDF remains English.
+English is the default language; Persian pages are available under `/fa/` with RTL layout and reciprocal language links. See [localization guidance](docs/localization.md) for updating both languages. English and Persian PDFs are available from both resume pages.
 
 Edit Markdown files in src/content/projects/ to update project summaries and details. Public projects link to their repositories. Project frontmatter contains focus, domain (market-data, security, discovery or modeling), highlight, conceptual flow and optional public demo or repository URLs. Domain filters progressively enhance the static project list; all projects remain visible without JavaScript. Project marks are decorative portfolio identifiers, not official product logos. Private products have non-sensitive summaries only; do not publish internal source code, credentials or banking system details.
 
@@ -32,7 +32,7 @@ Public professional information lives in `src/content/profile.ts`. The experienc
 
 Optional project galleries display approved screenshots and sourced report images. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
 
-The project-based technical resume at `/resume/` uses the same profile and selected project data. CI generates its downloadable PDF from the built page.
+The project-based technical resumes at `/resume/` and `/fa/resume/` use the same profile and selected project data. CI generates both downloadable PDFs from the built pages.
 
 The shared social preview is served from `public/social-preview.png`. Its editable source and update instructions are in [quality checks](docs/quality.md#social-preview).
 
@@ -44,9 +44,9 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Release readiness
 
-The manifest and lockfile target version 1.0.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 16 HTML pages, sitemap, robots.txt and PDF. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
+The manifest and lockfile target version 1.1.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 16 HTML pages, sitemap, robots.txt and both PDFs. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
 
-See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and the generated resume preview. Missing routes use a bilingual recovery page.
+See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and both generated resume previews. Missing routes use a bilingual recovery page.
 
 Case-study evidence: Secure Auth Service, Champions Path and Crypto Intelligence Engine include bilingual source-pinned technical evidence, including probabilistic backtesting and validated candle ingestion. CoinScope, FreelanceHunter and DealHunter include non-sensitive source-review summaries of market-data reliability, explainable opportunity discovery and evidence-aware price screening, respectively. All six explain architecture, trade-offs, limitations and dated CI results, including unsuccessful runs where relevant. See [case-study guidance](docs/case-studies.md). Future content updates: refresh evidence after source changes and add approved product screenshots; review both languages using the [UI checklist](docs/ui-review.md).
 

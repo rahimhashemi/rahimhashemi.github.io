@@ -29,7 +29,7 @@ The build budget is a deliberately conservative regression guard: at most 80 KiB
 
 ## Resume PDF
 
-The production pipeline generates the PDF after Astro build and Chromium installation. Poppler verifies A4 size, one page and extractable headings, and renders a PNG for visual review. The browser suite verifies the download and print layout. See [resume guidance](resume.md).
+The production pipeline generates both localized PDFs after Astro build, Chromium and Persian font installation. Poppler verifies A4 size, one page, tagged text, extractable headings and links, and the Persian embedded Unicode font; both PNG previews are retained. The browser suite verifies both downloads and print direction. The release manifest covers both PDFs. See [resume guidance](resume.md).
 
 ## Dependency reproducibility
 

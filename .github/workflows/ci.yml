@@ -22,12 +22,11 @@ jobs:
       - run: node --test scripts/summarize-lighthouse.test.mjs scripts/release-manifest.test.mjs
       - run: npm run build
       - run: npx playwright install --with-deps chromium
-      - name: Ensure PDF inspection tools
+      - name: Ensure PDF inspection tools and Persian print font
         run: |
-          if ! command -v pdfinfo || ! command -v pdftotext || ! command -v pdftoppm; then
-            sudo apt-get update
-            sudo apt-get install -y poppler-utils
-          fi
+          sudo apt-get update
+          sudo apt-get install -y poppler-utils fontconfig fonts-noto-core
+          fc-match 'Noto Sans Arabic'
       - run: npm run build:cv
       - name: Generate release identity and content digests
         run: node scripts/release-manifest.mjs
@@ -40,7 +39,9 @@ jobs:
           name: resume-preview
           path: |
             dist/rahim-hashemi-cv.pdf
+            dist/rahim-hashemi-cv-fa.pdf
             resume-preview/resume.png
+            resume-preview/resume-fa.png
           retention-days: 7
           if-no-files-found: ignore
       - name: Retain browser test diagnostics

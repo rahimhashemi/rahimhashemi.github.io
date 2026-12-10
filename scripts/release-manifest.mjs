@@ -10,7 +10,7 @@ const englishPaths = [
   '/projects/crypto-intelligence-engine/',
 ];
 export const publishedPaths = Object.freeze([...englishPaths, ...englishPaths.map(path => '/fa' + path)]);
-export const releasePaths = Object.freeze([...publishedPaths, '/sitemap.xml', '/robots.txt', '/rahim-hashemi-cv.pdf']);
+export const releasePaths = Object.freeze([...publishedPaths, '/sitemap.xml', '/robots.txt', '/rahim-hashemi-cv.pdf', '/rahim-hashemi-cv-fa.pdf']);
 
 function validateIdentity(version, revision) {
   assert.match(version, /^\d+\.\d+\.\d+$/, 'Release version');

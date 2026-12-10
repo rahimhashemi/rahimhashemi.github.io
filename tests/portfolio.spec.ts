@@ -622,3 +622,45 @@ test('professional contact is consistent across locales without JavaScript', asy
     await context.close();
   }
 });
+
+
+test('both localized resumes expose both PDFs and Persian print remains RTL', async ({ browser, baseURL, request }) => {
+  const context = await browser.newContext({ javaScriptEnabled: false, baseURL, viewport: { width: 320, height: 900 } });
+  try {
+    const page = await context.newPage();
+    for (const [route, primaryPdf, direction] of [
+      ['/resume/', '/rahim-hashemi-cv.pdf', 'ltr'],
+      ['/fa/resume/', '/rahim-hashemi-cv-fa.pdf', 'rtl'],
+    ] as const) {
+      expect((await page.goto(route))?.ok()).toBeTruthy();
+      const toolbar = page.locator('.resume-toolbar');
+      for (const pdfPath of ['/rahim-hashemi-cv.pdf', '/rahim-hashemi-cv-fa.pdf']) {
+        const link = toolbar.locator('a[href="' + pdfPath + '"]');
+        await expect(link).toBeVisible();
+        await expect(link).toHaveAttribute('download', pdfPath.slice(1));
+      }
+      await expect(toolbar.locator('.button.primary')).toHaveAttribute('href', primaryPdf);
+      await expect(page.locator('html')).toHaveAttribute('dir', direction);
+      expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(1);
+      await page.emulateMedia({ media: 'print' });
+      await expect(toolbar).toBeHidden();
+      await expect(page.locator('.resume-document')).toBeVisible();
+      await expect(page.locator('.resume-document')).toHaveCSS('direction', direction);
+      if (direction === 'rtl') {
+        await expect(page.locator('.resume-document')).toHaveCSS('font-family', /Noto Sans Arabic/);
+        await expect(page.locator('.resume-document h1')).toHaveText('رحیم هاشمی');
+        await expect(page.locator('.resume-document').getByRole('heading', { name: 'مهارت‌های فنی' })).toBeVisible();
+      }
+      await page.emulateMedia({ media: 'screen' });
+    }
+    const response = await request.get('/rahim-hashemi-cv-fa.pdf');
+    expect(response.ok()).toBeTruthy();
+    expect(response.headers()['content-type']).toMatch(/^application\/pdf(?:;|$)/i);
+    const bytes = await response.body();
+    expect(bytes.subarray(0, 5).toString()).toBe('%PDF-');
+    expect(bytes.length).toBeLessThanOrEqual(250 * 1024);
+    expect(bytes.equals(await (await request.get('/rahim-hashemi-cv.pdf')).body())).toBeFalsy();
+  } finally {
+    await context.close();
+  }
+});
