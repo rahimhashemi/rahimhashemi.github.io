@@ -6,7 +6,7 @@ English routes remain unchanged. Persian routes use /fa/, /fa/projects/<id>/ and
 
 English project Markdown remains authoritative for IDs, category, technology, links, ordering, image files and dimensions. Persian project Markdown in src/content/projects-fa/ translates summary, status, focus, flow, highlight, gallery captions and body. Match English IDs exactly; the build rejects missing or unmatched translations, flow counts and gallery references. UI labels use the shared localize helper; Persian professional text in src/content/profile-fa.ts shares the English profile's public URLs and project references. Review translations when English content changes. Structural checks do not prove semantic translation accuracy.
 
-Product names, technical identifiers, report image and shared English social preview remain unchanged. The Persian resume page links to the existing English A4 PDF, not a Persian PDF. No new font files or remote fonts: the Persian layout uses local/system font fallbacks. Review typography on actual devices.
+Product names, technical identifiers, report image and shared English social preview remain unchanged. Both resume pages offer English and Persian A4 PDFs, generated from their corresponding localized HTML. The Persian print build uses Noto Sans Arabic installed on the runner and subset-embedded in the PDF. No new website font files or remote fonts: the Persian screen layout uses local/system font fallbacks. Review typography on actual devices.
 
 ## Validation
 

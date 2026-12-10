@@ -62,9 +62,9 @@ async function verifyRobots() {
   assert.ok((await releaseBytes('/robots.txt', response)).toString('utf8').includes('Sitemap: ' + origin + '/sitemap.xml'), 'Robots sitemap reference');
 }
 
-async function verifyResume() {
-  const response = await fetchResource('/rahim-hashemi-cv.pdf', 200, /^application\/pdf(?:;|$)/i);
-  const bytes = await releaseBytes('/rahim-hashemi-cv.pdf', response);
+async function verifyResume(path) {
+  const response = await fetchResource(path, 200, /^application\/pdf(?:;|$)/i);
+  const bytes = await releaseBytes(path, response);
   assert.equal(bytes.subarray(0, 5).toString(), '%PDF-', 'PDF signature');
   assert.ok(bytes.length > 0 && bytes.length <= 250 * 1024, 'PDF size budget');
 }
@@ -81,7 +81,8 @@ const checks = [
   ...publishedPaths.map(path => ({ name: path, run: () => verifyPage(path) })),
   { name: 'sitemap', run: verifySitemap },
   { name: 'robots', run: verifyRobots },
-  { name: 'resume PDF', run: verifyResume },
+  { name: 'English resume PDF', run: () => verifyResume('/rahim-hashemi-cv.pdf') },
+  { name: 'Persian resume PDF', run: () => verifyResume('/rahim-hashemi-cv-fa.pdf') },
   ...['/missing-portfolio-page/', '/fa/missing-portfolio-page/'].map(path => ({
     name: path, run: () => verifyMissingRoute(path),
   })),
