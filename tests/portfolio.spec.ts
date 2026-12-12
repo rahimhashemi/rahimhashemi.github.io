@@ -722,3 +722,10 @@ for (const [home, resumePath] of [["/", "/resume/"], ["/fa/", "/fa/resume/"]]) {
     await expect(page.locator(".hero .signature-art")).toBeVisible();
   });
 }
+
+for (const [home, expected] of [["/", /Java, Spring Boot and reactive architectures/], ["/fa/", /Spring Boot، معماری واکنشی/]] as const) {
+  test(`professional positioning is localized: ${home}`, async ({ page }) => {
+    await page.goto(home);
+    await expect(page.locator(".hero-intro")).toContainText(expected);
+  });
+}

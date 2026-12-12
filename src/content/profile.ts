@@ -8,7 +8,7 @@ export const professionalProfile = {
   // Set only after the owner confirms the exact URL and approves public display.
   linkedin: validateLinkedInProfileUrl('https://www.linkedin.com/in/rahim-hashemi-shahraki/'),
   description: 'Java backend engineer focused on digital banking, secure authentication, reactive APIs and resilient financial integrations.',
-  introduction: 'I design and build backend systems for digital banking and financial services, with a focus on secure APIs, reactive workflows and reliable integrations.',
+  introduction: 'I build secure, reliable backend systems for digital banking and financial services using Java, Spring Boot and reactive architectures. My focus is on complex integrations, authentication and operational reliability.',
   domains: ['Digital banking', 'Backend architecture', 'Application security'],
   knowsAbout: ['Java', 'Spring Boot', 'Digital banking', 'Reactive systems', 'Application security'],
   experienceAreas: [
