@@ -10,6 +10,35 @@ focus: "Market data & financial analytics"
 flow: ["Exchange observations","Normalize quotes & depth","Evaluate & rank","Cached market views"]
 highlight: "Depth-aware estimates, freshness and route-quality checks."
 demo: "https://coinscope.arzmind.ir"
+gallery:
+  - file: market-overview.webp
+    kind: screenshot
+    title: "Market overview"
+    alt: "Market indices and reference prices"
+    caption: "Market indices and reference prices. Actual interface at capture time, not live data."
+    width: 1486
+    height: 772
+  - file: trade-comparison.webp
+    kind: screenshot
+    title: "Trade comparison"
+    alt: "Budget-based exchange comparison and estimated prices"
+    caption: "Budget-based exchange comparison and estimated prices. Actual interface at capture time, not live data."
+    width: 1486
+    height: 772
+  - file: market-analytics.webp
+    kind: screenshot
+    title: "Market analytics"
+    alt: "Historical market charts and exchange filters"
+    caption: "Historical market charts and exchange filters. Actual interface at capture time, not live data."
+    width: 1486
+    height: 772
+  - file: opportunity-radar.webp
+    kind: screenshot
+    title: "Opportunity radar"
+    alt: "Radar showing no qualifying signals at capture time"
+    caption: "Radar showing no qualifying signals at capture time. Actual interface at capture time, not live data."
+    width: 1486
+    height: 772
 ---
 
 ## Problem

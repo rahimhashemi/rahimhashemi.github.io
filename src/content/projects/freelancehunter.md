@@ -9,6 +9,28 @@ order: 4
 focus: "Discovery & opportunity prioritization"
 flow: ["Authorized listings","Normalize project data","Skill-based ranking","Personal shortlist"]
 highlight: "Versioned opportunity tracking with atomic history updates."
+gallery:
+  - file: opportunity-radar.webp
+    kind: screenshot
+    title: "Opportunity radar"
+    alt: "Rule-based project scoring and evidence coverage"
+    caption: "Rule-based project scoring and evidence coverage. Actual interface at capture time, not live data."
+    width: 1486
+    height: 732
+  - file: skill-profile.webp
+    kind: screenshot
+    title: "Skill profile"
+    alt: "Cropped skill profile summary"
+    caption: "Cropped skill profile summary. Actual interface at capture time, not live data."
+    width: 1486
+    height: 362
+  - file: source-management.webp
+    kind: screenshot
+    title: "Source management"
+    alt: "Source configuration and scan status"
+    caption: "Source configuration and scan status. Actual interface at capture time, not live data."
+    width: 1486
+    height: 732
 ---
 
 ## Problem

@@ -25,3 +25,7 @@ The example is illustrative, not an existing asset. Use actual image dimensions.
 ## Validate
 
 Run the existing quality gates. Update the expected gallery presence and source assertions in `tests/portfolio.spec.ts` when adding approved assets. Review image readability, captions, keyboard access, both themes and narrow viewports. Galleries do not require JavaScript, third-party hosting or a lightbox library. Full-size links open the local original in the same tab.
+
+## Product showcase
+
+CoinScope and FreelanceHunter include seven owner-supplied interface captures, cropped to exclude browser chrome and personal financial preferences. Captions describe historical snapshots, not live metrics. The radar empty state is intentional. DealHunter remains without screenshots pending approved assets.
