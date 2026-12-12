@@ -16,7 +16,7 @@ const { title, summary, status, technologies, demo, flow, highlight, domain, gal
     <div class="featured-title"><ProjectMark projectId={project.id} /><h3 lang="en" dir="ltr">{title}</h3></div>
     <p>{summary}</p>
     <div class="featured-evidence"><strong>{tr('6', '۶')}</strong><span>{tr('Iranian exchange integrations', 'اتصال به صرافی ایرانی')}<br />{highlight}</span></div>
-    <ul class="tags" aria-label={tr("Technologies", "فناوری‌ها")}>{technologies.map(technology => <li lang="en" dir="ltr">{technology}</li>)}</ul>
+    <ul class="tags" aria-label={tr("Technologies", "فناوری‌ها")}>{technologies.slice(0, 4).map(technology => <li lang="en" dir="ltr">{technology}</li>)}</ul>
     <div class="actions">
       <a class="button primary" href={localizedPath(projectPath(project.id), locale)}>{tr("Read case study →", "مطالعه موردی ←")}</a>
       {gallery.length > 0 && <a class="button secondary" href={localizedPath(projectPath(project.id), locale) + "#visual-evidence"}>{tr("Visual evidence", "شواهد بصری")}</a>}
