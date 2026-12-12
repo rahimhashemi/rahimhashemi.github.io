@@ -55,3 +55,5 @@ Case-study evidence: Secure Auth Service, Champions Path and Crypto Intelligence
 CI also retains dependency advisory reports, verifies the public site after a successful Pages deployment, and captures Lighthouse lab reports for both languages on mobile and desktop. See [production readiness](docs/production-readiness.md#automated-release-verification).
 
 Mobile homepage: compact spacing and a direct localized resume link reduce navigation friction. The decorative signature illustration is omitted at widths up to 760px; its engineering approach text and all project content remain available. Browser tests cover both locales and desktop illustration visibility.
+
+The localized professional introduction is maintained in `src/content/profile.ts` and `src/content/profile-fa.ts`. Keep positioning grounded in demonstrated engineering capabilities; avoid unsupported seniority, impact metrics or employer claims.
