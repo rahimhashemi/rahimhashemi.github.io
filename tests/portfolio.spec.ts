@@ -144,7 +144,7 @@ test('social preview is a decodable, size-bounded PNG with declared dimensions',
 
 test('project visual evidence uses local, decodable images and accessible source links', async ({ page, request }) => {
   await page.goto('/');
-  const evidenceLink = page.getByRole('link', { name: 'Visual evidence', exact: true });
+  const evidenceLink = page.getByRole('link', { name: 'Visual evidence', exact: true }).and(page.locator('a[href="/projects/champions-path/#visual-evidence"]'));
   await expect(evidenceLink).toHaveAttribute('href', '/projects/champions-path/#visual-evidence');
   await evidenceLink.click();
   await expect(page).toHaveURL(/\/projects\/champions-path\/#visual-evidence$/);
@@ -155,8 +155,9 @@ test('project visual evidence uses local, decodable images and accessible source
   for (const path of projectPaths) {
     await page.goto(path);
     const section = page.locator('#visual-evidence');
-    if (path === '/projects/champions-path/') await expect(section).toHaveCount(1);
-    else await expect(section).toHaveCount(0);
+    const expectedFigures = path === '/projects/champions-path/' ? 1 : path === '/projects/coinscope/' ? 4 : path === '/projects/freelancehunter/' ? 3 : 0;
+    await expect(section).toHaveCount(expectedFigures ? 1 : 0);
+    await expect(section.locator('figure')).toHaveCount(expectedFigures);
     for (const figure of await section.locator('figure').all()) {
       const image = figure.locator('img');
       await expect(image).toHaveAttribute('alt', /\S+/);

@@ -30,7 +30,7 @@ Edit Markdown files in src/content/projects/ to update project summaries and det
 
 Public professional information lives in `src/content/profile.ts`. The experience section links independent case studies as related evidence; it does not claim employer deliverables or dates. The contact section, footer, resume and Person structured data share the owner-approved LinkedIn profile URL from the central configuration. See [professional profile guidance](docs/professional-profile.md) before publishing contact or employment details.
 
-Optional project galleries display approved screenshots and sourced report images. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
+Project galleries display seven owner-supplied CoinScope and FreelanceHunter screenshots and the sourced Champions Path report image. See [visual evidence guidance](docs/project-media.md) for asset requirements and publication checks.
 
 The project-based technical resumes at `/resume/` and `/fa/resume/` use the same profile and selected project data. CI generates both downloadable PDFs from the built pages.
 
@@ -50,6 +50,6 @@ The manifest and lockfile target version 1.2.0; this is a release candidate unti
 
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and both generated resume previews. Missing routes use a bilingual recovery page.
 
-Case-study evidence: Secure Auth Service, Champions Path and Crypto Intelligence Engine include bilingual source-pinned technical evidence, including probabilistic backtesting and validated candle ingestion. CoinScope, FreelanceHunter and DealHunter include non-sensitive source-review summaries of market-data reliability, explainable opportunity discovery and evidence-aware price screening, respectively. All six explain architecture, trade-offs, limitations and dated CI results, including unsuccessful runs where relevant. See [case-study guidance](docs/case-studies.md). Future content updates: refresh evidence after source changes and add approved product screenshots; review both languages using the [UI checklist](docs/ui-review.md).
+Case-study evidence: Secure Auth Service, Champions Path and Crypto Intelligence Engine include bilingual source-pinned technical evidence, including probabilistic backtesting and validated candle ingestion. CoinScope, FreelanceHunter and DealHunter include non-sensitive source-review summaries of market-data reliability, explainable opportunity discovery and evidence-aware price screening, respectively. All six explain architecture, trade-offs, limitations and dated CI results, including unsuccessful runs where relevant. See [case-study guidance](docs/case-studies.md). Future content updates: refresh evidence after source changes and add remaining approved product screenshots; review both languages using the [UI checklist](docs/ui-review.md).
 
 CI also retains dependency advisory reports, verifies the public site after a successful Pages deployment, and captures Lighthouse lab reports for both languages on mobile and desktop. See [production readiness](docs/production-readiness.md#automated-release-verification).
