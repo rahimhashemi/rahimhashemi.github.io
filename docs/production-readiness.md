@@ -176,3 +176,7 @@ Generate the manifest only after a clean build and PDF generation; the local rev
 - Branch protection read returned HTTP 403; the rulesets list was empty. Owner must verify required checks and Pages settings in GitHub. No settings changed.
 - Profile rendering and scheduled/manual statistics refresh need owner verification. Source-project CI repairs are separate work.
 - No tag or GitHub Release is created until owner approval of the verified candidate and explicit acceptance of remaining limitations.
+
+## v1.3.0 candidate — 12 December 2026
+
+The product showcase master revision `f638df3945db2918c3a3adfadf064d8f50ffd8c2` passed [build, dependency audit, Pages deployment, deployment verification and Lighthouse](https://github.com/rahimhashemi/rahimhashemi.github.io/actions/runs/48950650556). This is evidence for the preceding revision, not the new version bump. The candidate changes only root version metadata and documentation. No dependency resolution changes. Manual visual review, external links, owner approval and candidate CI remain outstanding. No tag is created.
