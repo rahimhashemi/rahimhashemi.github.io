@@ -29,3 +29,7 @@ Run the existing quality gates. Update the expected gallery presence and source 
 ## Product showcase
 
 CoinScope and FreelanceHunter include seven owner-supplied interface captures, cropped to exclude browser chrome and personal financial preferences. Captions describe historical snapshots, not live metrics. The radar empty state is intentional. DealHunter remains without screenshots pending approved assets.
+
+### Image preview
+
+Full-size image links progressively enhance to a native modal dialog when JavaScript and showModal are available. Escape and the close button dismiss the preview and restore focus. The original image link remains available inside the dialog and without JavaScript. No image files or dependencies are added.
