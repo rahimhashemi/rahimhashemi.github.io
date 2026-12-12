@@ -705,3 +705,20 @@ test('technical blog is bilingual, discoverable and readable without JavaScript'
     await context.close();
   }
 });
+
+for (const [home, resumePath] of [["/", "/resume/"], ["/fa/", "/fa/resume/"]]) {
+  test(`compact mobile hero and direct resume access: ${home}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(home);
+    const hero = page.locator(".hero");
+    await expect(hero.locator(".signature-art")).toBeHidden();
+    await expect(hero.locator(".signature-bottom")).toBeVisible();
+    const resumeLink = hero.locator(`a[href="${resumePath}"]`);
+    await expect(resumeLink).toBeVisible();
+    await resumeLink.click();
+    await expect(page.locator(".resume-document")).toBeVisible();
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(home);
+    await expect(page.locator(".hero .signature-art")).toBeVisible();
+  });
+}
