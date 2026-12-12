@@ -46,7 +46,7 @@ Expected site: https://rahimhashemi.github.io/
 
 ## Release readiness
 
-The manifest and lockfile target version 1.2.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 22 HTML pages, sitemap, robots.txt and both PDFs. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
+The manifest and lockfile target version 1.3.0; this is a release candidate until the owner approves and tags a verified master revision. CI publishes `/release.json` with the full build commit, version and SHA-256 digests of the 22 HTML pages, sitemap, robots.txt and both PDFs. Post-deployment verification compares the public manifest and resource bytes with the same-run build artifact. This is a core-resource identity check, not a signature or complete asset integrity guarantee.
 
 See [production readiness](docs/production-readiness.md) for the release checklist, measured baseline, verification commands and outstanding manual reviews. CI retains bilingual homepage screenshots and both generated resume previews. Missing routes use a bilingual recovery page.
 
