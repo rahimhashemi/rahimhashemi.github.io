@@ -743,3 +743,21 @@ for (const home of ["/", "/fa/"]) {
     await expect(page.locator(".featured-project .architecture-flow")).toBeVisible();
   });
 }
+
+for (const path of ["/projects/coinscope/", "/fa/projects/coinscope/"]) {
+  test(`gallery dialog supports keyboard and original image: ${path}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(path);
+    const trigger = page.locator("[data-gallery-preview]").first();
+    const href = await trigger.getAttribute("href");
+    await trigger.focus();
+    await trigger.press("Enter");
+    const dialog = page.locator(".gallery-dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(".gallery-original")).toHaveAttribute("href", new RegExp(href! + "$"));
+    await expect(dialog.locator(".gallery-close")).toBeFocused();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  });
+}
