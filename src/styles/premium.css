@@ -136,3 +136,13 @@ html[dir="rtl"] .resume-document h3 { letter-spacing: normal; }
   .hero .engineering-signature { padding: .85rem; }
   .hero ~ .section { padding-block: 2rem; }
 }
+
+/* Compact project previews; full technology lists remain in case studies. */
+.project-results .card-actions > a:first-child { font-weight: 750; }
+@media (max-width: 620px) {
+  .project-results .project-card { padding: 1rem; gap: .65rem; }
+  .project-results .featured-project .architecture-flow { padding: .8rem; }
+  .project-results .featured-project .architecture-flow ol { gap: 1.15rem; }
+  .project-results .featured-project .architecture-flow li { min-height: 44px; }
+  .project-results .featured-project .flow-arrow { height: 1.15rem; }
+}

@@ -729,3 +729,17 @@ for (const [home, expected] of [["/", /Java, Spring Boot and reactive architectu
     await expect(page.locator(".hero-intro")).toContainText(expected);
   });
 }
+
+for (const home of ["/", "/fa/"]) {
+  test(`project previews retain evidence and concise technology lists: ${home}`, async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(home);
+    const cards = page.locator("#project-results > article");
+    await expect(cards).toHaveCount(6);
+    for (const card of await cards.all()) {
+      expect(await card.locator(".tags li").count()).toBeLessThanOrEqual(4);
+      await expect(card.locator("a[href*=\"/projects/\"]").first()).toBeVisible();
+    }
+    await expect(page.locator(".featured-project .architecture-flow")).toBeVisible();
+  });
+}

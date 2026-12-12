@@ -57,3 +57,5 @@ CI also retains dependency advisory reports, verifies the public site after a su
 Mobile homepage: compact spacing and a direct localized resume link reduce navigation friction. The decorative signature illustration is omitted at widths up to 760px; its engineering approach text and all project content remain available. Browser tests cover both locales and desktop illustration visibility.
 
 The localized professional introduction is maintained in `src/content/profile.ts` and `src/content/profile-fa.ts`. Keep positioning grounded in demonstrated engineering capabilities; avoid unsupported seniority, impact metrics or employer claims.
+
+Homepage project previews show up to four technology tags and retain summaries, evidence, status and case-study links. Full technology lists remain on project detail pages; project filters are unchanged.
