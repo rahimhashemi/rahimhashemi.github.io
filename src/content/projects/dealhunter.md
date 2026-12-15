@@ -9,6 +9,42 @@ order: 3
 focus: "Product matching & price intelligence"
 flow: ["Authorized observations","Normalize & match","Score & retain history","Review & report"]
 highlight: "Product identity and historical evidence are separated from deal screening."
+gallery:
+  - file: selected-opportunities.webp
+    kind: screenshot
+    title: "Opportunity screening"
+    alt: "Category inclusion and exclusion filters, budget and discount controls, and empty results"
+    caption: "Actual initial-installation interface; no products had qualified at capture time."
+    width: 1822
+    height: 808
+  - file: price-comparison.webp
+    kind: screenshot
+    title: "Product search and comparison"
+    alt: "Product search form with saved and permission-gated live search controls"
+    caption: "Actual interface showing the search entry point, not verified prices or a completed comparison."
+    width: 1822
+    height: 808
+  - file: scan-management.webp
+    kind: screenshot
+    title: "Scan management"
+    alt: "Scan status, progress controls and empty run history"
+    caption: "Actual initial-installation scan controls; live collection and scheduling were disabled."
+    width: 1822
+    height: 808
+  - file: market-monitoring.webp
+    kind: screenshot
+    title: "Market monitoring"
+    alt: "Provider status, request budget, monitoring controls and empty review results"
+    caption: "Actual market-monitoring interface; Torob access was disabled and no opportunity was displayed."
+    width: 1822
+    height: 808
+  - file: provider-settings.webp
+    kind: screenshot
+    title: "Provider and reporting settings"
+    alt: "Disabled provider access status, notification schedule and report preview controls"
+    caption: "Actual configuration interface captured on 13 December 2026; no live collection or delivery is claimed."
+    width: 1822
+    height: 808
 ---
 
 ## Problem
@@ -68,4 +104,4 @@ Tests use synthetic fixtures and a disposable database; they do not establish li
 
 ## Boundaries
 
-DealHunter is an unauthenticated local-first prototype intended for private use. Its observations and scores are not verified market prices, seller verification or guaranteed savings. No current live access or deployment is claimed. Historical data is observed rather than reconstructed; missing values are not invented. Access policies record retention and commercial/redistribution conditions, but downstream enforcement remains incomplete outside the specific guarded market-digest flow. Public deployment would require authentication, stronger data-governance controls and a separate authorization review. Scan coordination is single-instance; database and file checkpoints do not share a distributed transaction. No measured throughput, availability or production-scale guarantee is made.
+DealHunter is a local-first prototype for private use without built-in user authentication. Its observations and scores are not verified market prices, seller verification or guaranteed savings. Owner-supplied captures dated 13 December 2026 show the privately hosted initial-installation interface, with live providers disabled and no observed products displayed. Current availability, access-control configuration and live-provider functionality were not independently verified; no public demo is offered. Historical data is observed rather than reconstructed; missing values are not invented. Access policies record retention and commercial/redistribution conditions, but downstream enforcement remains incomplete outside the specific guarded market-digest flow. Public deployment would require authentication, stronger data-governance controls and a separate authorization review. Scan coordination is single-instance; database and file checkpoints do not share a distributed transaction. No measured throughput, availability or production-scale guarantee is made.

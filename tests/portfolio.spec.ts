@@ -155,7 +155,7 @@ test('project visual evidence uses local, decodable images and accessible source
   for (const path of projectPaths) {
     await page.goto(path);
     const section = page.locator('#visual-evidence');
-    const expectedFigures = path === '/projects/champions-path/' ? 1 : path === '/projects/coinscope/' ? 4 : path === '/projects/freelancehunter/' ? 3 : 0;
+    const expectedFigures = path === '/projects/champions-path/' ? 1 : path === '/projects/coinscope/' ? 4 : path === '/projects/freelancehunter/' ? 3 : path === '/projects/dealhunter/' ? 5 : 0;
     await expect(section).toHaveCount(expectedFigures ? 1 : 0);
     await expect(section.locator('figure')).toHaveCount(expectedFigures);
     for (const figure of await section.locator('figure').all()) {
@@ -744,7 +744,7 @@ for (const home of ["/", "/fa/"]) {
   });
 }
 
-for (const path of ["/projects/coinscope/", "/fa/projects/coinscope/"]) {
+for (const path of ["/projects/coinscope/", "/fa/projects/coinscope/", "/projects/dealhunter/", "/fa/projects/dealhunter/"]) {
   test(`gallery dialog supports keyboard and original image: ${path}`, async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(path);
