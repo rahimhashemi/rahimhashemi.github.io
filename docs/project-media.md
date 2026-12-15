@@ -28,7 +28,7 @@ Run the existing quality gates. Update the expected gallery presence and source 
 
 ## Product showcase
 
-CoinScope and FreelanceHunter include seven owner-supplied interface captures, cropped to exclude browser chrome and personal financial preferences. Captions describe historical snapshots, not live metrics. The radar empty state is intentional. DealHunter remains without screenshots pending approved assets.
+CoinScope and FreelanceHunter include seven owner-supplied interface captures, cropped to exclude browser chrome and personal financial preferences. Captions describe historical snapshots, not live metrics. The radar empty state is intentional. DealHunter includes five owner-supplied captures from 13 December 2026, cropped to the application body to exclude browser tabs, address bar, desktop and notification overlay. Captions explicitly identify the initial-installation state: no observed products or live price results are shown. No chart or populated result was fabricated. The private dashboard URL is not linked.
 
 ### Image preview
 
