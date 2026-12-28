@@ -8,7 +8,7 @@ const blogSlugs = JSON.parse(await readFile(new URL('../src/content/blog-slugs.j
 const englishPaths = [
   '/', '/resume/', '/projects/coinscope/', '/projects/secure-auth-service/',
   '/projects/dealhunter/', '/projects/freelancehunter/', '/projects/champions-path/',
-  '/projects/crypto-intelligence-engine/', '/blog/', ...blogSlugs.map(slug => '/blog/' + slug + '/'),
+  '/projects/crypto-intelligence-engine/', '/projects/contributionhunter/', '/blog/', ...blogSlugs.map(slug => '/blog/' + slug + '/'),
 ];
 export const publishedPaths = Object.freeze([...englishPaths, ...englishPaths.map(path => '/fa' + path)]);
 export const releasePaths = Object.freeze([...publishedPaths, '/sitemap.xml', '/robots.txt', '/rahim-hashemi-cv.pdf', '/rahim-hashemi-cv-fa.pdf']);
