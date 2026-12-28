@@ -12,9 +12,9 @@ const fixture = () => ({ schema: 1, version, revision, files: Object.fromEntries
 test('manifest covers bilingual portfolio and blog pages and four core resources', async () => {
   const directory = await mkdtemp(join(tmpdir(), 'portfolio-manifest-'));
   try {
-    assert.equal(publishedPaths.length, 22);
-    assert.equal(releasePaths.length, 26);
-    for (const path of ['/blog/', '/fa/blog/', '/blog/refresh-token-rotation/', '/fa/blog/market-data-freshness/']) assert.ok(publishedPaths.includes(path));
+    assert.equal(publishedPaths.length, 24);
+    assert.equal(releasePaths.length, 28);
+    for (const path of ['/projects/contributionhunter/', '/fa/projects/contributionhunter/', '/blog/', '/fa/blog/', '/blog/refresh-token-rotation/', '/fa/blog/market-data-freshness/']) assert.ok(publishedPaths.includes(path));
     for (const path of releasePaths) {
       const file = join(directory, path.slice(1) + (path.endsWith('/') ? 'index.html' : ''));
       await mkdir(dirname(file), { recursive: true });
