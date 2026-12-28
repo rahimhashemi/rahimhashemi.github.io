@@ -14,6 +14,7 @@ const projectPaths = [
   '/projects/freelancehunter/',
   '/projects/champions-path/',
   '/projects/crypto-intelligence-engine/',
+  '/projects/contributionhunter/',
 ];
 const englishPaths = ['/', '/resume/', ...projectPaths, '/blog/', ...blogSlugs.map(slug => '/blog/' + slug + '/')];
 const paths = [...englishPaths, ...englishPaths.map(path => '/fa' + path)];
@@ -217,13 +218,13 @@ test('internal links and fragment targets resolve on every page', async ({ page,
 test('project filters support mouse and keyboard and report the visible count', async ({ page }) => {
   await page.goto('/');
   const visibleCards = page.locator('[data-project-domain]:visible');
-  await expect(visibleCards).toHaveCount(6);
+  await expect(visibleCards).toHaveCount(projectPaths.length);
   for (const [label, domain, count] of [
     ['Market data', 'market-data', 2],
     ['Security', 'security', 1],
-    ['Discovery & matching', 'discovery', 2],
+    ['Discovery & matching', 'discovery', 3],
     ['Modeling', 'modeling', 1],
-    ['All projects', 'all', 6],
+    ['All projects', 'all', projectPaths.length],
   ] as const) {
     const button = page.getByRole('button', { name: label, exact: true });
     await button.focus();
@@ -247,7 +248,7 @@ test('all case studies remain discoverable without JavaScript', async ({ browser
   try {
     const page = await context.newPage();
     await page.goto('/');
-    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(projectPaths.length);
     await expect(page.locator('.project-toolbar')).toBeHidden();
     await expect(page.locator('#theme-toggle')).toBeHidden();
     await page.goto('/projects/champions-path/');
@@ -310,7 +311,7 @@ test('Persian navigation, translated case studies, filters and resume work', asy
   await page.getByRole('link', { name: 'فارسی', exact: true }).click();
   await expect(page).toHaveURL(/\/fa\/$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('رحیم هاشمی');
-  await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+  await expect(page.locator('[data-project-domain]:visible')).toHaveCount(projectPaths.length);
   await page.getByRole('button', { name: 'امنیت', exact: true }).click();
   await expect(page.locator('[data-project-domain]:visible')).toHaveCount(1);
   await expect(page.getByRole('status')).toHaveText('۱ پروژه');
@@ -328,7 +329,7 @@ test('Persian pages and language navigation work without JavaScript', async ({ b
   try {
     const page = await context.newPage();
     await page.goto('/fa/');
-    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(6);
+    await expect(page.locator('[data-project-domain]:visible')).toHaveCount(projectPaths.length);
     await expect(page.locator('.project-toolbar')).toBeHidden();
     await page.goto('/fa/projects/champions-path/');
     await expect(page.getByRole('region', { name: 'شواهد بصری' })).toBeVisible();
@@ -735,7 +736,7 @@ for (const home of ["/", "/fa/"]) {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(home);
     const cards = page.locator("#project-results > article");
-    await expect(cards).toHaveCount(6);
+    await expect(cards).toHaveCount(projectPaths.length);
     for (const card of await cards.all()) {
       expect(await card.locator(".tags li").count()).toBeLessThanOrEqual(4);
       await expect(card.locator("a[href*=\"/projects/\"]").first()).toBeVisible();
