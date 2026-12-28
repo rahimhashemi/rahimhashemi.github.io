@@ -1,6 +1,6 @@
 # Rahim Hashemi — Portfolio
 
-Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, a featured CoinScope section, six technical case studies, bilingual engineering articles, conceptual architecture flows, professional focus areas, expertise filters, project-specific visual marks, light/dark themes and GitHub Pages deployment.
+Static engineering portfolio built with Astro and TypeScript. Includes a responsive homepage, a featured CoinScope section, seven technical case studies, bilingual engineering articles, conceptual architecture flows, professional focus areas, expertise filters, project-specific visual marks, light/dark themes and GitHub Pages deployment.
 
 ## Development
 
